@@ -111,6 +111,48 @@ jobs:
         run: pytest -q
 
   # -------------------------------------------------------------------------
+  # THE SAME TESTS WITH THE TRAINED NETWORKS LOADED.
+  #
+  # The job above installs what `run.py` installs by default -- no torch -- so
+  # the RUL network is never served, the engine's residual reference is never
+  # fed, and every build offset stays 0. `run.py --full`, and any deployment
+  # that serves the network, run a different twin: one that learns each
+  # engine's build offset in its first level flight. Two tests passed above
+  # and failed there (test_twin_compare: a fault injected before the engine's
+  # reference was learned became its reference), and nothing ran them there.
+  #
+  # checkout does not fetch LFS content, and a 130-byte pointer where
+  # rul_lstm.pt should be means the network is not served, torch or not -- so
+  # the trained models (about 17 MB) are pulled explicitly, and nothing else,
+  # and the job refuses to go on unless the network really loads. torch comes
+  # from the CPU index: the default Linux wheel brings the CUDA stack,
+  # gigabytes for a runner with no GPU.
+  test-ml:
+    name: Tests with the trained networks (torch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the trained models from Git LFS
+        run: git lfs pull --include="data/models/**"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[security,reports,edge,fleet,dev,ml]"
+      - name: The RUL network is actually served
+        run: python -c "from layer3_ai.rul_serving import LstmRulServer as S; s = S(); assert s.available, s.unavailable_reason; print('RUL network served')"
+      - name: Fast suite
+        if: github.event_name != 'schedule'
+        run: pytest -q -m "not slow"
+      - name: Full suite
+        if: github.event_name == 'schedule'
+        run: pytest -q
+
+  # -------------------------------------------------------------------------
   container:
     name: Container builds and actually starts
     runs-on: ubuntu-latest
