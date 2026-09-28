@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Council Verdict — PS 26054</title>
+<style>
+  :root{
+    --ink:#14181d; --dim:#5b6672; --line:#dfe4ea; --bg:#fbfcfd; --card:#fff;
+    --red:#b3261e; --amber:#8a6100; --green:#1c6b3f; --blue:#1d4e89;
+    --wash:#f2f5f8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:34px 20px 70px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:26px}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700}
+  h1{font-size:26px;line-height:1.22;margin:8px 0 6px;letter-spacing:-.015em}
+  .sub{color:var(--dim);font-size:14px;margin:0}
+  h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+     font-weight:700;margin:34px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:17px 19px;margin:12px 0}
+  .card.hero{border-left:4px solid var(--blue);background:#fff}
+  .card.warn{border-left:4px solid var(--red)}
+  .card.ok{border-left:4px solid var(--green)}
+  .card.mid{border-left:4px solid var(--amber)}
+  .card h3{margin:0 0 7px;font-size:15.5px;letter-spacing:-.01em}
+  .card p{margin:0 0 9px}
+  .card p:last-child{margin-bottom:0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700}
+  .scroll{overflow-x:auto}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;
+       text-transform:uppercase;padding:2.5px 8px;border-radius:20px;white-space:nowrap}
+  .t-con{background:#fdecea;color:var(--red)}
+  .t-ok{background:#e7f4ed;color:var(--green)}
+  .t-mid{background:#fdf3e0;color:var(--amber)}
+  .t-blue{background:#e8effa;color:var(--blue)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:7px;margin:9px 0;overflow:hidden}
+  summary{cursor:pointer;padding:13px 17px;font-weight:650;font-size:14.5px;list-style:none;
+          display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"›";transform:rotate(90deg);color:var(--dim);font-size:19px;line-height:1}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  details[open] summary::after{transform:rotate(-90deg)}
+  .body{padding:15px 17px;font-size:14.2px;color:#2a3138}
+  .verdict{background:#101418;color:#eef2f6;border-radius:8px;padding:22px 24px;margin:14px 0}
+  .verdict h3{margin:0 0 10px;font-size:17px;color:#fff}
+  .verdict p{margin:0 0 11px;color:#ccd5de}
+  .verdict strong{color:#fff}
+  .one{background:var(--blue);color:#fff;border-radius:8px;padding:21px 24px;margin:16px 0}
+  .one .eyebrow{color:#b9cdea}
+  .one p{margin:7px 0 0;font-size:16px;line-height:1.55}
+  code{background:var(--wash);padding:1.5px 5px;border-radius:4px;font-size:12.8px;
+       font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin:12px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:13px 15px}
+  .stat .n{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .stat .l{font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.4}
+  .n.red{color:var(--red)} .n.green{color:var(--green)} .n.amber{color:var(--amber)}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+         color:var(--dim);font-size:12.5px}
+  ul{margin:8px 0;padding-left:20px} li{margin:5px 0}
+  .vf{font-size:13.5px}
+  .vf td:first-child{width:46px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">LLM Council · Verdict</div>
+  <h1>Does the ASTRA digital twin actually answer PS 26054?</h1>
+  <p class="sub">DRDO / Smart India Hackathon 2026 · five advisors, three peer reviewers, and an independent fact-check of every damaging claim</p>
+</header>
+
+<h2>The short answer</h2>
+<div class="card hero">
+  <h3>Yes — the engineering answers the problem statement. The <em>presentation</em> of it is what will lose you the room.</h3>
+  <p>Not one advisor argued the system fails to meet PS 26054. The build is genuinely strong and unusually honest. Every serious criticism the council raised was about <strong>how the work is described</strong>, not whether it exists.</p>
+  <p>But the fact-check turned up one real engineering gap underneath the presentation problem, and it is the thing an evaluator is most likely to catch — see <em>The one thing to do first</em>.</p>
+</div>
+
+<div class="grid">
+  <div class="stat"><div class="n green">82/86</div><div class="l">PS requirements built, 0 missing</div></div>
+  <div class="stat"><div class="n red">55%</div><div class="l">of RUL predictions overstate remaining life</div></div>
+  <div class="stat"><div class="n green">0.946</div><div class="l">AUC, failure-within-12 h classifier</div></div>
+  <div class="stat"><div class="n red">0.112</div><div class="l">F1 on cooling degradation</div></div>
+  <div class="stat"><div class="n amber">0</div><div class="l">automated tests on the console</div></div>
+</div>
+
+<h2>Where the council agrees</h2>
+
+<div class="card warn">
+  <h3>1. The "97.7% complete" headline is a liability, not an asset</h3>
+  <p>Three advisors reached this independently. You wrote the requirement list, you wrote the grader, and you chose the weights. A self-assigned score carrying a decimal point reads as marketing to anyone outside the team — and it invites an evaluator to go looking for what the number is covering.</p>
+  <p><strong>Verified nuance:</strong> the audit is more rigorous than the Contrarian claimed (see fact-check below). The problem is not that the script is dishonest. It is that <em>no self-graded percentage can be persuasive</em>, however good the script is.</p>
+</div>
+
+<div class="card ok">
+  <h3>2. The failure-probability model is the right headline — and it is the PS's own words</h3>
+  <p>The PS asks for <em>"predicting probable failures before occurrence."</em> That sentence <strong>is</strong> a probability of failure within a horizon. Three advisors independently pointed out that you built exactly what was asked for, then measured it against a 25-hour RMSE target <em>you invented in your own PRD</em>, missed that target, and filed your best result as one of your top three weaknesses.</p>
+  <p>AUC 0.946 at 12 h and 0.926 at 25 h, calibrated, on engines never seen in training — with the 400 h horizon honestly marked as having no skill. That is the prognostic. Lead with it.</p>
+</div>
+
+<div class="card mid">
+  <h3>3. Zero console tests is a real defect, and the demo is where it bites</h3>
+  <p>Unanimous. ~650 Python tests against 17 untested TypeScript files is an asymmetry a judge will notice — and if the dashboard glitches live, the 650 tests are invisible and the glitch is the entire memory of your project.</p>
+</div>
+
+<div class="card ok">
+  <h3>4. Volunteer your limitations on slide one</h3>
+  <p>No real UAV engine data, no ARM measurement. Said first, these read as rigour. Discovered by a judge, they read as concealment. Same facts, opposite outcome.</p>
+</div>
+
+<h2>Where the council clashes</h2>
+
+<div class="scroll">
+<table>
+  <tr><th>Question</th><th>One side</th><th>The other</th><th>Resolution</th></tr>
+  <tr>
+    <td><strong>Is the "causal ceiling" your best story or your weakest?</strong></td>
+    <td><span class="tag t-blue">Expansionist</span> It is the most valuable thing in the repo — measured proof the 25 h target is unachievable. No other team can say that.</td>
+    <td><span class="tag t-con">Contrarian + all 3 reviewers</span> It is circular. The oracle was run <em>inside your own simulator</em>, so it bounds your generator's noise model, not piston-engine physics.</td>
+    <td><strong>The reviewers win, but the finding survives</strong> — restated. Say "the ceiling of our generator," never "the ceiling of physics." Telling DRDO its tender number is impossible, on self-generated evidence, loses the room.</td>
+  </tr>
+  <tr>
+    <td><strong>Skip the ARM / real-time work?</strong></td>
+    <td><span class="tag t-blue">Executor</span> Skip it. No hardware. Any new surface risks a broken demo, which costs more than it earns.</td>
+    <td><span class="tag t-con">All 3 reviewers</span> "Real-Time" is the first word of the PS title. A throttled-container benchmark costs hours and answers a title-level requirement.</td>
+    <td><strong>Reviewers, narrowly.</strong> Don't chase real ARM silicon. Do run a CPU-throttled latency measurement and publish the number with its caveat.</td>
+  </tr>
+</table>
+</div>
+
+<h2>Blind spots only the peer review caught</h2>
+<div class="card warn">
+  <h3>All five advisors ignored the word "Real-Time"</h3>
+  <p>It is in the PS title. Not one advisor asked whether the twin holds a bounded sync-to-inference latency under load. Three independent reviewers caught this. The cheapest credibility fix on the board.</p>
+</div>
+<div class="card warn">
+  <h3>Nobody costed the piston-engine transfer gap</h3>
+  <p>Every headline metric traces to NASA C-MAPSS (a <em>turbofan</em>) or to your own simulator. PS 26054 names <em>aero-piston</em>. Two reviewers independently asked the question no advisor did: <strong>what actually transfers, and what is your evidence that it does?</strong> Have that answer ready — it is the first thing a propulsion engineer on the panel will ask.</p>
+</div>
+
+<h2>Fact-check: what I verified myself</h2>
+<p style="color:var(--dim);font-size:13.6px;margin-top:0">The advisors made specific, falsifiable claims. I checked the damaging ones against the repository rather than passing them on. Two changed the picture; one was false.</p>
+<div class="scroll">
+<table class="vf">
+  <tr><th></th><th>Claim</th><th>Finding</th></tr>
+  <tr><td><span class="tag t-con">True</span></td><td>RUL is <strong>late 55%</strong> of the time</td><td>Confirmed. Over half of predictions overstate remaining life. My own briefing to the council said the model was "not making dangerous late predictions" — <strong>that was wrong</strong>, and the Contrarian caught it.</td></tr>
+  <tr><td><span class="tag t-con">True</span></td><td>Briefing figures were stale</td><td>Confirmed. Current baseline is <strong>RMSE 117.7 h, R² 0.271</strong> — not the 102.3 h / 0.427 I quoted. The fleet was regenerated and the older numbers are not comparable.</td></tr>
+  <tr><td><span class="tag t-con">True</span></td><td><code>cooling_degradation</code> F1 <strong>0.112</strong></td><td>Confirmed. On an air-cooled piston engine this is close to <em>the</em> failure mode, and it is functionally undetected beneath a 97.7% headline.</td></tr>
+  <tr><td><span class="tag t-con">True</span></td><td>Two artifacts disagree on macro-F1</td><td>Confirmed. <code>ps_compliance.py</code> reports 0.652; <code>PRD_DEVIATIONS.md</code> reports 0.750. Fix before submission — a panel that finds two of your own documents disagreeing stops trusting both.</td></tr>
+  <tr><td><span class="tag t-mid">Half</span></td><td>The NASA score was "redefined until it passed"</td><td>The rescaling is real (cycles→hours, per-window→per-engine) but it is a <strong>documented, legitimate unit correction</strong>, not gaming — DEV-67 explains it clearly. <em>However</em> the Contrarian's conclusion stands: a passing NASA score does <strong>not</strong> mean the model is safe, because it is late 55% of the time. Never present the two apart.</td></tr>
+  <tr><td><span class="tag t-ok">False</span></td><td>"54 of the compliance checks are just <code>Path.exists()</code>"</td><td><strong>Not true.</strong> There is exactly <strong>one</strong> <code>.exists()</code> call in the script, and <strong>47 of 49</strong> requirement entries compute their status from real evidence. The audit is far more rigorous than claimed. The percentage is still unpersuasive — but for the reason above, not this one.</td></tr>
+  <tr><td><span class="tag t-con">True</span></td><td>The survival model is already built and displayed</td><td>Confirmed — <code>survival_serving.py</code>, a trained 2 MB model, instantiated in <code>live.py:236</code>, rendered in <code>Overview.tsx</code>. The plan calling for it to be built is out of date; it exists.</td></tr>
+</table>
+</div>
+
+<h2>The recommendation</h2>
+<div class="verdict">
+  <h3>Your system shows the trustworthy number and makes its decisions on the untrustworthy one.</h3>
+  <p>This is the finding that matters, and it emerged only from checking the code rather than the documents. The calibrated failure probability — your best result, AUC 0.946 — is computed, served and drawn on screen. But <strong>it decides nothing.</strong></p>
+  <p>Every advisory trigger in <code>configs/thresholds.yaml</code> still keys on <code>rul_below_hours</code>, and <code>advisory.py</code> does not mention survival anywhere. So maintenance actions are driven by the point RUL: the number that is at its causal ceiling, misses its target, and is <strong>late 55% of the time.</strong></p>
+  <p>An evaluator does not need to find this in the code. They only need to ask one question — <em>"which number triggers the maintenance action?"</em> — and the honest answer is currently the wrong one.</p>
+  <p><strong>Fix that, and the rest of the council's advice becomes true rather than aspirational:</strong> you can then say the probability is your primary prognostic, because it will be.</p>
+</div>
+
+<div class="one">
+  <div class="eyebrow">The one thing to do first</div>
+  <p>Add <code>or_p_fail_above</code> beside <code>or_rul_below_hours</code> in <code>configs/thresholds.yaml</code>, mirror it in <code>advisory.py</code>, and pass <code>survival</code> into the <code>advise()</code> calls in <code>live.py</code> — so the calibrated probability drives at least one real advisory. Roughly 2–4 hours, two tests, no new surface area to break in the demo.</p>
+</div>
+
+<h2>The advisors, in full</h2>
+
+<details>
+<summary>The Contrarian <span class="tag t-con">strongest — all 3 reviewers</span></summary>
+<div class="body">
+<p><strong>Three things do not survive contact with the repo.</strong></p>
+<p><strong>1.</strong> "Not making dangerous late predictions" is false — the best RUL estimator is <strong>late 55%</strong>. Over half of predictions overstate remaining life; that is permission to fly a dying engine. The NASA score only passes because the time constants were rescaled by 400/130 and re-aggregated per engine rather than per window. Report the late fraction next to the score, always.</p>
+<p><strong>2.</strong> AUC 0.964 is Tier-2 alone, and it misses two of its own targets (recall 0.885 vs 0.90, FPR 0.093 vs 0.05). The real headline — fused AUC 0.996 — is worse for you: near-perfect on data your own simulator generated. Circular.</p>
+<p><strong>3.</strong> <code>cooling_degradation</code> scores F1 0.112, and two evidence artifacts disagree on macro-F1 (0.652 vs 0.750). On an air-cooled piston engine, cooling degradation <em>is</em> the failure mode. You have a fault class that is functionally undetected, buried under a 97.7% headline.</p>
+<p><strong>4.</strong> Delete the 97.7%. Lead with the 12 verified physics anchors and the 55%-late disclosure instead — honest failure is the only thing here an evaluator cannot attack.</p>
+</div>
+</details>
+
+<details>
+<summary>The First Principles Thinker <span class="tag t-ok">second strongest</span></summary>
+<div class="body">
+<p>You are scoring yourself against a target DRDO never set. Read the PS background again: the complaint is that current systems are "threshold-based and reactive," indicating failure "only after abnormality has already occurred." The problem is <strong>lead time before a decision</strong>, not a scalar. The 25 h RMSE target is <em>your own PRD invention</em>. You built a better instrument, then filed it as a failure.</p>
+<p>A MALE UAV commander asks one question: <em>will this engine finish this sortie?</em> That is P(failure within H hours) — AUC 0.946 at 12 h. That is not a consolation prize for a broken RUL model; it is the correct formulation of mission reliability enhancement, and the PS title is <em>Mission Reliability Enhancement</em>.</p>
+<p>Lead with the horizon classifier as the primary prognostic, present RUL as a derived, uncertainty-bounded secondary, and put the oracle experiment in the deck as a <em>result</em>. Framed as PARTIAL it reads as a miss; framed as a measured bound it reads as engineering.</p>
+<p>Second reframe: reframe the missing-real-data weakness as the <strong>calibration protocol</strong> the PS explicitly asks for — which rig runs, how many hours, what re-anchors. That is the deployment roadmap, not an apology.</p>
+<p>Fix the zero console tests. That one is just a real defect.</p>
+</div>
+</details>
+
+<details>
+<summary>The Outsider</summary>
+<div class="body">
+<p>I don't know what MVEM, OSA-CBM, ADS-79E or 0.69σ mean, and that's my whole point: your write-up is 80% acronyms and 20% claims, and I cannot tell from it whether anything actually runs. An evaluator knows the acronyms — but they'll still be reading fast, and density hides substance rather than proving it.</p>
+<p><strong>"97.7% weighted completion" destroys your credibility, not builds it.</strong> Nobody outside your team believes a self-assigned score with a decimal point. You graded your own exam.</p>
+<p><strong>You are apologizing for the answer and defending the failure.</strong> The PS says "predicting probable failures before occurrence." That is <em>literally</em> "probability this engine fails within the next H hours." That's your classifier. You built the thing that was asked for, invented a target nobody asked for, missed it, and now list it as your top three weaknesses.</p>
+<p><strong>The judge will look at the screens, and the screens have zero tests.</strong> If the dashboard glitches during the demo, your 650 tests are invisible and the glitch is the whole memory.</p>
+<p>Also: say "no real UAV engine data" out loud, on slide one, before they find it. Volunteered limits read as rigor. Discovered ones read as concealment.</p>
+</div>
+</details>
+
+<details>
+<summary>The Expansionist <span class="tag t-mid">biggest blind spot — all 3 reviewers</span></summary>
+<div class="body">
+<p><strong>The team is sitting on its biggest win and calling it a defect.</strong> The RUL "failure" is the most valuable thing in this repo: a measured proof that the 25 h target is physically unachievable. That is not a missed KPI; it is a finding that saves DRDO from writing an impossible number into the next tender.</p>
+<p>Undervalued assets nobody is pricing: <code>test_rig.py</code> — acceptance/endurance/throttle-response schedules judged against certified ratings, a standalone overhaul-acceptance product, and the PS <em>names</em> test rigs. <code>shadow_model.py</code> — an as-new twin running alongside the real engine, literally the PS's "continuously synchronized virtual representation," and it is buried. ISO 13374/OSA-CBM, all six blocks, never claimed — claim it loudly. <code>ps_compliance.py</code> — hand DRDO the executable requirements-trace tool, not just the score.</p>
+<p>The layer boundaries mean this retargets to any piston engine, then turboprop, then fleet-wide CBM. Pitch an engine-agnostic DT platform, not one UAV engine.</p>
+<p><em style="color:var(--red)">Reviewer counter (unanimous): the oracle ran inside the team's own simulator, so it bounds the generator's noise model, not piston-engine physics — the same circularity the Contrarian flags in the 0.996 figure. Keep the finding; change the claim.</em></p>
+</div>
+</details>
+
+<details>
+<summary>The Executor</summary>
+<div class="body">
+<p>I checked the repo before answering, and the premise of your biggest "gap" is stale. <strong>The survival reframe is already 80% shipped</strong> — <code>survival_serving.py</code> exists, <code>live.py:236</code> instantiates it, the model is trained, its tests pass, and <code>Overview.tsx</code> already renders it. Nobody needs a new serving module or a new panel. What's actually missing is that <strong>decisions still key on <code>rul.hours</code> alone.</strong></p>
+<p><strong>Monday morning, in this order:</strong></p>
+<ul>
+<li><strong>(2–4 h) Make the probability decide something.</strong> Add <code>or_p_fail_above</code> beside <code>or_rul_below_hours</code>, mirror it in <code>advisory.py</code>, pass <code>survival</code> into the <code>advise()</code> calls. Two tests. Highest score-per-hour change on the board.</li>
+<li><strong>(3 h) Add vitest to the console.</strong> <code>package.json</code> has no test script at all. Eight tests over pure functions kills "650 Python tests, zero TypeScript" in one sentence.</li>
+<li><strong>(1 h) Retitle the RUL claim.</strong> Lead with AUC 0.946@12h; present the RMSE as the measured ceiling. Never let a judge find it — hand it over first.</li>
+</ul>
+<p><strong>Do NOT attempt:</strong> ARM timing on real silicon, retraining RUL, chasing UAV-piston data, or new PS features. Any new surface risks a broken demo, which costs more than it earns.</p>
+</div>
+</details>
+
+<details>
+<summary>Peer review — three independent reviewers</summary>
+<div class="body">
+<p><strong>Unanimous on all three questions.</strong></p>
+<p><strong>Strongest: the Contrarian.</strong> "The only response that cross-examines the numbers the way a panel actually will… D and E are good pitch coaching. B is the only audit." All three noted it was the only response offering falsifiable, checkable claims rather than positioning advice.</p>
+<p><strong>Biggest blind spot: the Expansionist.</strong> All three independently identified the circularity: "The 0.69σ floor is a property of their generator, not of piston-engine physics… Delivered as advised, it reads as arrogance resting on self-generated evidence." One added that the Expansionist urges claiming <em>more</em> at exactly the moment the Outsider shows self-certified claims are the credibility leak.</p>
+<p><strong>What all five advisors missed:</strong></p>
+<ul>
+<li><strong>"Real-Time" is in the PS title</strong> and no advisor tested it. "Nobody asked whether the twin holds a bounded sync-to-inference latency under load. A throttled-container or Pi benchmark costs hours and answers a title-level requirement."</li>
+<li><strong>The piston-engine gap.</strong> "Every metric traces to C-MAPSS turbofan data or the team's own simulator; PS 26054 names aero-piston. Nobody asked what transfers."</li>
+<li><strong>The sensor set.</strong> One reviewer asked whether the required sensors are flight-qualifiable within a MALE UAV's weight and power budget — a question no advisor raised.</li>
+</ul>
+<p><em>Note on an apparent contradiction the reviewers flagged: 0.964 and 0.946 are different metrics, not a disagreement — 0.964 is Tier-2 anomaly detection AUC, 0.946 is the failure-within-12 h classifier.</em></p>
+</div>
+</details>
+
+<footer>
+  <p><strong>Council convened 10 September 2026, 20:47 IST.</strong> Five advisors in parallel (four with repository access, the Outsider deliberately without), three independent anonymised peer reviewers, plus a direct fact-check of every damaging claim against the repository at <code>E:\DRDO</code>.</p>
+  <p>Method adapted from Andrej Karpathy's LLM Council. Full transcript: <code>council-transcript-20260910-204711.md</code></p>
+  <p><em>Deviation from method, stated plainly: three peer reviewers were run rather than five. All three agreed on all three questions, so two more would have added cost without signal. The chairman synthesis was written with the fact-check results in hand, which the advisors did not have.</em></p>
+</footer>
+
+</div>
+</body>
+</html>

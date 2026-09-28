@@ -1,0 +1,198 @@
+/* HEALTH -- the engine's condition, ISA-101 Level 2 for the engine.
+ *
+ * One answer at the top (how healthy is it, and what should be done), the
+ * four subsystems beside it, then the evidence in the order an engineer
+ * checks it: the nine sub-indices, the trend, fuel efficiency, the battery.
+ *
+ * Quiet when normal: every figure is ink; a symbol appears only on a figure
+ * that needs looking at. The page scrolls as one document instead of nine
+ * boxes each clipping its own content behind "more below".
+ *
+ * The condition is judged only warm, loaded and steady (thresholds.yaml
+ * health.assessment). Before the first such judgement there is no condition
+ * to show and none is invented; after it, a stopped engine shows the last
+ * judgement, said to be held.
+ */
+
+import { AssessmentNote, Trend } from "../../components/Core";
+import { type Snapshot } from "../../lib/api";
+import { Empty, Section, Stat } from "../../ui/kit";
+import { Status, bandLevel, words } from "../../ui/status";
+import { BandScale, Contribution, HealthIndices } from "./HealthIndices";
+
+export function HealthPage({ snap, limits }: { snap: Snapshot; limits: any }) {
+  const h = snap.health as any;
+  const chi = typeof h.chi === "number" ? (h.chi as number) : null;
+  const band = chi == null ? undefined : limits?.chi_bands?.find((b: any) => chi >= b.min);
+
+  /* TELL THE OPERATOR WHAT TO DO, NOT WHICH BRANCH THE LOGIC TOOK.
+   *
+   * This used to render `band.action`, which is the machine token -- "none",
+   * "monitor", "maintain_within_25h" -- so a healthy engine displayed the bare
+   * word "None" under its band, with no label, reading like a bug. Every band
+   * in configs/thresholds.yaml carries `instruction` right beside `action`,
+   * with a comment saying why they live together: `action` "is the machine
+   * token the advisory logic branches on", `instruction` "is what the OPERATOR
+   * is told to do". The instruction is the one for a screen. */
+  const instruction: string = band?.instruction
+    ?? (band?.action ? words(String(band.action).replace(/_/g, " ")) : "")
+    ?? "";
+
+  return (
+    <div style={{ height: "100%", overflow: "auto", paddingRight: 4 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: "var(--content-max)" }}>
+        <Section>
+          {chi == null ? (
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <Status level="standby" text="Not assessed yet" size={18} />
+              <div className="t-dim">
+                The engine's condition is judged only when it is warm, loaded and steady.
+                It has not been since this station started.
+              </div>
+              <AssessmentNote a={h.assessment} />
+            </div>
+          ) : (
+            /* THE VERDICT AS AN INSTRUMENT, NOT A PARAGRAPH.
+               The number, the scale it sits on, and what the number is made
+               of -- read left to right in the order the question is asked:
+               how healthy, how close to the next band, and what is costing it. */
+            <div style={{ display: "grid", gap: "var(--space-5)", alignItems: "start",
+                          gridTemplateColumns: "minmax(230px, auto) minmax(260px, 1.1fr) minmax(260px, 1fr)" }}>
+              <div>
+                <div className="t-label">Engine health</div>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginTop: 2 }}>
+                  <span style={{ fontFamily: "var(--font-num)", fontSize: 64, fontWeight: 600,
+                                 lineHeight: 1, letterSpacing: "-0.02em" }}>
+                    {(chi * 100).toFixed(1)}
+                  </span>
+                  <span className="t-dim" style={{ fontSize: 20 }}>%</span>
+                </div>
+                <div style={{ marginTop: 10 }}>
+                  <Status level={bandLevel(h.band) === "normal" ? "normal" : bandLevel(h.band)}
+                          text={words(h.band)} size={20} />
+                </div>
+                {instruction && (
+                  <div style={{ marginTop: 8, fontSize: 18 }}>{instruction}</div>
+                )}
+                <div style={{ marginTop: 8 }}><AssessmentNote a={h.assessment} /></div>
+              </div>
+
+              <div>
+                <div className="t-label" style={{ marginBottom: 8 }}>
+                  Against the bands
+                </div>
+                <BandScale chi={chi} bands={limits?.chi_bands ?? null}
+                           level={bandLevel(h.band) === "warning" ? "warning"
+                                : bandLevel(h.band) === "caution" ? "caution" : "normal"} />
+              </div>
+
+              <div>
+                <div className="t-label" style={{ marginBottom: 8 }}>
+                  What it is costing, out of 100
+                </div>
+                <Contribution h={h} weights={limits?.composite_weights ?? null} />
+              </div>
+            </div>
+          )}
+        </Section>
+
+        <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))",
+                      alignItems: "start" }}>
+          <Section title="What sets this score">
+            {chi == null ? <Empty>Shown once the engine has been assessed.</Empty>
+              : <HealthIndices h={h} />}
+          </Section>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <Section title="Trend">
+              {/* The chart is here rather than across the top of the page.
+                  It belongs with the onset and CUSUM figures it supports, and
+                  a held engine no longer spends a full-width band saying
+                  nothing -- Trend now states a flat series in words. */}
+              {chi != null && (
+                <div style={{ marginBottom: 12 }}>
+                  <Trend series={snap.history.chi} label="Health, this session"
+                         height={72} colour="var(--ink-dim)" />
+                </div>
+              )}
+              <dl className="dl">
+                <dt>Degradation onset</dt>
+                <dd className="t-num">{snap.trend.onset_hours != null
+                  ? `${(snap.trend.onset_hours as number).toFixed(2)} engine h` : "Not detected"}</dd>
+                <dt>CUSUM</dt>
+                <dd className="t-num">{(snap.trend.cusum as number)?.toFixed(3) ?? "—"}</dd>
+                <dt>Health, smoothed</dt>
+                <dd className="t-num">{typeof snap.trend.chi_ema === "number" && chi != null
+                  ? `${((snap.trend.chi_ema as number) * 100).toFixed(1)} %` : "—"}</dd>
+              </dl>
+            </Section>
+            <Efficiency snap={snap} />
+            <Battery snap={snap} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* Fuel efficiency against the as-new engine at the same operating point
+ * (PS section F). The deterioration, not the absolute figure: climb and
+ * loiter differ by more than a worn engine differs from a new one. Fuel flow
+ * is measured; shaft power is the twin's estimate, since the aircraft has no
+ * torque sensor. */
+function Efficiency({ snap }: { snap: Snapshot }) {
+  const e: any = (snap as any).efficiency ?? {};
+  const det: number | null = e.bsfc_deterioration_pct ?? null;
+  return (
+    <Section title="Fuel efficiency" right={<span className="t-mute">fuel flow measured, power estimated</span>}>
+      {e.bsfc_g_per_kwh == null ? <Empty>{e.reason ?? "Not available at this operating point."}</Empty> : (
+        <div style={{ display: "flex", gap: 32, flexWrap: "wrap" }}>
+          <Stat label="Fuel burn vs as-new"
+                value={det == null ? "—" : det > 10
+                  ? <Status level="caution" text={`+${det.toFixed(1)} %`} size={20} />
+                  : `${det > 0 ? "+" : ""}${det.toFixed(1)} %`}
+                sub={e.excess_fuel_lph != null
+                  ? `${e.excess_fuel_lph > 0 ? "+" : ""}${e.excess_fuel_lph.toFixed(2)} L/h at this power` : undefined} />
+          <dl className="dl" style={{ flex: 1, minWidth: 240 }}>
+            <dt>Specific fuel use</dt><dd className="t-num">{e.bsfc_g_per_kwh.toFixed(1)} g/kWh</dd>
+            <dt>As-new here</dt><dd className="t-num">{e.bsfc_as_new_g_per_kwh != null
+              ? `${e.bsfc_as_new_g_per_kwh.toFixed(1)} g/kWh` : "—"}</dd>
+            <dt>Thermal efficiency</dt><dd className="t-num">{e.thermal_efficiency != null
+              ? `${(100 * e.thermal_efficiency).toFixed(1)} %` : "—"}</dd>
+          </dl>
+        </div>
+      )}
+    </Section>
+  );
+}
+
+/* Battery state of health. Pack resistance is only visible while the battery
+ * is supplying current; at cruise the alternator carries the bus and a new
+ * pack and a dying one read the same. So the last real measurement is shown
+ * with its age, and the panel says when the pack is not observable. */
+function Battery({ snap }: { snap: Snapshot }) {
+  const b: any = (snap as any).battery ?? {};
+  const soh: number | null = b.soh ?? null;
+  const age: number | null = b.hours_since_measured ?? null;
+  const level = soh == null ? null : soh < 0.3 ? "warning" : soh < 0.6 ? "caution" : null;
+  return (
+    <Section title="Battery"
+             right={<span className="t-mute">{b.observable_now ? "measuring now" : "not observable at this power"}</span>}>
+      {soh == null ? <Empty>{b.reason ?? "No measurement yet."}</Empty> : (
+        <div style={{ display: "flex", gap: 32, flexWrap: "wrap" }}>
+          <Stat label="State of health"
+                value={level ? <Status level={level} text={`${(soh * 100).toFixed(0)} %`} size={20} />
+                  : `${(soh * 100).toFixed(0)} %`}
+                sub={age != null ? `measured ${age.toFixed(1)} h ago${age > 50 ? ", dated" : ""}` : undefined} />
+          <dl className="dl" style={{ flex: 1, minWidth: 240 }}>
+            <dt>Internal resistance</dt><dd className="t-num">{b.internal_resistance_mohm != null
+              ? `${b.internal_resistance_mohm.toFixed(1)} mΩ` : "—"}</dd>
+            <dt>Open-circuit voltage</dt><dd className="t-num">{b.open_circuit_v != null
+              ? `${b.open_circuit_v.toFixed(2)} V` : "—"}</dd>
+            <dt>Confidence</dt><dd className="t-num">{b.confidence != null ? b.confidence.toFixed(2) : "—"}</dd>
+          </dl>
+        </div>
+      )}
+    </Section>
+  );
+}

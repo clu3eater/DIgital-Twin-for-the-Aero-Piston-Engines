@@ -1,0 +1,30 @@
+fitting Tier 2 on healthy training rows...
+training Tier 3...
+
+test windows 6,860  degraded 4,370  healthy 1,395
+rule engine fires on 1,143 of them (16.7%)
+
+======================================================================
+EACH TIER ALONE, AND FUSED
+======================================================================
+  Tier 2 statistical     AUC 0.956  P 0.969  R 0.881  F1 0.923  FPR 0.089
+  Tier 3 autoencoder     AUC 0.971  P 0.964  R 0.944  F1 0.954  FPR 0.110
+  Tier 3 anomaly head    AUC 0.906  P 0.993  R 0.809  F1 0.891  FPR 0.019
+  FUSED (S_deep=mean)    AUC 0.976  P 1.000  R 0.863  F1 0.927  FPR 0.001  <-- default
+  FUSED (S_deep=max)     AUC 0.975  P 0.997  R 0.931  F1 0.963  FPR 0.009
+  FUSED (S_deep=ae)      AUC 0.973  P 0.997  R 0.880  F1 0.935  FPR 0.007
+  FUSED (S_deep=head)    AUC 0.974  P 0.999  R 0.784  F1 0.878  FPR 0.002
+
+best S_deep combiner: max
+
+======================================================================
+WHAT THE PRD's OWN TRIGGER LOGIC WOULD HAVE DISCARDED
+======================================================================
+  PRD logic raises an alert on : 1,143 windows
+  with the added path          : 4,565 windows
+  genuinely degraded windows the PRD logic misses: 3,261
+  of those, the added path catches               : 2,958
+  degraded windows with the rule engine SILENT   : 3,261
+    PRD logic catches 0 of them; the added path catches 2,958
+
+total 187s

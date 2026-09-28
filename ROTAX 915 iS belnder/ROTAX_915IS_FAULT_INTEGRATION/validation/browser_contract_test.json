@@ -1,0 +1,371 @@
+{
+ "result": {
+  "checks": [
+   {
+    "name": "every registry componentId resolves to a GLB node",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "73 registered nodes found",
+    "ok": true,
+    "detail": "73"
+   },
+   {
+    "name": "every GLB mesh primitive belongs to exactly one mesh component",
+    "ok": true,
+    "detail": "240/240"
+   },
+   {
+    "name": "every matrix componentId exists in the registry",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "all 26 mappings (12 per-cylinder, 2 all-cylinder, 4 engine, 8 instrument) resolve exactly and clear to NORMAL",
+    "ok": true,
+    "detail": "26 mappings; "
+   },
+   {
+    "name": "MISFIRE cylinder 1 resolves to head 1 and plug bank 1/3 only",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MISFIRE cylinder 2 resolves to head 2 and plug bank 2/4 only",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MISFIRE cylinder 3 resolves to head 3 and plug bank 1/3 only",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MISFIRE cylinder 4 resolves to head 4 and plug bank 2/4 only",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "INJECTOR_ABNORMAL cylinder=null resolves to all cylinders",
+    "ok": true,
+    "detail": "INJECTOR_ABNORMAL#cylinder=ALL"
+   },
+   {
+    "name": "MISFIRE cylinder=null resolves to cylinder 1 (simulator default)",
+    "ok": true,
+    "detail": "MISFIRE#cylinder=1"
+   },
+   {
+    "name": "MISFIRE cylinder 1 at magnitude 0.7 progresses to cylinder 3 only",
+    "ok": true,
+    "detail": "MISFIRE#cylinder=1+3 1,3"
+   },
+   {
+    "name": "progressed misfire clears completely",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "MISFIRE cylinder 2 at magnitude 0.3 does not progress",
+    "ok": true,
+    "detail": "2"
+   },
+   {
+    "name": "stacking: head 3 = WARNING (combustion direct beats misfire context)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "stacking: plug bank 1/3 = WARNING at ORANGE (misfire direct beats combustion context)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "RED escalates direct components to CRITICAL",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "clearing with recovery sets direct components to RECOVERING",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "RECOVERING decays to NORMAL after decaySeconds",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "group state propagates to both crankcase halves",
+    "ok": true,
+    "detail": "RTX_WEB_Plastic_Black_Satin__HIGHLIGHT_CRITICAL,RTX_WEB_Metal_Satin__HIGHLIGHT_CRITICAL,RTX_WEB_Metal_Polished__HIGHLIGHT_CRITICAL,RTX_WEB_Rubber_Black__HIGHLIGHT_CRITICAL,RTX_WEB_Paint_Black__HIGHLIGHT_CRITICAL"
+   },
+   {
+    "name": "clearComponentState restores the halves",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "INVALID telemetry marks only its instrument",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "STALE telemetry never highlights hardware",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "telemetry-only channel (cht_1) changes no component",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after clearAll every mesh uses its original, unmodified material",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "COMPONENT_SELECTED emitted with a resolved componentId",
+    "ok": true,
+    "detail": "ROTAX_915IS_EXHAUST_MANIFOLD"
+   },
+   {
+    "name": "event FAULT_ACTIVATED emitted",
+    "ok": true,
+    "detail": "37"
+   },
+   {
+    "name": "event FAULT_CLEARED emitted",
+    "ok": true,
+    "detail": "36"
+   },
+   {
+    "name": "event COMPONENT_SELECTED emitted",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "name": "event COMPONENT_STATE_CHANGED emitted",
+    "ok": true,
+    "detail": "481"
+   },
+   {
+    "name": "event TELEMETRY_STATE_CHANGED emitted",
+    "ok": true,
+    "detail": "37"
+   },
+   {
+    "name": "four simultaneous faults add no draw calls or triangles (same view)",
+    "ok": true,
+    "detail": "237->237 calls, 609889->609889 tris"
+   },
+   {
+    "name": "fault state persists through EXPLODE",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "errors": [],
+  "timings": {
+   "constructMs": 0.5,
+   "setFaultMs": {
+    "p50": 0.1,
+    "max": 1.4
+   },
+   "clearFaultMs": {
+    "p50": 0,
+    "max": 0.2
+   }
+  },
+  "events": {
+   "FAULT_ACTIVATED": 51,
+   "FAULT_CLEARED": 49,
+   "COMPONENT_SELECTED": 1,
+   "COMPONENT_STATE_CHANGED": 662,
+   "TELEMETRY_STATE_CHANGED": 49
+  },
+  "lastEvent": {
+   "COMPONENT_STATE_CHANGED": {
+    "event": "COMPONENT_STATE_CHANGED",
+    "componentId": "ROTAX_915IS_SPARK_PLUGS_CYL_1_3",
+    "previous": "NORMAL",
+    "state": "HIGHLIGHT_WARNING",
+    "level": "ORANGE",
+    "xray": false,
+    "ghosted": false,
+    "timestamp": 1789577745.831
+   },
+   "FAULT_ACTIVATED": {
+    "event": "FAULT_ACTIVATED",
+    "faultId": "MISFIRE",
+    "key": "MISFIRE#cylinder=3",
+    "scope": "PER_CYLINDER",
+    "cylinder": 3,
+    "resolvedCylinders": [
+     3
+    ],
+    "magnitude": null,
+    "channel": null,
+    "severity": "ORANGE",
+    "faultState": "WARNING",
+    "ruleId": null,
+    "directComponents": [
+     "ROTAX_915IS_SPARK_PLUGS_CYL_1_3"
+    ],
+    "contextComponents": [
+     "ROTAX_915IS_CYLINDER_HEAD_03",
+     "ROTAX_915IS_CYLINDER_03",
+     "ROTAX_915IS_VALVE_COVER_03",
+     "ROTAX_915IS_IGNITION_COILS",
+     "ROTAX_915IS_IGNITION_LEADS"
+    ],
+    "telemetry": [
+     "egt_3",
+     "egt_spread",
+     "rpm",
+     "egt_1",
+     "egt_2",
+     "egt_4"
+    ],
+    "telemetryStates": {},
+    "animation": "PULSE_INTERMITTENT",
+    "camera": {
+     "primaryTarget": "ROTAX_915IS_CYLINDER_HEAD_03",
+     "frameComponents": [
+      "ROTAX_915IS_SPARK_PLUGS_CYL_1_3",
+      "ROTAX_915IS_CYLINDER_HEAD_03"
+     ],
+     "view": "BANK_SIDE_-Y (cylinders 1/3)",
+     "ghostNonInvolved": false,
+     "xray": [],
+     "note": "Frame the live world-space bounds of frameComponents (they move during EXPLODE/REPACK).",
+     "viewDirectionGltf": [
+      0.1354,
+      -0.1979,
+      0.9708
+     ],
+     "viewDirectionBlender": [
+      0.1354,
+      -0.9708,
+      -0.1979
+     ],
+     "distanceFactor": 4.085,
+     "minDistanceM": 0.45,
+     "validatedVisibleFraction": 0.531,
+     "directionSource": "occlusion-scored in Blender against the assembled model (camera_hints.py); unit vector from target centre to camera"
+    },
+    "timestamp": 1789577745.831
+   },
+   "FAULT_CLEARED": {
+    "event": "FAULT_CLEARED",
+    "faultId": "ABNORMAL_VIBRATION",
+    "key": "ABNORMAL_VIBRATION",
+    "scope": "ENGINE",
+    "cylinder": null,
+    "resolvedCylinders": [],
+    "magnitude": null,
+    "channel": null,
+    "severity": "YELLOW",
+    "faultState": "HEALTHY",
+    "ruleId": null,
+    "directComponents": [
+     "ROTAX_915IS_CRANKSHAFT"
+    ],
+    "contextComponents": [
+     "ROTAX_915IS_CRANKCASE_HALF_CYL_1_3",
+     "ROTAX_915IS_CRANKCASE_HALF_CYL_2_4",
+     "ROTAX_915IS_GEARBOX"
+    ],
+    "telemetry": [
+     "vibration_rms_total",
+     "vibration_kurtosis",
+     "vibration_rms_x",
+     "vibration_rms_y",
+     "vibration_rms_z"
+    ],
+    "telemetryStates": {},
+    "animation": "MICRO_JITTER_LOCAL",
+    "camera": {
+     "primaryTarget": "ROTAX_915IS_CRANKSHAFT",
+     "frameComponents": [
+      "ROTAX_915IS_CRANKSHAFT"
+     ],
+     "view": "SIDE",
+     "ghostNonInvolved": true,
+     "xray": [
+      "ROTAX_915IS_CRANKCASE_HALF_CYL_1_3",
+      "ROTAX_915IS_CRANKCASE_HALF_CYL_2_4"
+     ],
+     "note": "Frame the live world-space bounds of frameComponents (they move during EXPLODE/REPACK).",
+     "viewDirectionGltf": [
+      -0.2474,
+      0.8438,
+      0.4763
+     ],
+     "viewDirectionBlender": [
+      -0.2474,
+      -0.4763,
+      0.8438
+     ],
+     "distanceFactor": 4.085,
+     "minDistanceM": 0.45,
+     "validatedVisibleFraction": 1,
+     "directionSource": "occlusion-scored in Blender against the assembled model (camera_hints.py); unit vector from target centre to camera"
+    },
+    "timestamp": 1789577745.831
+   },
+   "TELEMETRY_STATE_CHANGED": {
+    "event": "TELEMETRY_STATE_CHANGED",
+    "channel": "oil_pressure",
+    "previous": "SUSPECT",
+    "state": "VALID",
+    "timestamp": 1789577742.29
+   },
+   "COMPONENT_SELECTED": {
+    "event": "COMPONENT_SELECTED",
+    "componentId": "ROTAX_915IS_EXHAUST_MANIFOLD",
+    "pickedObject": "ROTAX_915IS_EXHAUST_MANIFOLD",
+    "displayName": "Exhaust manifold",
+    "subsystem": "03_EXHAUST",
+    "renderState": "NORMAL",
+    "activeFaults": [],
+    "timestamp": 1789577723.884
+   }
+  },
+  "performance": {
+   "cpuFrameMs_noFaults_p50": 1.2,
+   "cpuFrameMs_4Faults_p50": 1.3,
+   "layerUpdateMs_avg": 0.0012,
+   "pulsingMaterials": 15,
+   "variantMaterials": 101,
+   "drawCalls": 237,
+   "drawCallsBaseline": 237,
+   "triangles": 609889,
+   "trianglesBaseline": 609889,
+   "note": "Counts are for the current view (frustum culling); the full model is 240 primitives / 612,787 triangles."
+  },
+  "passed": 33,
+  "failed": 0
+ },
+ "shots": [
+  "misfire_c3",
+  "injector_c2",
+  "misfire_c1_progressed",
+  "cooling",
+  "overheating",
+  "lubrication",
+  "drift_oilp",
+  "combustion_c2",
+  "vibration",
+  "misfire_c3_exploded"
+ ],
+ "console": [
+  [
+   "warning",
+   "THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 "
+  ]
+ ],
+ "wall_s": 37.1
+}

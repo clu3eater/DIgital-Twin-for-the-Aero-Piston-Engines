@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "eval_tier2",
+    "returncode": 0,
+    "elapsed_s": 139.1,
+    "log": "E:\\DRDO\\data\\training_logs\\eval_tier2.log"
+  },
+  {
+    "stage": "train_tier3",
+    "returncode": 0,
+    "elapsed_s": 131.2,
+    "log": "E:\\DRDO\\data\\training_logs\\train_tier3.log"
+  },
+  {
+    "stage": "eval_fusion",
+    "returncode": 0,
+    "elapsed_s": 191.6,
+    "log": "E:\\DRDO\\data\\training_logs\\eval_fusion.log"
+  },
+  {
+    "stage": "eval_health",
+    "returncode": 0,
+    "elapsed_s": 42.9,
+    "log": "E:\\DRDO\\data\\training_logs\\eval_health.log"
+  },
+  {
+    "stage": "train_rul",
+    "returncode": 0,
+    "elapsed_s": 143.1,
+    "log": "E:\\DRDO\\data\\training_logs\\train_rul.log"
+  },
+  {
+    "stage": "eval_federated",
+    "returncode": 0,
+    "elapsed_s": 5.9,
+    "log": "E:\\DRDO\\data\\training_logs\\eval_federated.log"
+  }
+]

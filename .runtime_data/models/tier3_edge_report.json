@@ -1,0 +1,19 @@
+{
+  "n_features": 23,
+  "sequence_length": 30,
+  "float_bytes": 153186,
+  "int8_bytes": 52111,
+  "size_ratio": 2.94,
+  "float_ms_median": 0.476,
+  "float_ms_p95": 0.617,
+  "int8_ms_median": 0.52,
+  "int8_ms_p95": 0.678,
+  "speedup": 0.91,
+  "max_delta": {
+    "anomaly": 3.32249,
+    "fault": 8.22454,
+    "severity": 1.95002
+  },
+  "decisions_changed": 5,
+  "windows_compared": 300
+}

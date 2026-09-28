@@ -1,0 +1,2453 @@
+[
+ {
+  "index": 0,
+  "frame": 1,
+  "label": "HEALTHY",
+  "camera": "FV_CAM_00",
+  "cameraSource": "fixed view",
+  "assign": {}
+ },
+ {
+  "index": 1,
+  "frame": 41,
+  "label": "MISFIRE cyl1 [ORANGE]",
+  "camera": "FV_CAM_01",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_SPARK_PLUGS_CYL_1_3": [
+    2,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_01": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_01": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 2,
+  "frame": 81,
+  "label": "MISFIRE cyl2 [ORANGE]",
+  "camera": "FV_CAM_02",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_SPARK_PLUGS_CYL_2_4": [
+    2,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_02": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_02": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_02": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 3,
+  "frame": 121,
+  "label": "MISFIRE cyl3 [ORANGE]",
+  "camera": "FV_CAM_03",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_SPARK_PLUGS_CYL_1_3": [
+    2,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 4,
+  "frame": 161,
+  "label": "MISFIRE cyl4 [ORANGE]",
+  "camera": "FV_CAM_04",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_SPARK_PLUGS_CYL_2_4": [
+    2,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_04": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_04": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_04": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 5,
+  "frame": 201,
+  "label": "MISFIRE cyl1 magnitude>0.5 -> progresses to cyl3 (coil group) [ORANGE]",
+  "camera": "FV_CAM_05",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_SPARK_PLUGS_CYL_1_3": [
+    2,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_01": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_01": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 6,
+  "frame": 241,
+  "label": "INJECTOR_ABNORMAL cyl1 [YELLOW]",
+  "camera": "FV_CAM_06",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_1_3": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_1_3": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_01": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 7,
+  "frame": 281,
+  "label": "INJECTOR_ABNORMAL cyl2 [YELLOW]",
+  "camera": "FV_CAM_07",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_2_4": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_2_4": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_02": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_02": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 8,
+  "frame": 321,
+  "label": "INJECTOR_ABNORMAL cyl3 [YELLOW]",
+  "camera": "FV_CAM_08",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_1_3": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_1_3": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 9,
+  "frame": 361,
+  "label": "INJECTOR_ABNORMAL cyl4 [YELLOW]",
+  "camera": "FV_CAM_09",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_2_4": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_2_4": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_04": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_04": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 10,
+  "frame": 401,
+  "label": "INJECTOR_ABNORMAL cylinder=null (all) [YELLOW]",
+  "camera": "FV_CAM_10",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_1_3": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_2_4": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_1_3": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_01": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_2_4": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_02": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_02": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_04": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_04": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 11,
+  "frame": 441,
+  "label": "COOLING_DEGRADATION [YELLOW]",
+  "camera": "FV_CAM_11",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_02": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_04": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_WATER_PUMP": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_HOSES": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_EXPANSION_TANK": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_COOLANT_TEMP": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 12,
+  "frame": 481,
+  "label": "LUBRICATION_ISSUE [YELLOW]",
+  "camera": "FV_CAM_12",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_OIL_TANK": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_OIL_PUMP": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_OIL_FILTER": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_OIL_LINES_TURBO": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_TURBO_OIL_SUMP": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_CRANKSHAFT": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_1_3": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_2_4": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_PRESSURE": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_TEMP": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 13,
+  "frame": 521,
+  "label": "SENSOR_DRIFT oil_temperature [SUSPECT]",
+  "camera": "FV_CAM_13",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_SENSOR_OIL_TEMP": [
+    4,
+    0
+   ]
+  }
+ },
+ {
+  "index": 14,
+  "frame": 561,
+  "label": "SENSOR_DRIFT coolant_temperature [SUSPECT]",
+  "camera": "FV_CAM_14",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_SENSOR_COOLANT_TEMP": [
+    4,
+    0
+   ]
+  }
+ },
+ {
+  "index": 15,
+  "frame": 601,
+  "label": "SENSOR_DRIFT oil_pressure [SUSPECT]",
+  "camera": "FV_CAM_15",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_SENSOR_OIL_PRESSURE": [
+    4,
+    0
+   ]
+  }
+ },
+ {
+  "index": 16,
+  "frame": 641,
+  "label": "SENSOR_DRIFT manifold_pressure [SUSPECT]",
+  "camera": "FV_CAM_16",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_SENSORS_MAP_MAT": [
+    4,
+    0
+   ]
+  }
+ },
+ {
+  "index": 17,
+  "frame": 681,
+  "label": "SENSOR_DRIFT egt [SUSPECT]",
+  "camera": "FV_CAM_17",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_EGT_SENSORS": [
+    4,
+    0
+   ]
+  }
+ },
+ {
+  "index": 18,
+  "frame": 721,
+  "label": "SENSOR_DRIFT cht [SUSPECT] telemetry-only",
+  "camera": "FV_CAM_18",
+  "cameraSource": "fixed view",
+  "assign": {}
+ },
+ {
+  "index": 19,
+  "frame": 761,
+  "label": "SENSOR_DRIFT fuel_flow [SUSPECT] telemetry-only",
+  "camera": "FV_CAM_19",
+  "cameraSource": "fixed view",
+  "assign": {}
+ },
+ {
+  "index": 20,
+  "frame": 801,
+  "label": "SENSOR_DRIFT rpm [SUSPECT] telemetry-only",
+  "camera": "FV_CAM_20",
+  "cameraSource": "fixed view",
+  "assign": {}
+ },
+ {
+  "index": 21,
+  "frame": 841,
+  "label": "COMBUSTION_INSTABILITY cyl1 [YELLOW]",
+  "camera": "FV_CAM_21",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_CYLINDER_HEAD_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_01": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_01": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_THROTTLE_BODY": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIRBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBOCHARGER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_INTAKE_HOSE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WASTEGATE_ACTUATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTERCOOLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OVERBOOST_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_BOOST_CONTROL_SOLENOID_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_MANIFOLD": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_MUFFLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_PRESSURE_REGULATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_1_3": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_LINES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_1_3": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WATER_PUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_HOSES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_EXPANSION_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBO_OIL_SUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_PUMP": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_003": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_FILTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_LINES_TURBO": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GENERATOR_IGNITION_HOUSING": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_COOLANT_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_STARTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_PRESSURE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WIRING_HARNESS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSORS_MAP_MAT": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_001": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_002": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EGT_SENSORS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUSEBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AMBIENT_AIR_SENSOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_ECU": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GEARBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_ENGINE_MOUNT_FRAME": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_BAFFLES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKSHAFT": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_01": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_PISTON_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_04": [
+    7,
+    0
+   ]
+  }
+ },
+ {
+  "index": 22,
+  "frame": 881,
+  "label": "COMBUSTION_INSTABILITY cyl2 [YELLOW]",
+  "camera": "FV_CAM_22",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_CYLINDER_HEAD_02": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_02": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_02": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_THROTTLE_BODY": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIRBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBOCHARGER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_INTAKE_HOSE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WASTEGATE_ACTUATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTERCOOLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OVERBOOST_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_BOOST_CONTROL_SOLENOID_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_MANIFOLD": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_MUFFLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_PRESSURE_REGULATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_2_4": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_FUEL_LINES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_2_4": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WATER_PUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_HOSES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_EXPANSION_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBO_OIL_SUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_PUMP": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_003": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_FILTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_LINES_TURBO": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GENERATOR_IGNITION_HOUSING": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_COOLANT_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_STARTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_PRESSURE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WIRING_HARNESS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSORS_MAP_MAT": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_001": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_002": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EGT_SENSORS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUSEBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AMBIENT_AIR_SENSOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_ECU": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GEARBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_ENGINE_MOUNT_FRAME": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_BAFFLES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKSHAFT": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_02": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_PISTON_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_04": [
+    7,
+    0
+   ]
+  }
+ },
+ {
+  "index": 23,
+  "frame": 921,
+  "label": "COMBUSTION_INSTABILITY cyl3 [YELLOW]",
+  "camera": "FV_CAM_23",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_CYLINDER_HEAD_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_03": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_THROTTLE_BODY": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIRBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBOCHARGER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_INTAKE_HOSE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WASTEGATE_ACTUATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTERCOOLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OVERBOOST_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_BOOST_CONTROL_SOLENOID_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_MANIFOLD": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_MUFFLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_PRESSURE_REGULATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_1_3": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_LINES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_1_3": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WATER_PUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_HOSES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_EXPANSION_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBO_OIL_SUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_PUMP": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_003": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_FILTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_LINES_TURBO": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GENERATOR_IGNITION_HOUSING": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_COOLANT_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_STARTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_PRESSURE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WIRING_HARNESS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSORS_MAP_MAT": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_001": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_002": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EGT_SENSORS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUSEBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AMBIENT_AIR_SENSOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_ECU": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GEARBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_ENGINE_MOUNT_FRAME": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_BAFFLES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKSHAFT": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_03": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_PISTON_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_04": [
+    7,
+    0
+   ]
+  }
+ },
+ {
+  "index": 24,
+  "frame": 961,
+  "label": "COMBUSTION_INSTABILITY cyl4 [YELLOW]",
+  "camera": "FV_CAM_24",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_CYLINDER_HEAD_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_04": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_04": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_VALVE_COVER_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_04": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_THROTTLE_BODY": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIRBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBOCHARGER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_INTAKE_HOSE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WASTEGATE_ACTUATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTERCOOLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OVERBOOST_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_BOOST_CONTROL_SOLENOID_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_MANIFOLD": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_MUFFLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_PRESSURE_REGULATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_2_4": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_FUEL_LINES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_2_4": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WATER_PUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_HOSES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_EXPANSION_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBO_OIL_SUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_PUMP": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_003": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_FILTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_LINES_TURBO": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GENERATOR_IGNITION_HOUSING": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_COOLANT_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_STARTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_PRESSURE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WIRING_HARNESS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSORS_MAP_MAT": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_001": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_002": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EGT_SENSORS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUSEBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AMBIENT_AIR_SENSOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_ECU": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GEARBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_ENGINE_MOUNT_FRAME": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_BAFFLES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKSHAFT": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_04": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_04": [
+    7,
+    0
+   ]
+  }
+ },
+ {
+  "index": 25,
+  "frame": 1001,
+  "label": "COMBUSTION_INSTABILITY cylinder=null (all) [YELLOW]",
+  "camera": "FV_CAM_25",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_CYLINDER_HEAD_02": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_04": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_01": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_02": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_03": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_CYLINDER_04": [
+    8,
+    1
+   ],
+   "ROTAX_915IS_VALVE_COVER_02": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_04": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_01": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_THROTTLE_BODY": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIRBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBOCHARGER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_INTAKE_HOSE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WASTEGATE_ACTUATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTERCOOLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OVERBOOST_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_BOOST_CONTROL_SOLENOID_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_MANIFOLD": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_MUFFLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_PRESSURE_REGULATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_1_3": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_2_4": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_FUEL_LINES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_1_3": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_2_4": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WATER_PUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_HOSES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_EXPANSION_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBO_OIL_SUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_PUMP": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_003": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_FILTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_LINES_TURBO": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GENERATOR_IGNITION_HOUSING": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_COOLANT_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_STARTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_PRESSURE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WIRING_HARNESS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSORS_MAP_MAT": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_001": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_002": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EGT_SENSORS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUSEBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AMBIENT_AIR_SENSOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_ECU": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GEARBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_ENGINE_MOUNT_FRAME": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_BAFFLES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKSHAFT": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_01": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_PISTON_02": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_PISTON_03": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_PISTON_04": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_04": [
+    7,
+    0
+   ]
+  }
+ },
+ {
+  "index": 26,
+  "frame": 1041,
+  "label": "OVERHEATING_TREND [YELLOW]",
+  "camera": "FV_CAM_26",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_AIR_BAFFLES": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_01": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_02": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_03": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_04": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_02": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_04": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_HOSES": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_EXPANSION_TANK": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_COOLANT_TEMP": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 27,
+  "frame": 1081,
+  "label": "ABNORMAL_VIBRATION [YELLOW]",
+  "camera": "FV_CAM_27",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_CYLINDER_HEAD_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_1_3": [
+    1,
+    1
+   ],
+   "ROTAX_915IS_CRANKCASE_HALF_CYL_2_4": [
+    1,
+    1
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTAKE_MANIFOLD_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_THROTTLE_BODY": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIRBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBOCHARGER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_INTAKE_HOSE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WASTEGATE_ACTUATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_INTERCOOLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OVERBOOST_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_BOOST_CONTROL_SOLENOID_VALVE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_PIPES_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EXHAUST_MANIFOLD": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_MUFFLER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_PRESSURE_REGULATOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_RAIL_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_INJECTORS_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUEL_LINES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_1_3": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SPARK_PLUGS_CYL_2_4": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WATER_PUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_HOSES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_COOLANT_EXPANSION_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_TURBO_OIL_SUMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_PUMP": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_003": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_FILTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_LINES_TURBO": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_OIL_TANK": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GENERATOR_IGNITION_HOUSING": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_COOLANT_TEMP": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_STARTER": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_PRESSURE": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_WIRING_HARNESS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_SENSORS_MAP_MAT": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_001": [
+    7,
+    0
+   ],
+   "UNKNOWN_COMPONENT_002": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_EGT_SENSORS": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_FUSEBOX": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AMBIENT_AIR_SENSOR": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_ECU": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_GEARBOX": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_ENGINE_MOUNT_FRAME": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_AIR_BAFFLES": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CRANKSHAFT": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_PISTON_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_PISTON_04": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_01": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_02": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_03": [
+    7,
+    0
+   ],
+   "ROTAX_915IS_CONNECTING_ROD_04": [
+    7,
+    0
+   ]
+  }
+ },
+ {
+  "index": 28,
+  "frame": 1121,
+  "label": "VISUAL_STATE_PALETTE (VC1 warn-Y, VC3 warn-O, H1 critical, oilT suspect, oilP invalid, H3 recovering, C3 context)",
+  "camera": "FV_CAM_28",
+  "cameraSource": "fixed view",
+  "assign": {
+   "ROTAX_915IS_VALVE_COVER_01": [
+    8,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    2,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_01": [
+    3,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_TEMP": [
+    4,
+    0
+   ],
+   "ROTAX_915IS_SENSOR_OIL_PRESSURE": [
+    5,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    6,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_03": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 29,
+  "frame": 1161,
+  "label": "MISFIRE cyl3 [RED -> CRITICAL]",
+  "camera": "FV_CAM_29",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_SPARK_PLUGS_CYL_1_3": [
+    3,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_HEAD_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_CYLINDER_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_VALVE_COVER_03": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_COILS": [
+    1,
+    0
+   ],
+   "ROTAX_915IS_IGNITION_LEADS": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "index": 30,
+  "frame": 1201,
+  "label": "MISFIRE cyl3 cleared -> RECOVERING",
+  "camera": "FV_CAM_30",
+  "cameraSource": "camera_hints.json",
+  "assign": {
+   "ROTAX_915IS_SPARK_PLUGS_CYL_1_3": [
+    6,
+    0
+   ]
+  }
+ },
+ {
+  "index": 31,
+  "frame": 1241,
+  "label": "HEALTHY (all faults cleared)",
+  "camera": "FV_CAM_31",
+  "cameraSource": "fixed view",
+  "assign": {}
+ }
+]

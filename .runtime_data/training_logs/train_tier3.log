@@ -1,0 +1,64 @@
+loading and windowing (stratified engine split)...
+  train  19,940 windows of 30x23   healthy   4,560
+  val     7,130 windows of 30x23   healthy   1,585
+  test    6,860 windows of 30x23   healthy   1,395
+
+autoencoder: fitting on 4,560 healthy windows (val 1,585)
+  40 epochs in 16s, best epoch 40 val 0.01062
+  reconstruction threshold at the 95th percentile of healthy: 0.01539
+
+classifier: fitting on 19,940 windows
+  33 epochs in 106s, best epoch 23 val 2.1781  (early stop)
+
+======================================================================
+TIER 3 ON HELD-OUT ENGINES
+======================================================================
+
+LSTM autoencoder (unsupervised, threshold = healthy 95th pct)
+  ROC-AUC 0.973   precision 0.965  recall 0.943  F1 0.954  FPR 0.108
+
+Multi-task anomaly head (supervised)
+  threshold 0.12 (fitted on training predictions)
+  ROC-AUC 0.916   precision 0.975  recall 0.866  F1 0.917  FPR 0.070
+
+Fault classification (8 classes, multi-label, per-class thresholds)
+  macro precision 0.625  macro recall 0.752  macro-F1 0.655  exact-match 0.574
+  fault                      thr   prec  recall     F1  support
+  misfire                   0.16  0.902   0.988  0.943      410
+  injector_abnormal         0.40  0.765   0.965  0.853      660
+  cooling_degradation       0.60  0.677   0.346  0.458      260
+  lubrication_issue         0.50  0.498   0.810  0.617    1,080
+  sensor_drift              0.60  0.341   0.273  0.303    1,305
+  combustion_instability    0.56  0.358   0.902  0.513      225
+  overheating_trend         0.22  0.576   0.907  0.704      570
+  abnormal_vibration        0.34  0.880   0.825  0.852      435
+
+Materiality on the test engines (material = >= 50 windows AND mean severity >= 0.20)
+  fault                     engines  material   F1 all  F1 material
+  misfire                         3         3    0.943        0.994
+  injector_abnormal               3         3    0.853        0.978
+  cooling_degradation             4         2    0.458        0.397
+  lubrication_issue               3         3    0.617        0.868
+  sensor_drift                    3         3    0.303        0.429
+  combustion_instability          3         3    0.513        0.921
+  overheating_trend               3         2    0.704        0.950
+  abnormal_vibration              2         2    0.852        0.904
+
+Anomaly recall by fault severity
+  severity band       windows   recall
+  0.05 - 0.20             115    0.461
+  0.20 - 0.50            1280    0.933
+  0.50 - 1.01            2800    0.908
+
+Severity head: mean absolute error 0.146 (target in [0, 1])
+
+----------------------------------------------------------------------
+PRD Part 2 s11.1 Tier-3 targets, on engines never seen in training:
+  anomaly precision     0.975  target > 0.85   MET
+  anomaly recall        0.866  target > 0.90   NOT MET
+  anomaly F1            0.917  target > 0.87   MET
+  fault macro-F1        0.655  target > 0.82   NOT MET
+  false-positive rate   0.070  target < 0.05   NOT MET
+----------------------------------------------------------------------
+total 126s
+saved -> E:\DRDO\data\models\tier3.pt

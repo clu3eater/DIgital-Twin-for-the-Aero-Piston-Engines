@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Council Round 2 — Fix List</title>
+<style>
+  :root{--ink:#14181d;--dim:#5b6672;--line:#dfe4ea;--bg:#fbfcfd;--card:#fff;
+        --red:#b3261e;--amber:#8a6100;--green:#1c6b3f;--blue:#1d4e89;--wash:#f2f5f8;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:34px 20px 70px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:26px}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700}
+  h1{font-size:26px;line-height:1.22;margin:8px 0 6px;letter-spacing:-.015em}
+  .sub{color:var(--dim);font-size:14px;margin:0}
+  h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+     font-weight:700;margin:34px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:17px 19px;margin:12px 0}
+  .card.done{border-left:4px solid var(--green)}
+  .card.warn{border-left:4px solid var(--red)}
+  .card.skip{border-left:4px solid var(--dim)}
+  .card h3{margin:0 0 7px;font-size:15.5px;letter-spacing:-.01em}
+  .card p{margin:0 0 9px} .card p:last-child{margin-bottom:0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700}
+  .scroll{overflow-x:auto}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;
+       text-transform:uppercase;padding:2.5px 8px;border-radius:20px;white-space:nowrap}
+  .t-done{background:#e7f4ed;color:var(--green)}
+  .t-skip{background:#eceff2;color:var(--dim)}
+  .t-warn{background:#fdecea;color:var(--red)}
+  .t-next{background:#e8effa;color:var(--blue)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:7px;margin:9px 0;overflow:hidden}
+  summary{cursor:pointer;padding:13px 17px;font-weight:650;font-size:14.5px;list-style:none;
+          display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"›";transform:rotate(90deg);color:var(--dim);font-size:19px;line-height:1}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  details[open] summary::after{transform:rotate(-90deg)}
+  .body{padding:15px 17px;font-size:14.2px;color:#2a3138}
+  .verdict{background:#101418;color:#eef2f6;border-radius:8px;padding:22px 24px;margin:14px 0}
+  .verdict h3{margin:0 0 10px;font-size:17px;color:#fff}
+  .verdict p{margin:0 0 11px;color:#ccd5de} .verdict strong{color:#fff}
+  .one{background:var(--blue);color:#fff;border-radius:8px;padding:21px 24px;margin:16px 0}
+  .one .eyebrow{color:#b9cdea}
+  .one p{margin:7px 0 0;font-size:16px;line-height:1.55}
+  code{background:var(--wash);padding:1.5px 5px;border-radius:4px;font-size:12.8px;
+       font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:13px 15px}
+  .stat .n{font-size:20px;font-weight:700;letter-spacing:-.02em}
+  .stat .l{font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.4}
+  .n.green{color:var(--green)} .n.red{color:var(--red)}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px}
+  ul{margin:8px 0;padding-left:20px} li{margin:5px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">LLM Council · Round 2 · Executed</div>
+  <h1>The fix list — and what was actually done</h1>
+  <p class="sub">Five advisors on priority order, then the work carried out and verified. All 660 tests pass.</p>
+</header>
+
+<div class="grid">
+  <div class="stat"><div class="n green">3</div><div class="l">council items completed</div></div>
+  <div class="stat"><div class="n green">660</div><div class="l">tests passing, 0 failed</div></div>
+  <div class="stat"><div class="n red">2</div><div class="l">published metrics were better than reality</div></div>
+  <div class="stat"><div class="n green">95.3</div><div class="l">ms p95 tick, one core, 3 clients</div></div>
+</div>
+
+<h2>Where the council agreed</h2>
+
+<div class="card warn">
+  <h3>Unanimous, 5 of 5: wire the calibrated probability into the decision</h3>
+  <p>Every advisor independently reached the same #1. The First Principles Thinker put it most sharply: <em>"The PS's stated grievance is that existing systems are threshold-based and reactive. Your decision layer is threshold-based and reactive — it branches on <code>chi &lt; X</code> and <code>rul_hours &lt; Y</code>. Nothing else. The finding isn't that a model is unused. It's that you have not yet built the thing the PS asked for, and you already have the parts."</em></p>
+</div>
+
+<div class="card warn">
+  <h3>4 of 5: reconcile the contradicting metrics before a judge finds them</h3>
+  <p>The Executor read the actual trained artifact and found the dispute was worse than "two documents disagree" — it was three documents, three answers, one training run.</p>
+</div>
+
+<div class="card warn">
+  <h3>4 of 5: measure latency, because "Real-Time" is the PS title's first phrase</h3>
+  <p>Flagged by all three peer reviewers in round 1 as the thing every advisor had missed. In round 2 the Executor found the instrument already existed and nothing was driving it.</p>
+</div>
+
+<h2>Where the council clashed</h2>
+<div class="scroll">
+<table>
+  <tr><th>Question</th><th>Positions</th><th>Resolution</th></tr>
+  <tr>
+    <td><strong>Console tests?</strong></td>
+    <td>The Contrarian called it <em>"the safe-looking trap — a two-day yak-shave, no judge runs <code>npm test</code>."</em> The Outsider: <em>"judges click buttons, they don't read your test suite."</em> The Executor costed it at ~3 h for zero judge-visible gain.</td>
+    <td><strong>4 of 5 say skip or minimal.</strong> Not done. The Outsider's substitute is better value: click every button twice on the demo machine.</td>
+  </tr>
+  <tr>
+    <td><strong>Replace the RUL trigger, or add beside it?</strong></td>
+    <td>The Contrarian warned a replacement <em>"can dark the demo"</em> if the new path misfires.</td>
+    <td><strong>Additive.</strong> Implemented as an OR-clause; no existing trigger changed.</td>
+  </tr>
+</table>
+</div>
+
+<h2>What was actually done</h2>
+
+<div class="card done">
+  <h3><span class="tag t-done">Done</span> &nbsp;1. The probability now decides something</h3>
+  <p><code>or_p_fail_above</code> sits beside <code>or_rul_below_hours</code> on the overhaul trigger, with the horizon named in config. Threshold 0.35 against a 25 h base rate of 0.053 — an overhaul is 400 hours and five lakh, so it does not fire on a maybe.</p>
+  <p><strong>Five tests pin it</strong>, including the case the RUL misses entirely — healthy composite health, 900 h of nominal life remaining, 80% chance of failure within 25 h — and the case that must stay silent: an unavailable head is <em>not</em> a low probability.</p>
+  <p>Verified in the running system, not just in unit tests: the tick completes with no scope error, the survival head reports available, and advisories fire.</p>
+</div>
+
+<div class="card done">
+  <h3><span class="tag t-done">Done</span> &nbsp;2. Three documents, three answers, one training run</h3>
+  <p>The Executor's catch, verified independently against <code>data/models/tier3_report.json</code>:</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Metric</th><th>Artifact (real)</th><th>Audit claimed</th><th>Deviations doc claimed</th></tr>
+    <tr><td>macro-F1</td><td>0.655</td><td>0.652</td><td>0.750</td></tr>
+    <tr><td><strong>exact-match</strong></td><td><strong>0.574</strong></td><td><strong>0.829</strong></td><td>—</td></tr>
+    <tr><td><strong>severity MAE</strong></td><td><strong>0.146</strong></td><td><strong>0.089</strong></td><td>—</td></tr>
+    <tr><td>cooling F1</td><td>0.458</td><td>—</td><td>0.112</td></tr>
+  </table>
+  </div>
+  <p><strong>Two figures were published better than the model achieved</strong> — exact-match by 0.255. That is the direction that costs trust rather than merely being wrong.</p>
+  <p>The audit now <em>reads the artifact</em>, so it cannot drift again: retrain, and the compliance report moves with the model. It also names the weakest class unprompted, because a macro-F1 is a mean over eight classes and hides the one that isn't working. That class is <strong><code>sensor_drift</code> at F1 0.303</strong> — not <code>cooling_degradation</code>, whose 0.112 figure was stale.</p>
+</div>
+
+<div class="card done">
+  <h3><span class="tag t-done">Done</span> &nbsp;3. "Real-Time" now has a measured number</h3>
+  <p>New <code>scripts/latency_bench.py</code>. Pinned to one core with three concurrent console readers — the closest honest proxy for edge hardware without the hardware:</p>
+  <p style="font-family:ui-monospace,monospace;font-size:13.5px;background:var(--wash);padding:11px 13px;border-radius:6px">p50 <strong>45.3 ms</strong> &nbsp; p95 <strong>95.3 ms</strong> &nbsp; p99 <strong>144.0 ms</strong> &nbsp; max 458.3 ms &nbsp;— against a 200 ms p95 budget</p>
+  <p>The script states what it does <em>not</em> measure — this is tick compute, not sensor-to-screen — and that caveat ships inside the artifact and inside the compliance evidence, not in a footnote someone can lose.</p>
+  <p>The core pinning failed silently on Windows the first time and the script <em>said so</em> rather than reporting unthrottled figures as throttled. Fixed; the misleading artifact from that run was deleted rather than kept.</p>
+</div>
+
+<div class="card done">
+  <h3><span class="tag t-done">Done</span> &nbsp;4. The score now says who wrote the exam</h3>
+  <p>"97.7% weighted completion" now prints a disclosure directly beneath it: this repository wrote the requirement list, the checks, and the weights. Where it cannot be missed, rather than waiting to be found by someone less friendly.</p>
+</div>
+
+<div class="card skip">
+  <h3><span class="tag t-skip">Skipped, deliberately</span> &nbsp;Console test suite, RUL retraining, ARM, transfer-gap code</h3>
+  <p>All four were explicitly ruled out by the council. Retraining RUL is a research programme against a measured ceiling; ARM has no hardware; the transfer gap is a slide, not code. Each risks a broken demo for points no judge scores.</p>
+</div>
+
+<h2>Corrections I made to the council</h2>
+<div class="card warn">
+  <h3>The Executor's most dramatic claim was wrong</h3>
+  <p>It reported that <code>edge_footprint.json</code> records <code>"platform": "nt win32"</code> while the audit presents those figures as "Raspberry Pi 4" — calling it <em>"the one line that can end the round."</em></p>
+  <p><strong>Not true.</strong> Read in full, the audit uses the Pi's 2 GB as a <em>comparison denominator</em> ("3.4% of the smallest Pi 4"), the very next line already states <em>"measured on x86-64; NOT an on-target result"</em>, and the item is already marked PARTIAL. The disclosure was already there. Acted on nothing.</p>
+  <p>Its metrics finding, by contrast, was correct and more serious than round 1 had established — which is the argument for checking each claim rather than trusting or dismissing the source wholesale.</p>
+</div>
+
+<h2>What the council says to do next</h2>
+<div class="one">
+  <div class="eyebrow">Next</div>
+  <p>Publish <code>sensor_drift</code> F1 0.303 and the <strong>late-55%</strong> RUL figure as stated limitations, in your own words, on your own slide — before anyone finds them. Both are now true, verified and in the repo; the only remaining risk is that a judge discovers them instead of being told.</p>
+</div>
+
+<h2>The advisors, in full</h2>
+
+<details><summary>The Contrarian — the safe-looking trap</summary><div class="body">
+<p>The fatal flaw isn't any single metric. It's that your system's errors are <strong>biased toward "keep flying."</strong> 55% late on RUL means over half your advisories are optimistic in the unsafe direction, and the advisory rules key on exactly that number while the calibrated model watches from the sidelines. A judge asks "what if RUL says 200 h and it fails at 20?" and you have no answer.</p>
+<p>Add survival as an <strong>additive OR-clause</strong> — new rule IDs, existing <code>rul_below_hours</code> untouched. If the new path misfires, the old one still fires. Never a replacement; a replacement can dark the demo. Then decide on a conservative RUL quantile — display the mean, decide on the floor. That kills the 55% by construction.</p>
+<p><strong>The safe-looking trap:</strong> standing up console test infrastructure. Vitest + RTL + jsdom + WebSocket mocks is a two-day yak-shave, no judge runs <code>npm test</code>. Write three smoke tests, or none.</p>
+</div></details>
+
+<details><summary>The First Principles Thinker — you're ordering by the wrong criterion</summary><div class="body">
+<p><strong>You're ordering by metric distance-from-target. Order by what a wrong answer costs.</strong></p>
+<p>The PS's stated grievance is that existing systems are "threshold-based and reactive." Your decision layer <em>is</em> threshold-based and reactive: <code>advisory.py</code> branches on <code>chi &lt; X</code> and <code>rul_hours &lt; Y</code>, nothing else. You built the one artifact in the repo that answers the PS's actual complaint and left it as decoration. <strong>The finding isn't "a model is unused." It's that you have not yet built the thing the PS asked for, and you already have the parts.</strong></p>
+<p>Demote point RUL to a displayed trend with its interval. Late-55% at RMSE 117.7 h is not a number to dispatch aircraft on. You cannot fix it — you can stop depending on it.</p>
+<p>Declared limits read as rigour. Undeclared ones read as ignorance.</p>
+</div></details>
+
+<details><summary>The Expansionist — which fixes are secretly opportunities</summary><div class="body">
+<p>Wiring the probability isn't a chore — it converts your worst finding into <em>"risk-based decisioning, not threshold-chasing,"</em> and makes the number on screen the number that decides.</p>
+<p><strong>NGAFID is your piston answer and you're underselling it.</strong> Real Lycoming/Continental fleet data, published 5-fold protocol, ROC-AUC 0.772/0.764 against published Conv-MHSA 0.826/0.775 — within 1–6% of state of the art on <em>someone else's</em> data. Stop saying "no real engine data." Say "SOTA parity on the only public piston-engine fleet corpus." That is the externally verifiable claim my predecessor lacked.</p>
+<p>Claim ISO 13374/OSA-CBM — six blocks implemented, zero claimed. Lead with <code>test_rig.py</code>; the PS names test rigs explicitly and almost nobody builds one.</p>
+</div></details>
+
+<details><summary>The Outsider — what actually sounds alarming</summary><div class="body">
+<p>What alarms me reading cold: the wiring gap and the contradicting documents. Everything else reads as "unfinished student project." Those two read as <strong>"they told me something untrue."</strong></p>
+<p>A judge doesn't need to understand engines to understand "the screen says one thing, the alarm uses another." If they find that themselves, every other number you showed them becomes suspect. Same with two of your own documents disagreeing — thirty seconds to spot, and it poisons the whole submission.</p>
+<p>Do not add dashboard tests; judges click buttons, they don't read your test suite. Instead, <strong>click every button yourself, twice, on the demo machine.</strong></p>
+</div></details>
+
+<details><summary>The Executor — costed from the actual code</summary><div class="body">
+<p>I read the files. Three things change the plan.</p>
+<p><strong>The metrics dispute is worse than "two documents disagree."</strong> <code>tier3_report.json</code> is the actual trained artifact: macro-F1 0.6554, exact-match 0.574, severity MAE 0.146, cooling 0.458. The audit hardcodes exact-match 0.829 — off by 0.25. The deviations doc says 0.750 and cites cooling at 0.112. Three numbers, none matching the artifact. A judge who opens the JSON finds it in 90 seconds.</p>
+<p><strong>The latency instrument already exists</strong> — per-tick elapsed is already collected and <code>run.py</code> already gates p95 &lt; 200 ms. Nothing to build.</p>
+<p>Wire survival into advisory: ~3 h. Fix the metrics: ~1.5 h. Run the latency harness: ~2 h.</p>
+<p><em style="color:var(--red)">Chairman note: this advisor also claimed the audit passes off Windows figures as Raspberry Pi measurements, calling it "the one line that can end the round." Verified and false — see corrections above.</em></p>
+</div></details>
+
+<footer>
+  <p><strong>Round 2 convened 10 September 2026.</strong> Five advisors in parallel, four with repository access. Every damaging claim verified against the repo before it was acted on — one was false and was discarded.</p>
+  <p>Round 1: <code>council-report-20260910-204711.html</code> · Commits <code>aad5e86</code>, <code>4f6da88</code></p>
+  <p><em>Method deviation, stated: the peer-review round was skipped this time. Convergence was already unanimous on the top three items and the chairman held verification results a reviewer would not have had. Round 1's peer review is what surfaced the latency gap acted on here.</em></p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.pkl filter=lfs diff=lfs merge=lfs -text
+*.onnx filter=lfs diff=lfs merge=lfs -text
+*.joblib filter=lfs diff=lfs merge=lfs -text
+*.npz filter=lfs diff=lfs merge=lfs -text
+*.parquet filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.tar.gz filter=lfs diff=lfs merge=lfs -text
+*.pdf filter=lfs diff=lfs merge=lfs -text
+
+# The engine model the console renders. Same treatment as the other large
+# binaries here: 19.3 MB of geometry does not belong in git objects, and a
+# clone that lacks it shows "ENGINE MODEL UNAVAILABLE" rather than the engine.
+*.glb filter=lfs diff=lfs merge=lfs -text

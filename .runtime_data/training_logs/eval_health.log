@@ -1,0 +1,33 @@
+test rows 68,600 across 20 engines
+truth CHI: min 0.518  median 0.811  max 1.000
+genuinely healthy rows: 13,950
+
+--- PRD s9.2 absolute thresholds ---
+  MAE vs truth        0.078
+  bias (est - truth)  +0.006
+  correlation         +0.543
+  healthy engines called DEGRADED (CHI<0.80):  10.2%
+  healthy engines called POOR/worse (CHI<0.70):   1.4%
+
+--- residual-normalised ---
+  MAE vs truth        0.069
+  bias (est - truth)  +0.021
+  correlation         +0.624
+  healthy engines called DEGRADED (CHI<0.80):   5.9%
+  healthy engines called POOR/worse (CHI<0.70):   0.1%
+
+--- residual + EMA smoothing (s9.4) ---
+  MAE vs truth        0.065
+  bias (est - truth)  +0.022
+  correlation         +0.657
+  healthy engines called DEGRADED (CHI<0.80):   2.9%
+  healthy engines called POOR/worse (CHI<0.70):   0.0%
+
+==================================================================
+  MAE                 0.078 -> 0.069 -> 0.065
+  correlation         +0.543 -> +0.624 -> +0.657
+  healthy mislabelled  10.2% -> 5.9% -> 2.9%
+==================================================================
+  (absolute -> residual-normalised -> plus the smoothing the PRD
+   already specifies for decisions in s9.4)
+total 42s

@@ -1,0 +1,47 @@
+loading, estimating health, windowing...
+  train 19,940 windows,  9,395 censored dropped -> 10,545 usable
+  val    7,130 windows,  2,760 censored dropped ->  4,370 usable
+  test   6,860 windows,  2,740 censored dropped ->  4,120 usable
+
+training the LSTM...
+  20 epochs in 54s, best epoch 5, val loss 1.1034  (early stop)
+  data-driven confidence (s12.5) = 1/(1+val_loss) = 0.475
+  conformal interval multiplier (95%, fitted on validation) = 9.32   [Gaussian assumption would use 1.96]
+
+======================================================================
+REMAINING USEFUL LIFE, ENGINES NEVER SEEN IN TRAINING
+======================================================================
+4,120 windows from 20 engines; physics estimate available on 46% of them
+
+  physics confidence, earned on validation the same way = 0.245   [was a hardcoded 0.800]
+  interval coverage on held-out engines: 84.3% (nominal 95%), mean width 386.4 h, mean |error| 104.7 h
+
+  estimator                   RMSE     MAE    MAPE      R2       NASA    late
+  LSTM (data-driven)         126.6   104.7    0.50   0.167      478.2     30%
+  physics extrapolation      162.5   124.4    0.78  -0.396   468974.0     33%
+  FUSED (s12.5)              142.4   115.7    0.52  -0.054      394.9     27%
+
+  RMSE split by whether the target is informative
+  band                                windows     RMSE     bias    late
+  below the cap (informative)            2410    116.8     -0.9    0.51
+  at the 400 h cap (constant)            1710    139.3   -123.7    0.00
+  all windows                            4120    126.6    -51.9    0.30
+
+  Fusion acceptance (conservatism, not accuracy):
+    late rate    fused 0.268 vs LSTM 0.301    PASS
+    RMSE cost    fused 142.4 vs LSTM 126.6 h, budget 14.1 h    FAIL
+
+----------------------------------------------------------------------
+PRD Part 2 s12.3 targets, best estimator:
+  (best by RMSE: LSTM (data-driven))
+  RMSE (flight hours)      126.634  target < 25.00    NOT MET
+  NASA score               478.168  target < 500.00   MET
+  MAPE                       0.495  target < 0.15     NOT MET
+  R2                         0.167  target > 0.85     NOT MET
+----------------------------------------------------------------------
+'late' is the fraction of windows where the estimate exceeded the
+true remaining life. It is the number to read first: an excellent
+RMSE achieved by over-predicting half the time is not safe to field.
+
+total 140s
+saved -> E:\DRDO\data\models\rul_lstm.pt

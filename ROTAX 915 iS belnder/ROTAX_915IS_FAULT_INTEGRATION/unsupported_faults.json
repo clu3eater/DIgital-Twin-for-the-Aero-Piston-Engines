@@ -1,0 +1,223 @@
+{
+  "schema": "rotax915is.unsupported_faults",
+  "version": "1.0.0",
+  "generated": "2026-09-16",
+  "sources": {
+    "faultRegister": {
+      "title": "ASTRA Hardware Fault Register",
+      "subtitle": "DRDO / iDEX PS 26054 - Reference engine Rotax 915 iS - read from the code, 16 Sep 2026",
+      "file": "Desktop/ASTRA Hardware Fault Register.html (content in ASTRA Hardware Fault Register_files/saved_resource.html)",
+      "role": "Source of truth for the fault taxonomy, wording, mechanisms, signatures and rule lists."
+    },
+    "codeCrossCheck": {
+      "checkout": "Desktop/ASTRA-main (1)/ASTRA-main",
+      "files": [
+        "layer2_physics/degradation.py (FaultMode, Pathway, _FAULT_ACCELERATION, FAULT_RAMP_HOURS)",
+        "layer2_physics/engine_sim.py (DRIFTABLE_CHANNELS, instrument set)",
+        "layer1_edge/can_ingest.py (ValueState, ingest channel names, derived quantities)",
+        "layer1_edge/edge_rules.py (37 rule ids, AlertLevel, AlertCategory, rule parameters, fault tags)",
+        "layer1_edge/can_simulator.py (cht_max / egt_max are the max of the per-cylinder readings)"
+      ],
+      "role": "Used only to obtain exact identifiers (enum values, channel names, rule ids and levels) for things the register names by function. Where code and register differ, the register wins and the difference is recorded."
+    },
+    "engineDocumentation": {
+      "title": "BRP-Rotax Operators Manual 915 i A Series Ed.0 Rev.1",
+      "role": "Component identification and cylinder numbering (already stored in the GLB node extras). p66: liquid cooled cylinder heads, ram air cooled cylinders, cooling air baffle; p69: radiator installed below the engine (airframe side)."
+    }
+  },
+  "statement": "A rule that exists for a fault the simulator never produces has never fired in this repository, and so has never been scored.",
+  "faults": [
+    {
+      "faultName": "Turbocharger failure — stuck wastegate, bearing seizure, boost leak",
+      "currentModelSupport": false,
+      "injectable": false,
+      "simulatorLimitation": "Only the slow pathway exists. No FaultMode touches turbocharger_condition, so a sudden turbo event cannot be injected or learned.",
+      "realHardwareSymptom": "RED MAP_CRIT (OVERBOOST) on a stuck wastegate; YELLOW MAT_HIGH on a failed intercooler; a manifold-pressure residual against the shadow for a boost leak. None has been exercised.",
+      "relatedRules": [
+        {
+          "ruleId": "MAP_CRIT",
+          "level": "RED",
+          "legend": "OVERBOOST",
+          "status": "exists in edge_rules.py; never exercised by a simulated fault"
+        },
+        {
+          "ruleId": "MAT_HIGH",
+          "level": "YELLOW",
+          "legend": "MAT HIGH",
+          "status": "exists in edge_rules.py; never exercised by a simulated fault"
+        }
+      ],
+      "componentsInModel": [
+        "ROTAX_915IS_TURBOCHARGER",
+        "ROTAX_915IS_WASTEGATE_ACTUATOR",
+        "ROTAX_915IS_INTERCOOLER"
+      ],
+      "futureIntegration": "Possible: needs a new FaultMode acting on turbocharger_condition / wastegate, plus training data. The geometry already exists.",
+      "displayPolicy": "Do not present as an AI-detected or simulated fault. If a real bus raises the listed rule, show the rule alert only."
+    },
+    {
+      "faultName": "Alternator or regulator failure",
+      "currentModelSupport": false,
+      "injectable": false,
+      "simulatorLimitation": "Alternator current is sensed but nothing degrades it; there is no electrical fault mode. The battery estimator only fits a resistance during a discharge event.",
+      "realHardwareSymptom": "ORANGE BUS_LOW or YELLOW BUS_HIGH on battery voltage. A regulator failing high has no rule beyond BUS_HIGH.",
+      "relatedRules": [
+        {
+          "ruleId": "BUS_LOW",
+          "level": "ORANGE",
+          "legend": "BUS VOLTS LOW",
+          "status": "exists in edge_rules.py; never exercised by a simulated fault"
+        },
+        {
+          "ruleId": "BUS_HIGH",
+          "level": "YELLOW",
+          "legend": "BUS VOLTS HIGH",
+          "status": "exists in edge_rules.py; never exercised by a simulated fault"
+        }
+      ],
+      "componentsInModel": [
+        "ROTAX_915IS_GENERATOR_IGNITION_HOUSING"
+      ],
+      "futureIntegration": "Possible: needs an electrical fault mode. The internal generator stator is not modelled separately (housing only).",
+      "displayPolicy": "Do not present as an AI-detected or simulated fault. If a real bus raises the listed rule, show the rule alert only."
+    },
+    {
+      "faultName": "Fuel pump, filter or rail-pressure loss",
+      "currentModelSupport": false,
+      "injectable": false,
+      "simulatorLimitation": "fuel_pressure in the simulator is the constant rail pressure plus noise. ORANGE FUELP_LOW can therefore never fire in simulation.",
+      "realHardwareSymptom": "FUELP_LOW would fire on a real bus; FUELF_LOW already covers the flow side because fuel flow is modelled.",
+      "relatedRules": [
+        {
+          "ruleId": "FUELP_LOW",
+          "level": "ORANGE",
+          "legend": "FUEL PRESS LOW",
+          "status": "exists in edge_rules.py; never exercised by a simulated fault"
+        }
+      ],
+      "componentsInModel": [
+        "ROTAX_915IS_FUEL_RAIL_CYL_1_3",
+        "ROTAX_915IS_FUEL_RAIL_CYL_2_4",
+        "ROTAX_915IS_FUEL_PRESSURE_REGULATOR",
+        "ROTAX_915IS_FUEL_LINES"
+      ],
+      "futureIntegration": "Possible: needs a modelled rail pressure. Fuel pumps and filter are not in the engine model.",
+      "displayPolicy": "Do not present as an AI-detected or simulated fault. If a real bus raises the listed rule, show the rule alert only."
+    },
+    {
+      "faultName": "Reduction gearbox wear",
+      "currentModelSupport": false,
+      "injectable": false,
+      "simulatorLimitation": "The gear-mesh term in the waveform scales with bearing wear (1 + 2·wear); there is no independent gearbox factor.",
+      "realHardwareSymptom": "A rising mesh order in the envelope spectrum, attributed to the bearing.",
+      "relatedRules": [],
+      "componentsInModel": [
+        "ROTAX_915IS_GEARBOX"
+      ],
+      "futureIntegration": "Possible: needs an independent gearbox wear factor and ground truth for the mesh order.",
+      "displayPolicy": "Do not present as an AI-detected or simulated fault. If a real bus raises the listed rule, show the rule alert only."
+    },
+    {
+      "faultName": "Ignition system degradation short of misfire",
+      "currentModelSupport": false,
+      "injectable": false,
+      "simulatorLimitation": "Coils and plugs exist only as the misfire step. A weakening coil, fouling plug or timing-drift ramp is not a separate mode.",
+      "realHardwareSymptom": "YELLOW IGN_DEV on timing deviation; MISFIRE once a cylinder actually drops.",
+      "relatedRules": [],
+      "componentsInModel": [
+        "ROTAX_915IS_IGNITION_COILS",
+        "ROTAX_915IS_IGNITION_LEADS",
+        "ROTAX_915IS_SPARK_PLUGS_CYL_1_3",
+        "ROTAX_915IS_SPARK_PLUGS_CYL_2_4"
+      ],
+      "futureIntegration": "Possible: needs a ramped ignition-degradation mode. IGN_DEV is listed by the register as the real-hardware symptom; in the code it is tagged combustion_instability.",
+      "displayPolicy": "Do not present as an AI-detected or simulated fault. If a real bus raises the listed rule, show the rule alert only."
+    },
+    {
+      "faultName": "Hard sensor failure — open circuit, short, stuck value",
+      "currentModelSupport": false,
+      "injectable": false,
+      "simulatorLimitation": "The validation chain catches range, rate and lane disagreement and honours the service code, but no such failure is ever injected, so it is never scored. A stuck-but-plausible value read identically on both lanes passes Tier 1.",
+      "realHardwareSymptom": "Open or short → INVALID by range. Stuck on both lanes → only the shadow-model residual can see it, and only on channels with SNR above 1.",
+      "relatedRules": [],
+      "componentsInModel": [
+        "ROTAX_915IS_SENSOR_OIL_PRESSURE",
+        "ROTAX_915IS_SENSOR_OIL_TEMP",
+        "ROTAX_915IS_SENSOR_COOLANT_TEMP",
+        "ROTAX_915IS_SENSORS_MAP_MAT",
+        "ROTAX_915IS_EGT_SENSORS"
+      ],
+      "futureIntegration": "Possible: the INVALID value state and HIGHLIGHT_INVALID render state already exist; needs injected hard failures to be scored.",
+      "displayPolicy": "Do not present as an AI-detected or simulated fault. If a real bus raises the listed rule, show the rule alert only."
+    },
+    {
+      "faultName": "Cylinder, ring, valve and exhaust wear",
+      "currentModelSupport": false,
+      "injectable": false,
+      "simulatorLimitation": "No compression-loss or valve-seat pathway; no exhaust leak. Combustion deposits is the nearest proxy.",
+      "realHardwareSymptom": "An EGT or fuel-flow residual with no named cause.",
+      "relatedRules": [],
+      "componentsInModel": [
+        "ROTAX_915IS_CYLINDER_01",
+        "ROTAX_915IS_CYLINDER_02",
+        "ROTAX_915IS_CYLINDER_03",
+        "ROTAX_915IS_CYLINDER_04",
+        "ROTAX_915IS_PISTON_01",
+        "ROTAX_915IS_PISTON_02",
+        "ROTAX_915IS_PISTON_03",
+        "ROTAX_915IS_PISTON_04",
+        "ROTAX_915IS_CYLINDER_HEAD_01",
+        "ROTAX_915IS_CYLINDER_HEAD_02",
+        "ROTAX_915IS_CYLINDER_HEAD_03",
+        "ROTAX_915IS_CYLINDER_HEAD_04",
+        "ROTAX_915IS_EXHAUST_MANIFOLD",
+        "ROTAX_915IS_EXHAUST_PIPES_CYL_1_3",
+        "ROTAX_915IS_EXHAUST_PIPES_CYL_2_4"
+      ],
+      "futureIntegration": "Possible: needs compression-loss / valve-seat / exhaust-leak pathways. Valves and rings are not modelled as geometry.",
+      "displayPolicy": "Do not present as an AI-detected or simulated fault. If a real bus raises the listed rule, show the rule alert only."
+    },
+    {
+      "faultName": "Propeller and engine-mount faults",
+      "currentModelSupport": false,
+      "injectable": false,
+      "simulatorLimitation": "1× unbalance and 2× misalignment are in the waveform at fixed amplitude; nothing moves them.",
+      "realHardwareSymptom": "VIB_HIGH on RMS; the order analysis would place it at 1× or 2× but nothing is trained on that.",
+      "relatedRules": [
+        {
+          "ruleId": "VIB_HIGH",
+          "level": "ORANGE",
+          "legend": "VIBRATION HIGH",
+          "status": "exists in edge_rules.py; never exercised by a simulated fault"
+        }
+      ],
+      "componentsInModel": [
+        "ROTAX_915IS_ENGINE_MOUNT_FRAME",
+        "ROTAX_915IS_GEARBOX"
+      ],
+      "futureIntegration": "Possible: needs variable 1×/2× amplitudes. The propeller is not in the model.",
+      "displayPolicy": "Do not present as an AI-detected or simulated fault. If a real bus raises the listed rule, show the rule alert only."
+    },
+    {
+      "faultName": "CAN transceiver bus-off, edge compute failure",
+      "currentModelSupport": false,
+      "injectable": false,
+      "simulatorLimitation": "Out of scope for a software demonstrator. The simulator produces sample dropouts (a suppressed frame) but not a dead bus.",
+      "realHardwareSymptom": "Every channel → STALE, then DATA_STALE. The edge node itself is not monitored.",
+      "relatedRules": [
+        {
+          "ruleId": "DATA_STALE",
+          "level": "ORANGE",
+          "legend": "TELEMETRY STALE",
+          "status": "exists in edge_rules.py; never exercised by a simulated fault"
+        }
+      ],
+      "componentsInModel": [
+        "ROTAX_915IS_ECU",
+        "ROTAX_915IS_WIRING_HARNESS"
+      ],
+      "futureIntegration": "Data-path only: show STALE telemetry states; never highlight engine hardware. The edge node is not part of the engine model.",
+      "displayPolicy": "Do not present as an AI-detected or simulated fault. If a real bus raises the listed rule, show the rule alert only."
+    }
+  ]
+}

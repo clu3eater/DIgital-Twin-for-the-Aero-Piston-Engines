@@ -1,0 +1,93 @@
+{
+  "autoencoder": {
+    "auc": 0.9725726893203087,
+    "precision": 0.9648958577112099,
+    "recall": 0.9434782608695652,
+    "f1": 0.954066874927687,
+    "fpr": 0.10752688172043011,
+    "tp": 4123,
+    "fp": 150,
+    "fn": 247,
+    "tn": 1245
+  },
+  "anomaly_head": {
+    "auc": 0.916319972441623,
+    "precision": 0.974768280123584,
+    "recall": 0.8663615560640733,
+    "f1": 0.9173733947177126,
+    "fpr": 0.07025089605734768,
+    "tp": 3786,
+    "fp": 98,
+    "fn": 584,
+    "tn": 1297
+  },
+  "fault": {
+    "macro_precision": 0.6245479529309759,
+    "macro_recall": 0.7520774352261173,
+    "macro_f1": 0.6553849037924281,
+    "macro_f1_all_eight": 0.6553849037924281,
+    "excluded": [],
+    "exact_match": 0.5737609329446064,
+    "per_class": {
+      "misfire": {
+        "precision": 0.9020044543429844,
+        "recall": 0.9878048780487805,
+        "f1": 0.9429569266589056,
+        "support": 410,
+        "threshold": 0.16
+      },
+      "injector_abnormal": {
+        "precision": 0.7647058823529411,
+        "recall": 0.9651515151515152,
+        "f1": 0.8533154722036168,
+        "support": 660,
+        "threshold": 0.4
+      },
+      "cooling_degradation": {
+        "precision": 0.6766917293233082,
+        "recall": 0.34615384615384615,
+        "f1": 0.4580152671755725,
+        "support": 260,
+        "threshold": 0.6
+      },
+      "lubrication_issue": {
+        "precision": 0.49800796812749004,
+        "recall": 0.8101851851851852,
+        "f1": 0.6168487839266832,
+        "support": 1080,
+        "threshold": 0.5
+      },
+      "sensor_drift": {
+        "precision": 0.34132310642377756,
+        "recall": 0.2727969348659004,
+        "f1": 0.303236797274276,
+        "support": 1305,
+        "threshold": 0.6
+      },
+      "combustion_instability": {
+        "precision": 0.35802469135802467,
+        "recall": 0.9022222222222223,
+        "f1": 0.5126262626262625,
+        "support": 225,
+        "threshold": 0.56
+      },
+      "overheating_trend": {
+        "precision": 0.5757238307349666,
+        "recall": 0.9070175438596492,
+        "f1": 0.7043596730245232,
+        "support": 570,
+        "threshold": 0.22
+      },
+      "abnormal_vibration": {
+        "precision": 0.8799019607843137,
+        "recall": 0.825287356321839,
+        "f1": 0.8517200474495847,
+        "support": 435,
+        "threshold": 0.34
+      }
+    }
+  },
+  "severity_mae": 0.14557002332783353,
+  "epochs_ae": 40,
+  "epochs_mt": 33
+}

@@ -1,0 +1,253 @@
+
+==============================================================================
+  eval_tier2
+==============================================================================
+train 199,400 rows / 60 engines   test 68,600 rows / 20 engines
+
+healthy training rows : 45,600 (22.9%)
+test  degraded/faulted: 43,700 (63.7%)
+test  clearly healthy : 13,950 (20.3%)
+test  ambiguous band  : 10,950 (16.0%) - excluded from precision/recall
+
+--- PRD7 (7 features) ---
+  threshold 0.863 (set for 5% FPR on healthy train)
+  ROC-AUC   0.912
+  precision 0.962  recall 0.766  F1 0.853  FPR 0.094
+  lead time: 15/15 failing engines detected, median 316 h before end of life (range 82-1164 h)
+
+--- EXTENDED (23 features) ---
+  threshold 0.892 (set for 5% FPR on healthy train)
+  ROC-AUC   0.957
+  precision 0.971  recall 0.879  F1 0.922  FPR 0.083
+  lead time: 15/15 failing engines detected, median 382 h before end of life (range 85-1137 h)
+
+==================================================================
+  residual features change ROC-AUC 0.912 -> 0.957 (+0.045)
+  recall at the same FPR target    0.766 -> 0.879 (+0.113)
+  false-positive rate              0.094 -> 0.083
+==================================================================
+
+PRD Part 2 s11.1 performance targets, EXTENDED on held-out engines:
+  precision            0.971  target > 0.85   MET
+  recall               0.879  target > 0.90   NOT MET
+  F1                   0.922  target > 0.87   MET
+  false-positive rate  0.083  target < 0.05   NOT MET
+
+The threshold is fixed on healthy TRAINING engines and never moved to
+suit the test set, so the false-positive rate drifting from 5% to
+8.3% on unseen engines is a real generalisation cost, not a
+tuning artefact. Reporting it is the point of holding engines out.
+  -> eval_tier2: ok in 139s   log: E:\DRDO\data\training_logs\eval_tier2.log
+
+==============================================================================
+  train_tier3
+==============================================================================
+  macro precision 0.625  macro recall 0.752  macro-F1 0.655  exact-match 0.574
+  fault                      thr   prec  recall     F1  support
+  misfire                   0.16  0.902   0.988  0.943      410
+  injector_abnormal         0.40  0.765   0.965  0.853      660
+  cooling_degradation       0.60  0.677   0.346  0.458      260
+  lubrication_issue         0.50  0.498   0.810  0.617    1,080
+  sensor_drift              0.60  0.341   0.273  0.303    1,305
+  combustion_instability    0.56  0.358   0.902  0.513      225
+  overheating_trend         0.22  0.576   0.907  0.704      570
+  abnormal_vibration        0.34  0.880   0.825  0.852      435
+
+Materiality on the test engines (material = >= 50 windows AND mean severity >= 0.20)
+  fault                     engines  material   F1 all  F1 material
+  misfire                         3         3    0.943        0.994
+  injector_abnormal               3         3    0.853        0.978
+  cooling_degradation             4         2    0.458        0.397
+  lubrication_issue               3         3    0.617        0.868
+  sensor_drift                    3         3    0.303        0.429
+  combustion_instability          3         3    0.513        0.921
+  overheating_trend               3         2    0.704        0.950
+  abnormal_vibration              2         2    0.852        0.904
+
+Anomaly recall by fault severity
+  severity band       windows   recall
+  0.05 - 0.20             115    0.461
+  0.20 - 0.50            1280    0.933
+  0.50 - 1.01            2800    0.908
+
+Severity head: mean absolute error 0.146 (target in [0, 1])
+
+----------------------------------------------------------------------
+PRD Part 2 s11.1 Tier-3 targets, on engines never seen in training:
+  anomaly precision     0.975  target > 0.85   MET
+  anomaly recall        0.866  target > 0.90   NOT MET
+  anomaly F1            0.917  target > 0.87   MET
+  fault macro-F1        0.655  target > 0.82   NOT MET
+  false-positive rate   0.070  target < 0.05   NOT MET
+----------------------------------------------------------------------
+total 126s
+saved -> E:\DRDO\data\models\tier3.pt
+  -> train_tier3: ok in 131s   log: E:\DRDO\data\training_logs\train_tier3.log
+
+==============================================================================
+  eval_fusion
+==============================================================================
+fitting Tier 2 on healthy training rows...
+training Tier 3...
+
+test windows 6,860  degraded 4,370  healthy 1,395
+rule engine fires on 1,143 of them (16.7%)
+
+======================================================================
+EACH TIER ALONE, AND FUSED
+======================================================================
+  Tier 2 statistical     AUC 0.956  P 0.969  R 0.881  F1 0.923  FPR 0.089
+  Tier 3 autoencoder     AUC 0.971  P 0.964  R 0.944  F1 0.954  FPR 0.110
+  Tier 3 anomaly head    AUC 0.906  P 0.993  R 0.809  F1 0.891  FPR 0.019
+  FUSED (S_deep=mean)    AUC 0.976  P 1.000  R 0.863  F1 0.927  FPR 0.001  <-- default
+  FUSED (S_deep=max)     AUC 0.975  P 0.997  R 0.931  F1 0.963  FPR 0.009
+  FUSED (S_deep=ae)      AUC 0.973  P 0.997  R 0.880  F1 0.935  FPR 0.007
+  FUSED (S_deep=head)    AUC 0.974  P 0.999  R 0.784  F1 0.878  FPR 0.002
+
+best S_deep combiner: max
+
+======================================================================
+WHAT THE PRD's OWN TRIGGER LOGIC WOULD HAVE DISCARDED
+======================================================================
+  PRD logic raises an alert on : 1,143 windows
+  with the added path          : 4,565 windows
+  genuinely degraded windows the PRD logic misses: 3,261
+  of those, the added path catches               : 2,958
+  degraded windows with the rule engine SILENT   : 3,261
+    PRD logic catches 0 of them; the added path catches 2,958
+
+total 187s
+  -> eval_fusion: ok in 192s   log: E:\DRDO\data\training_logs\eval_fusion.log
+
+==============================================================================
+  eval_health
+==============================================================================
+test rows 68,600 across 20 engines
+truth CHI: min 0.518  median 0.811  max 1.000
+genuinely healthy rows: 13,950
+
+--- PRD s9.2 absolute thresholds ---
+  MAE vs truth        0.078
+  bias (est - truth)  +0.006
+  correlation         +0.543
+  healthy engines called DEGRADED (CHI<0.80):  10.2%
+  healthy engines called POOR/worse (CHI<0.70):   1.4%
+
+--- residual-normalised ---
+  MAE vs truth        0.069
+  bias (est - truth)  +0.021
+  correlation         +0.624
+  healthy engines called DEGRADED (CHI<0.80):   5.9%
+  healthy engines called POOR/worse (CHI<0.70):   0.1%
+
+--- residual + EMA smoothing (s9.4) ---
+  MAE vs truth        0.065
+  bias (est - truth)  +0.022
+  correlation         +0.657
+  healthy engines called DEGRADED (CHI<0.80):   2.9%
+  healthy engines called POOR/worse (CHI<0.70):   0.0%
+
+==================================================================
+  MAE                 0.078 -> 0.069 -> 0.065
+  correlation         +0.543 -> +0.624 -> +0.657
+  healthy mislabelled  10.2% -> 5.9% -> 2.9%
+==================================================================
+  (absolute -> residual-normalised -> plus the smoothing the PRD
+   already specifies for decisions in s9.4)
+total 42s
+  -> eval_health: ok in 43s   log: E:\DRDO\data\training_logs\eval_health.log
+
+==============================================================================
+  train_rul
+==============================================================================
+  data-driven confidence (s12.5) = 1/(1+val_loss) = 0.475
+  conformal interval multiplier (95%, fitted on validation) = 9.32   [Gaussian assumption would use 1.96]
+
+======================================================================
+REMAINING USEFUL LIFE, ENGINES NEVER SEEN IN TRAINING
+======================================================================
+4,120 windows from 20 engines; physics estimate available on 46% of them
+
+  physics confidence, earned on validation the same way = 0.245   [was a hardcoded 0.800]
+  interval coverage on held-out engines: 84.3% (nominal 95%), mean width 386.4 h, mean |error| 104.7 h
+
+  estimator                   RMSE     MAE    MAPE      R2       NASA    late
+  LSTM (data-driven)         126.6   104.7    0.50   0.167      478.2     30%
+  physics extrapolation      162.5   124.4    0.78  -0.396   468974.0     33%
+  FUSED (s12.5)              142.4   115.7    0.52  -0.054      394.9     27%
+
+  RMSE split by whether the target is informative
+  band                                windows     RMSE     bias    late
+  below the cap (informative)            2410    116.8     -0.9    0.51
+  at the 400 h cap (constant)            1710    139.3   -123.7    0.00
+  all windows                            4120    126.6    -51.9    0.30
+
+  Fusion acceptance (conservatism, not accuracy):
+    late rate    fused 0.268 vs LSTM 0.301    PASS
+    RMSE cost    fused 142.4 vs LSTM 126.6 h, budget 14.1 h    FAIL
+
+----------------------------------------------------------------------
+PRD Part 2 s12.3 targets, best estimator:
+  (best by RMSE: LSTM (data-driven))
+  RMSE (flight hours)      126.634  target < 25.00    NOT MET
+  NASA score               478.168  target < 500.00   MET
+  MAPE                       0.495  target < 0.15     NOT MET
+  R2                         0.167  target > 0.85     NOT MET
+----------------------------------------------------------------------
+'late' is the fraction of windows where the estimate exceeded the
+true remaining life. It is the number to read first: an excellent
+RMSE achieved by over-predicting half the time is not safe to field.
+
+total 140s
+saved -> E:\DRDO\data\models\rul_lstm.pt
+  -> train_rul: ok in 143s   log: E:\DRDO\data\training_logs\train_rul.log
+
+==============================================================================
+  eval_federated
+==============================================================================
+train 199,400 rows / 60 engines   test 68,600 rows / 20 engines
+features 23, model payload 192 bytes
+
+  UAV-1: 20 engines, 61,850 rows (31% of the fleet)
+  UAV-2: 20 engines, 81,950 rows (41% of the fleet)
+  UAV-3: 20 engines, 55,600 rows (28% of the fleet)
+
+==============================================================================
+  configuration                       ROC-AUC   note
+  centralised (upper bound)             0.917   all telemetry pooled
+  federated, 3 clients                  0.918   weights only
+  federated + DP (eps=5/round)          0.919   sigma=0.97
+  federated + DP (eps=1/round)          0.923   sigma=4.84
+==============================================================================
+
+  cost of keeping data on the aircraft : +0.001 AUC
+  additional cost of DP at eps=1        : +0.005 AUC
+
+  telemetry that stayed on the aircraft :    38.28 MB
+  weights actually transmitted          :    14.40 kB over 25 rounds x 3 clients
+  reduction                             :     2659x
+
+==============================================================================
+  MODEL POISONING
+==============================================================================
+  FedAvg mean, 1 of 3 compromised      : 0.237   (honest: 0.918)
+  coordinate-wise median defence       : 0.913   (0 updates rejected on direction)
+
+  A median cannot be dragged by one client the way a mean can. It is
+  not a defence against an adversary who stays near the consensus and
+  biases it slowly, and no claim is made that it is.
+  -> eval_federated: ok in 6s   log: E:\DRDO\data\training_logs\eval_federated.log
+
+==============================================================================
+  SUMMARY
+==============================================================================
+  [ok  ] eval_tier2              139s
+  [ok  ] train_tier3             131s
+  [ok  ] eval_fusion             192s
+  [ok  ] eval_health              43s
+  [ok  ] train_rul               143s
+  [ok  ] eval_federated            6s
+
+  total 654s
+  all stages completed
+==============================================================================

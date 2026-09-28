@@ -1,0 +1,432 @@
+{
+  "schema": "rotax915is.wear_registry",
+  "version": "1.0.0",
+  "generated": "2026-09-16",
+  "sources": {
+    "faultRegister": {
+      "title": "ASTRA Hardware Fault Register",
+      "subtitle": "DRDO / iDEX PS 26054 - Reference engine Rotax 915 iS - read from the code, 16 Sep 2026",
+      "file": "Desktop/ASTRA Hardware Fault Register.html (content in ASTRA Hardware Fault Register_files/saved_resource.html)",
+      "role": "Source of truth for the fault taxonomy, wording, mechanisms, signatures and rule lists."
+    },
+    "codeCrossCheck": {
+      "checkout": "Desktop/ASTRA-main (1)/ASTRA-main",
+      "files": [
+        "layer2_physics/degradation.py (FaultMode, Pathway, _FAULT_ACCELERATION, FAULT_RAMP_HOURS)",
+        "layer2_physics/engine_sim.py (DRIFTABLE_CHANNELS, instrument set)",
+        "layer1_edge/can_ingest.py (ValueState, ingest channel names, derived quantities)",
+        "layer1_edge/edge_rules.py (37 rule ids, AlertLevel, AlertCategory, rule parameters, fault tags)",
+        "layer1_edge/can_simulator.py (cht_max / egt_max are the max of the per-cylinder readings)"
+      ],
+      "role": "Used only to obtain exact identifiers (enum values, channel names, rule ids and levels) for things the register names by function. Where code and register differ, the register wins and the difference is recorded."
+    },
+    "engineDocumentation": {
+      "title": "BRP-Rotax Operators Manual 915 i A Series Ed.0 Rev.1",
+      "role": "Component identification and cylinder numbering (already stored in the GLB node extras). p66: liquid cooled cylinder heads, ram air cooled cylinders, cooling air baffle; p69: radiator installed below the engine (airframe side)."
+    }
+  },
+  "principle": "These run on every engine from hour one, at rates scaled per engine and per environment. A fault accelerates one of them; without a fault they still reach maintenance limits near TBO. The as-new shadow engine holds all of them at 1.0.",
+  "visualization": {
+    "type": "DEGRADATION_INDICATOR",
+    "rule": "Wear is long-term state, not an acute fault. Show it in the UI (health factor vs. maintenance limit). Do not use fault render states for wear; at most apply HIGHLIGHT_CONTEXT to the listed components when a maintenance limit is reached and the user asks to see where the pathway acts.",
+    "rates": "Rates from configs/engines/rotax_915is.yaml as quoted by the register ([MOD] / [MML] tags)."
+  },
+  "pathways": [
+    {
+      "pathwayId": "cooling",
+      "displayName": "Cooling",
+      "codeEnum": "Pathway.COOLING",
+      "healthFactors": [
+        "cooling_efficiency"
+      ],
+      "rateLaw": "η(t) = η₀(1 − αt), accelerated 1 + 0.010·(CHT − 105 °C)",
+      "rate": "α = 0.0002 /h",
+      "maintenanceLimit": "0.70 maintenance",
+      "floor": "0.30",
+      "reset": null,
+      "observable": [
+        "CHT residual",
+        "CHT − coolant gap"
+      ],
+      "telemetry": [
+        "cht_1",
+        "cht_2",
+        "cht_3",
+        "cht_4",
+        "cht_max",
+        "coolant_temperature"
+      ],
+      "components": [
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_HEAD_01",
+          "confidence": "HOST",
+          "note": "Coolant jacket inside the liquid-cooled heads."
+        },
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_HEAD_02",
+          "confidence": "HOST",
+          "note": "Coolant jacket inside the liquid-cooled heads."
+        },
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_HEAD_03",
+          "confidence": "HOST",
+          "note": "Coolant jacket inside the liquid-cooled heads."
+        },
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_HEAD_04",
+          "confidence": "HOST",
+          "note": "Coolant jacket inside the liquid-cooled heads."
+        },
+        {
+          "componentId": "ROTAX_915IS_WATER_PUMP",
+          "confidence": "EXACT",
+          "note": "Coolant pump."
+        }
+      ],
+      "acceleratedBy": [
+        {
+          "faultId": "COOLING_DEGRADATION",
+          "multiplier": 7.0
+        },
+        {
+          "faultId": "OVERHEATING_TREND",
+          "multiplier": 1.5
+        }
+      ]
+    },
+    {
+      "pathwayId": "oil_thermal",
+      "displayName": "Oil thermal breakdown",
+      "codeEnum": "Pathway.OIL_THERMAL",
+      "healthFactors": [
+        "oil_quality",
+        "oil_viscosity_ratio"
+      ],
+      "rateLaw": "μ(t) = μ₀·exp(βt), 5 % faster per °C of oil above 95 °C",
+      "rate": "β = 0.001 /°C·h",
+      "maintenanceLimit": "+25 % viscosity",
+      "floor": null,
+      "reset": "100 h oil change [MML 05-20-00]",
+      "observable": [
+        "Oil pressure",
+        "oil temperature"
+      ],
+      "telemetry": [
+        "oil_pressure",
+        "oil_temperature"
+      ],
+      "components": [
+        {
+          "componentId": "ROTAX_915IS_OIL_TANK",
+          "confidence": "HOST",
+          "note": "Oil system component (the oil itself is not modelled)."
+        },
+        {
+          "componentId": "ROTAX_915IS_OIL_PUMP",
+          "confidence": "HOST",
+          "note": "Oil system component (the oil itself is not modelled)."
+        },
+        {
+          "componentId": "ROTAX_915IS_OIL_FILTER",
+          "confidence": "HOST",
+          "note": "Oil system component (the oil itself is not modelled)."
+        }
+      ],
+      "acceleratedBy": [
+        {
+          "faultId": "MISFIRE",
+          "multiplier": 4.0
+        },
+        {
+          "faultId": "LUBRICATION_ISSUE",
+          "multiplier": 5.0
+        }
+      ]
+    },
+    {
+      "pathwayId": "combustion_deposits",
+      "displayName": "Combustion deposits",
+      "codeEnum": "Pathway.COMBUSTION_DEPOSITS",
+      "healthFactors": [
+        "combustion_efficiency"
+      ],
+      "rateLaw": "η(t) = η₀ − γt / η₀",
+      "rate": "γ = 0.00005 /h",
+      "maintenanceLimit": "0.92 maintenance",
+      "floor": "0.80",
+      "reset": null,
+      "observable": [
+        "EGT",
+        "fuel flow for power",
+        "knock retard"
+      ],
+      "telemetry": [
+        "egt_1",
+        "egt_2",
+        "egt_3",
+        "egt_4",
+        "egt_max",
+        "fuel_flow",
+        "knock_retard"
+      ],
+      "components": [
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_HEAD_01",
+          "confidence": "HOST",
+          "note": "Combustion chamber roof."
+        },
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_HEAD_02",
+          "confidence": "HOST",
+          "note": "Combustion chamber roof."
+        },
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_HEAD_03",
+          "confidence": "HOST",
+          "note": "Combustion chamber roof."
+        },
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_HEAD_04",
+          "confidence": "HOST",
+          "note": "Combustion chamber roof."
+        },
+        {
+          "componentId": "ROTAX_915IS_PISTON_01",
+          "confidence": "HOST",
+          "note": "Piston crown (internal)."
+        },
+        {
+          "componentId": "ROTAX_915IS_PISTON_02",
+          "confidence": "HOST",
+          "note": "Piston crown (internal)."
+        },
+        {
+          "componentId": "ROTAX_915IS_PISTON_03",
+          "confidence": "HOST",
+          "note": "Piston crown (internal)."
+        },
+        {
+          "componentId": "ROTAX_915IS_PISTON_04",
+          "confidence": "HOST",
+          "note": "Piston crown (internal)."
+        }
+      ],
+      "componentNote": "The pathway is engine-wide in the model (one combustion_efficiency factor), not per cylinder.",
+      "acceleratedBy": [
+        {
+          "faultId": "MISFIRE",
+          "multiplier": 10.0
+        },
+        {
+          "faultId": "COMBUSTION_INSTABILITY",
+          "multiplier": 12.0
+        }
+      ]
+    },
+    {
+      "pathwayId": "injector_fouling",
+      "displayName": "Injector fouling",
+      "codeEnum": "Pathway.INJECTOR_FOULING",
+      "healthFactors": [
+        "injector_condition",
+        "injector_flow_variance"
+      ],
+      "rateLaw": "σ²(t) = σ₀² + δt, as CV about 10 L/h cruise flow",
+      "rate": "δ = 0.00004 /h",
+      "maintenanceLimit": "CV 0.102 % scatter at 1200 h TBO",
+      "floor": null,
+      "reset": null,
+      "observable": [
+        "EGT split",
+        "injection timing deviation"
+      ],
+      "telemetry": [
+        "egt_spread",
+        "injection_timing_deviation_max",
+        "injection_timing_deviation_spread"
+      ],
+      "components": [
+        {
+          "componentId": "ROTAX_915IS_FUEL_INJECTORS_CYL_1_3",
+          "confidence": "BANK_SHARED",
+          "note": "Injectors of cylinders 1 and 3."
+        },
+        {
+          "componentId": "ROTAX_915IS_FUEL_INJECTORS_CYL_2_4",
+          "confidence": "BANK_SHARED",
+          "note": "Injectors of cylinders 2 and 4."
+        }
+      ],
+      "acceleratedBy": [
+        {
+          "faultId": "INJECTOR_ABNORMAL",
+          "multiplier": 9.0
+        }
+      ]
+    },
+    {
+      "pathwayId": "bearing_wear",
+      "displayName": "Bearing wear",
+      "codeEnum": "Pathway.BEARING_WEAR",
+      "healthFactors": [
+        "bearing_condition",
+        "bearing_clearance_mm"
+      ],
+      "rateLaw": "C(t) = C₀ + κt",
+      "rate": "κ = 1e-5 mm/h, C₀ = 0.045 mm",
+      "maintenanceLimit": "2× design clearance",
+      "floor": null,
+      "reset": null,
+      "observable": [
+        "Vibration RMS",
+        "kurtosis",
+        "BPFO / BPFI orders",
+        "oil pressure"
+      ],
+      "telemetry": [
+        "vibration_rms_total",
+        "vibration_kurtosis",
+        "oil_pressure"
+      ],
+      "components": [
+        {
+          "componentId": "ROTAX_915IS_CRANKSHAFT",
+          "confidence": "APPROXIMATE",
+          "note": "No bearing mesh; generic engine-speed bearing."
+        },
+        {
+          "componentId": "ROTAX_915IS_CRANKCASE_HALF_CYL_1_3",
+          "confidence": "HOST",
+          "note": "Bearing housings."
+        },
+        {
+          "componentId": "ROTAX_915IS_CRANKCASE_HALF_CYL_2_4",
+          "confidence": "HOST",
+          "note": "Bearing housings."
+        }
+      ],
+      "dimensionNote": "Bearing clearance is an absolute dimension seeded from the engine definition, not a 0-1 score.",
+      "acceleratedBy": [
+        {
+          "faultId": "LUBRICATION_ISSUE",
+          "multiplier": 3.0
+        },
+        {
+          "faultId": "ABNORMAL_VIBRATION",
+          "multiplier": 9.0
+        }
+      ]
+    },
+    {
+      "pathwayId": "turbocharger",
+      "displayName": "Turbocharger",
+      "codeEnum": "Pathway.TURBOCHARGER",
+      "healthFactors": [
+        "turbocharger_condition"
+      ],
+      "rateLaw": "linear loss of compressor efficiency (turbo.py)",
+      "rate": "λ = 0.00008 /h",
+      "maintenanceLimit": "15 % boost loss",
+      "floor": "0.40",
+      "reset": null,
+      "observable": [
+        "Manifold pressure against commanded boost at altitude"
+      ],
+      "telemetry": [
+        "manifold_pressure",
+        "wastegate_pct"
+      ],
+      "components": [
+        {
+          "componentId": "ROTAX_915IS_TURBOCHARGER",
+          "confidence": "EXACT",
+          "note": "Compressor/turbine housings and centre housing."
+        }
+      ],
+      "acceleratedBy": [],
+      "acceleratedByNote": "No FaultMode touches turbocharger_condition (register, 'not modelled')."
+    },
+    {
+      "pathwayId": "battery_ageing",
+      "displayName": "Battery ageing",
+      "codeEnum": null,
+      "codeNote": "Not a Pathway enum member; battery_health / battery_internal_resistance_ohm in degradation.py.",
+      "healthFactors": [
+        "battery_health",
+        "battery_internal_resistance_ohm"
+      ],
+      "rateLaw": "R rises on two clocks: per start and per flight hour",
+      "rate": "3e-6 Ω/h + 1.5e-5 Ω per start",
+      "maintenanceLimit": "SOH 0 at 2× R_new",
+      "floor": null,
+      "reset": null,
+      "lifeEstimate": "≈ 600 starts + 1200 h",
+      "observable": [
+        "V–I slope during a discharge event only; invisible at cruise"
+      ],
+      "telemetry": [
+        "battery_voltage",
+        "battery_current"
+      ],
+      "components": [],
+      "componentNote": "The battery is airframe equipment and is not in the engine model.",
+      "dimensionNote": "Battery resistance is an absolute dimension, not a 0-1 score.",
+      "acceleratedBy": []
+    },
+    {
+      "pathwayId": "cooling_airflow",
+      "displayName": "Cooling airflow",
+      "codeEnum": null,
+      "codeNote": "Not a Pathway enum member; cooling_airflow factor clamped in _apply_faults.",
+      "healthFactors": [
+        "cooling_airflow"
+      ],
+      "rateLaw": "no natural rate — moved only by the overheating-trend fault",
+      "rate": null,
+      "maintenanceLimit": null,
+      "floor": null,
+      "reset": null,
+      "observable": [
+        "CHT and coolant rising together"
+      ],
+      "telemetry": [
+        "cht_max",
+        "coolant_temperature"
+      ],
+      "components": [
+        {
+          "componentId": "ROTAX_915IS_AIR_BAFFLES",
+          "confidence": "EXACT",
+          "note": "Cooling air baffle (displayed beside the engine)."
+        },
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_01",
+          "confidence": "HOST",
+          "note": "Ram-air-cooled barrel."
+        },
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_02",
+          "confidence": "HOST",
+          "note": "Ram-air-cooled barrel."
+        },
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_03",
+          "confidence": "HOST",
+          "note": "Ram-air-cooled barrel."
+        },
+        {
+          "componentId": "ROTAX_915IS_CYLINDER_04",
+          "confidence": "HOST",
+          "note": "Ram-air-cooled barrel."
+        }
+      ],
+      "acceleratedBy": [
+        {
+          "faultId": "OVERHEATING_TREND",
+          "multiplier": null,
+          "effect": "cooling_airflow ≤ 1 − 0.75·m (clamp, not a rate)"
+        }
+      ]
+    }
+  ]
+}

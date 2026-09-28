@@ -1,0 +1,35 @@
+train 199,400 rows / 60 engines   test 68,600 rows / 20 engines
+
+healthy training rows : 45,600 (22.9%)
+test  degraded/faulted: 43,700 (63.7%)
+test  clearly healthy : 13,950 (20.3%)
+test  ambiguous band  : 10,950 (16.0%) - excluded from precision/recall
+
+--- PRD7 (7 features) ---
+  threshold 0.863 (set for 5% FPR on healthy train)
+  ROC-AUC   0.912
+  precision 0.962  recall 0.766  F1 0.853  FPR 0.094
+  lead time: 15/15 failing engines detected, median 316 h before end of life (range 82-1164 h)
+
+--- EXTENDED (23 features) ---
+  threshold 0.892 (set for 5% FPR on healthy train)
+  ROC-AUC   0.957
+  precision 0.971  recall 0.879  F1 0.922  FPR 0.083
+  lead time: 15/15 failing engines detected, median 382 h before end of life (range 85-1137 h)
+
+==================================================================
+  residual features change ROC-AUC 0.912 -> 0.957 (+0.045)
+  recall at the same FPR target    0.766 -> 0.879 (+0.113)
+  false-positive rate              0.094 -> 0.083
+==================================================================
+
+PRD Part 2 s11.1 performance targets, EXTENDED on held-out engines:
+  precision            0.971  target > 0.85   MET
+  recall               0.879  target > 0.90   NOT MET
+  F1                   0.922  target > 0.87   MET
+  false-positive rate  0.083  target < 0.05   NOT MET
+
+The threshold is fixed on healthy TRAINING engines and never moved to
+suit the test set, so the false-positive rate drifting from 5% to
+8.3% on unseen engines is a real generalisation cost, not a
+tuning artefact. Reporting it is the point of holding engines out.

@@ -1,0 +1,31 @@
+train 199,400 rows / 60 engines   test 68,600 rows / 20 engines
+features 23, model payload 192 bytes
+
+  UAV-1: 20 engines, 61,850 rows (31% of the fleet)
+  UAV-2: 20 engines, 81,950 rows (41% of the fleet)
+  UAV-3: 20 engines, 55,600 rows (28% of the fleet)
+
+==============================================================================
+  configuration                       ROC-AUC   note
+  centralised (upper bound)             0.917   all telemetry pooled
+  federated, 3 clients                  0.918   weights only
+  federated + DP (eps=5/round)          0.919   sigma=0.97
+  federated + DP (eps=1/round)          0.923   sigma=4.84
+==============================================================================
+
+  cost of keeping data on the aircraft : +0.001 AUC
+  additional cost of DP at eps=1        : +0.005 AUC
+
+  telemetry that stayed on the aircraft :    38.28 MB
+  weights actually transmitted          :    14.40 kB over 25 rounds x 3 clients
+  reduction                             :     2659x
+
+==============================================================================
+  MODEL POISONING
+==============================================================================
+  FedAvg mean, 1 of 3 compromised      : 0.237   (honest: 0.918)
+  coordinate-wise median defence       : 0.913   (0 updates rejected on direction)
+
+  A median cannot be dragged by one client the way a mean can. It is
+  not a defence against an adversary who stays near the consensus and
+  biases it slowly, and no claim is made that it is.

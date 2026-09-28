@@ -1,0 +1,96 @@
+{
+  "voiceId": "onwK4e9ZLuTAKqWW03F9",
+  "model": "eleven_multilingual_v2",
+  "outputDir": "public/audio",
+  "totalDurationSeconds": 90,
+  "sections": [
+    {
+      "id": "s1-cold-open",
+      "text": "An aero piston engine, six thousand metres up, is beginning to fail. Nothing on board knows it yet.",
+      "startTime": 1.2,
+      "emotion": "dramatic",
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.88,
+        "style": 0.35
+      }
+    },
+    {
+      "id": "s2-problem",
+      "text": "Engine monitoring today works on fixed limits. A reading crosses a line, an alarm sounds, and by then the damage is done.",
+      "startTime": 9.0,
+      "emotion": "neutral",
+      "settings": {
+        "stability": 0.65,
+        "similarity_boost": 0.85,
+        "style": 0.2
+      }
+    },
+    {
+      "id": "s3-title",
+      "text": "So we built a digital twin.",
+      "startTime": 20.6,
+      "emotion": "confident",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.88,
+        "style": 0.3
+      }
+    },
+    {
+      "id": "s4-residual",
+      "text": "A physics model of the same engine, as new, on the same mission. Every reading is judged against what a healthy engine would do. That difference is the health of the engine.",
+      "startTime": 28.6,
+      "emotion": "confident",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.86,
+        "style": 0.25
+      }
+    },
+    {
+      "id": "s5-architecture",
+      "text": "Six layers turn that difference into a decision. From the CAN bus on the airframe, up through physics, AI and the twin, to the operator.",
+      "startTime": 42.8,
+      "emotion": "confident",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.86,
+        "style": 0.25
+      }
+    },
+    {
+      "id": "s6-product",
+      "text": "Which fault. How severe. How long you have. And the answer a commander actually needs. Will it survive the next sortie.",
+      "startTime": 57.0,
+      "emotion": "confident",
+      "settings": {
+        "stability": 0.58,
+        "similarity_boost": 0.88,
+        "style": 0.3
+      }
+    },
+    {
+      "id": "s7-timeline",
+      "text": "The warning arrives in hours, not seconds.",
+      "startTime": 73.0,
+      "emotion": "dramatic",
+      "settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.88,
+        "style": 0.35
+      }
+    },
+    {
+      "id": "s8-close",
+      "text": "Predict the failure. Save the mission.",
+      "startTime": 82.5,
+      "emotion": "dramatic",
+      "settings": {
+        "stability": 0.48,
+        "similarity_boost": 0.9,
+        "style": 0.4
+      }
+    }
+  ]
+}

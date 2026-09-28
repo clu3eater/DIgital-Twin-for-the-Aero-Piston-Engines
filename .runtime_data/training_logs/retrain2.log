@@ -1,0 +1,246 @@
+
+==============================================================================
+  eval_tier2
+==============================================================================
+train 199,400 rows / 60 engines   test 68,600 rows / 20 engines
+
+healthy training rows : 45,600 (22.9%)
+test  degraded/faulted: 43,700 (63.7%)
+test  clearly healthy : 13,950 (20.3%)
+test  ambiguous band  : 10,950 (16.0%) - excluded from precision/recall
+
+--- PRD7 (7 features) ---
+  threshold 0.863 (set for 5% FPR on healthy train)
+  ROC-AUC   0.912
+  precision 0.962  recall 0.766  F1 0.853  FPR 0.094
+  lead time: 15/15 failing engines detected, median 316 h before end of life (range 82-1164 h)
+
+--- EXTENDED (20 features) ---
+  threshold 0.882 (set for 5% FPR on healthy train)
+  ROC-AUC   0.951
+  precision 0.970  recall 0.875  F1 0.920  FPR 0.084
+  lead time: 15/15 failing engines detected, median 382 h before end of life (range 85-1137 h)
+
+==================================================================
+  residual features change ROC-AUC 0.912 -> 0.951 (+0.040)
+  recall at the same FPR target    0.766 -> 0.875 (+0.109)
+  false-positive rate              0.094 -> 0.084
+==================================================================
+
+PRD Part 2 s11.1 performance targets, EXTENDED on held-out engines:
+  precision            0.970  target > 0.85   MET
+  recall               0.875  target > 0.90   NOT MET
+  F1                   0.920  target > 0.87   MET
+  false-positive rate  0.084  target < 0.05   NOT MET
+
+The threshold is fixed on healthy TRAINING engines and never moved to
+suit the test set, so the false-positive rate drifting from 5% to
+8.4% on unseen engines is a real generalisation cost, not a
+tuning artefact. Reporting it is the point of holding engines out.
+  -> eval_tier2: ok in 290s   log: E:\DRDO\data\training_logs\eval_tier2.log
+
+==============================================================================
+  train_tier3
+==============================================================================
+  reconstruction threshold at the 95th percentile of healthy: 0.00615
+
+classifier: fitting on 27,250 windows
+  34 epochs in 146s, best epoch 24 val 2.7321  (early stop)
+
+======================================================================
+TIER 3 ON HELD-OUT ENGINES
+======================================================================
+
+LSTM autoencoder (unsupervised, threshold = healthy 95th pct)
+  ROC-AUC 0.998   precision 0.978  recall 0.998  F1 0.988  FPR 0.062
+
+Multi-task anomaly head (supervised)
+  threshold 0.14 (fitted on training predictions)
+  ROC-AUC 0.999   precision 0.965  recall 0.994  F1 0.980  FPR 0.097
+
+Fault classification (8 classes, multi-label, per-class thresholds)
+  macro precision 0.780  macro recall 0.820  macro-F1 0.784  exact-match 0.705
+  fault                      thr   prec  recall     F1  support
+  misfire                   0.30  0.943   1.000  0.971      215
+  injector_abnormal         0.64  0.993   0.815  0.895      750
+  cooling_degradation       0.52  0.671   0.862  0.754      130
+  lubrication_issue         0.90  0.525   0.871  0.655      395
+  sensor_drift              0.58  0.234   0.450  0.308      340
+  combustion_instability    0.68  1.000   0.779  0.876      140
+  overheating_trend         0.18  0.875   0.986  0.927      355
+  abnormal_vibration        0.28  1.000   0.800  0.889       50
+
+Severity head: mean absolute error 0.155 (target in [0, 1])
+
+----------------------------------------------------------------------
+PRD Part 2 s11.1 Tier-3 targets, on engines never seen in training:
+  anomaly precision     0.965  target > 0.85   MET
+  anomaly recall        0.994  target > 0.90   MET
+  anomaly F1            0.980  target > 0.87   MET
+  fault macro-F1        0.784  target > 0.82   NOT MET
+  false-positive rate   0.097  target < 0.05   NOT MET
+----------------------------------------------------------------------
+total 172s
+saved -> E:\DRDO\data\models\tier3.pt
+  -> train_tier3: ok in 179s   log: E:\DRDO\data\training_logs\train_tier3.log
+
+==============================================================================
+  eval_fusion
+==============================================================================
+fitting Tier 2 on healthy training rows...
+training Tier 3...
+
+test windows 3,465  degraded 2,100  healthy 775
+rule engine fires on 532 of them (15.4%)
+
+======================================================================
+EACH TIER ALONE, AND FUSED
+======================================================================
+  Tier 2 statistical     AUC 0.981  P 0.966  R 0.950  F1 0.958  FPR 0.092
+  Tier 3 autoencoder     AUC 0.998  P 0.964  R 0.995  F1 0.979  FPR 0.102
+  Tier 3 anomaly head    AUC 0.963  P 0.985  R 0.923  F1 0.953  FPR 0.037
+  FUSED (S_deep=mean)    AUC 0.997  P 1.000  R 0.978  F1 0.989  FPR 0.001  <-- default
+  FUSED (S_deep=max)     AUC 0.997  P 0.998  R 0.984  F1 0.991  FPR 0.006
+  FUSED (S_deep=ae)      AUC 0.997  P 1.000  R 0.981  F1 0.990  FPR 0.000
+  FUSED (S_deep=head)    AUC 0.995  P 0.997  R 0.915  F1 0.954  FPR 0.006
+
+best S_deep combiner: max
+
+======================================================================
+WHAT THE PRD's OWN TRIGGER LOGIC WOULD HAVE DISCARDED
+======================================================================
+  PRD logic raises an alert on : 532 windows
+  with the added path          : 2,269 windows
+  genuinely degraded windows the PRD logic misses: 1,599
+  of those, the added path catches               : 1,565
+  degraded windows with the rule engine SILENT   : 1,599
+    PRD logic catches 0 of them; the added path catches 1,565
+
+total 231s
+  -> eval_fusion: ok in 238s   log: E:\DRDO\data\training_logs\eval_fusion.log
+
+==============================================================================
+  eval_health
+==============================================================================
+test rows 34,650 across 10 engines
+truth CHI: min 0.595  median 0.813  max 1.000
+genuinely healthy rows: 7,750
+
+--- PRD s9.2 absolute thresholds ---
+  MAE vs truth        0.073
+  bias (est - truth)  +0.008
+  correlation         +0.559
+  healthy engines called DEGRADED (CHI<0.80):  11.6%
+  healthy engines called POOR/worse (CHI<0.70):   1.0%
+
+--- residual-normalised ---
+  MAE vs truth        0.066
+  bias (est - truth)  +0.025
+  correlation         +0.645
+  healthy engines called DEGRADED (CHI<0.80):   7.6%
+  healthy engines called POOR/worse (CHI<0.70):   0.0%
+
+--- residual + EMA smoothing (s9.4) ---
+  MAE vs truth        0.062
+  bias (est - truth)  +0.026
+  correlation         +0.685
+  healthy engines called DEGRADED (CHI<0.80):   4.5%
+  healthy engines called POOR/worse (CHI<0.70):   0.0%
+
+==================================================================
+  MAE                 0.073 -> 0.066 -> 0.062
+  correlation         +0.559 -> +0.645 -> +0.685
+  healthy mislabelled  11.6% -> 7.6% -> 4.5%
+==================================================================
+  (absolute -> residual-normalised -> plus the smoothing the PRD
+   already specifies for decisions in s9.4)
+total 24s
+  -> eval_health: ok in 25s   log: E:\DRDO\data\training_logs\eval_health.log
+
+==============================================================================
+  train_rul
+==============================================================================
+loading, estimating health, windowing...
+  train 27,250 windows, 11,600 censored dropped -> 15,650 usable
+  val    3,215 windows,  1,660 censored dropped ->  1,555 usable
+  test   3,465 windows,  1,635 censored dropped ->  1,830 usable
+
+training the LSTM...
+  19 epochs in 77s, best epoch 4, val loss 1.1193  (early stop)
+  data-driven confidence (s12.5) = 1/(1+val_loss) = 0.472
+
+======================================================================
+REMAINING USEFUL LIFE, ENGINES NEVER SEEN IN TRAINING
+======================================================================
+1,830 windows from 10 engines; physics estimate available on 49% of them
+
+  estimator                   RMSE     MAE    MAPE      R2       NASA    late
+  LSTM (data-driven)          95.4    79.6    0.52   0.533       43.3     36%
+  physics extrapolation      232.1   174.5    1.01  -1.542 18919164.3     59%
+  FUSED (s12.5)              112.0    88.4    0.47   0.357       18.9     34%
+
+----------------------------------------------------------------------
+PRD Part 2 s12.3 targets, best estimator:
+  (best by RMSE: LSTM (data-driven))
+  RMSE (flight hours)       95.404  target < 25.00    NOT MET
+  NASA score                43.267  target < 500.00   MET
+  MAPE                       0.522  target < 0.15     NOT MET
+  R2                         0.533  target > 0.85     NOT MET
+----------------------------------------------------------------------
+'late' is the fraction of windows where the estimate exceeded the
+true remaining life. It is the number to read first: an excellent
+RMSE achieved by over-predicting half the time is not safe to field.
+
+total 154s
+saved -> E:\DRDO\data\models\rul_lstm.pt
+  -> train_rul: ok in 156s   log: E:\DRDO\data\training_logs\train_rul.log
+
+==============================================================================
+  eval_federated
+==============================================================================
+train 272,500 rows / 80 engines   test 34,650 rows / 10 engines
+features 20, model payload 168 bytes
+
+  UAV-1: 27 engines, 85,100 rows (31% of the fleet)
+  UAV-2: 27 engines, 88,850 rows (33% of the fleet)
+  UAV-3: 26 engines, 98,550 rows (36% of the fleet)
+
+==============================================================================
+  configuration                       ROC-AUC   note
+  centralised (upper bound)             0.954   all telemetry pooled
+  federated, 3 clients                  0.954   weights only
+  federated + DP (eps=5/round)          0.910   sigma=0.97
+  federated + DP (eps=1/round)          0.806   sigma=4.84
+==============================================================================
+
+  cost of keeping data on the aircraft : +0.000 AUC
+  additional cost of DP at eps=1        : -0.148 AUC
+
+  telemetry that stayed on the aircraft :    45.78 MB
+  weights actually transmitted          :    12.60 kB over 25 rounds x 3 clients
+  reduction                             :     3633x
+
+==============================================================================
+  MODEL POISONING
+==============================================================================
+  FedAvg mean, 1 of 3 compromised      : 0.460   (honest: 0.954)
+  coordinate-wise median defence       : 0.964   (18 updates rejected on direction)
+
+  A median cannot be dragged by one client the way a mean can. It is
+  not a defence against an adversary who stays near the consensus and
+  biases it slowly, and no claim is made that it is.
+  -> eval_federated: ok in 6s   log: E:\DRDO\data\training_logs\eval_federated.log
+
+==============================================================================
+  SUMMARY
+==============================================================================
+  [ok  ] eval_tier2              290s
+  [ok  ] train_tier3             179s
+  [ok  ] eval_fusion             238s
+  [ok  ] eval_health              25s
+  [ok  ] train_rul               156s
+  [ok  ] eval_federated            6s
+
+  total 894s
+  all stages completed
+==============================================================================

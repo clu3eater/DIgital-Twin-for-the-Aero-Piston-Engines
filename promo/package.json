@@ -1,0 +1,22 @@
+{
+  "name": "ps26054-promo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Promo and explainer video for PS 26054, built with Remotion",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion render Promo-Landscape out/promo-landscape.mp4 --image-format png --crf 1",
+    "build:portrait": "remotion render Promo-Portrait out/promo-portrait.mp4 --image-format png --crf 1"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.521",
+    "@remotion/transitions": "4.0.521",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.521"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.7.2"
+  }
+}

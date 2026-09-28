@@ -1,0 +1,2274 @@
+{
+  "engine_key": "rotax_915is",
+  "n_engines": 100,
+  "split": {
+    "train": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
+    "val": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+    ],
+    "test": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ]
+  },
+  "sampling": {
+    "dt_s": 1.0,
+    "settle_s": 25.0,
+    "record_s": 50.0,
+    "sortie_hours_range": [
+      4.0,
+      18.0
+    ],
+    "max_life_hours": 1200.0
+  },
+  "engines": {
+    "2": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 218.24,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 57.93235733758615,
+          "severity": 0.8427656676236827,
+          "ramp_hours": 174.64883283215107,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 80.06263252665902,
+          "severity": 0.747915553563357,
+          "ramp_hours": 251.20742789875337,
+          "cylinder": 1,
+          "channel": "oil_pressure",
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 6.844573236216789,
+          "severity": 0.7674115262411962,
+          "ramp_hours": 99.5867933121375,
+          "cylinder": 3,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1050
+    },
+    "4": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 345.5,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": Infinity,
+          "severity": 0.7378409043427208,
+          "ramp_hours": 42.998141219440036,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": false
+        },
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 209.24040411101115,
+          "severity": 0.6078910865814227,
+          "ramp_hours": 127.83559374762618,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1550
+    },
+    "1": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 260.46,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 111.75465858007175,
+          "severity": 0.428991245277878,
+          "ramp_hours": 2.182230467254344,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 31.94430066175841,
+          "severity": 0.7649765978762642,
+          "ramp_hours": 129.20575849875877,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1250
+    },
+    "6": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 471.63,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 76.85755573699072,
+          "severity": 0.49316404841162553,
+          "ramp_hours": 146.73534193664142,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2200
+    },
+    "10": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 289.65,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 121.85516096593075,
+          "severity": 0.788874415490539,
+          "ramp_hours": 0.517941419061668,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1550
+    },
+    "9": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 590.41,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 499.2585838834081,
+          "severity": 0.44047776267171035,
+          "ramp_hours": 30.378346910146412,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 38.57884469604945,
+          "severity": 0.6757983413977711,
+          "ramp_hours": 135.62384802142142,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2800
+    },
+    "3": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 859.14,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 428.9474727935808,
+          "severity": 0.7480909098299153,
+          "ramp_hours": 246.11837577405177,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 4000
+    },
+    "11": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 351.82,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": Infinity,
+          "severity": 0.5803277172338276,
+          "ramp_hours": 44.6353445096211,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": false
+        },
+        {
+          "mode": "misfire",
+          "onset_hours": 163.9873086750867,
+          "severity": 0.5485239190201197,
+          "ramp_hours": 3.2637688915717047,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1700
+    },
+    "7": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 869.26,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 107.24962905469785,
+          "severity": 0.30325902654584536,
+          "ramp_hours": 105.3946623164335,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 3850
+    },
+    "5": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 1035.78,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 90.0292839573421,
+          "severity": 0.9134757015473774,
+          "ramp_hours": 109.08185126327004,
+          "cylinder": 2,
+          "channel": "coolant_temperature",
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 161.97878310386452,
+          "severity": 0.580373357819443,
+          "ramp_hours": 236.05904347620987,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 4600
+    },
+    "12": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 598.23,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 79.1730281065982,
+          "severity": 0.430229599494581,
+          "ramp_hours": 197.6457603204577,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2900
+    },
+    "15": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 393.59,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 137.96158063949343,
+          "severity": 0.5369727866921273,
+          "ramp_hours": 50.40595823368059,
+          "cylinder": 4,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1750
+    },
+    "14": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1207.71,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 677.4793075904769,
+          "severity": 0.8527558613510056,
+          "ramp_hours": 164.53364078645353,
+          "cylinder": null,
+          "channel": "rpm",
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5300
+    },
+    "8": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1211.77,
+      "environment": "STANDARD",
+      "faults": [],
+      "n_rows": 5350
+    },
+    "17": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1204.3,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 21.073196233219345,
+          "severity": 0.3164455916570841,
+          "ramp_hours": 165.68305043331833,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5450
+    },
+    "18": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 391.15,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 324.265289996031,
+          "severity": 0.534877924799511,
+          "ramp_hours": 69.03088014348151,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 223.94681555658326,
+          "severity": 0.9133927585816264,
+          "ramp_hours": 132.8028246325572,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1800
+    },
+    "19": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 327.21,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 97.3147010820217,
+          "severity": 0.8197319419401538,
+          "ramp_hours": 1.9490656145247676,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1400
+    },
+    "13": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 1170.39,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 81.91310577451345,
+          "severity": 0.9441809543898568,
+          "ramp_hours": 104.86314127701634,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5300
+    },
+    "21": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 430.06,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 49.51044178397794,
+          "severity": 0.834349521519644,
+          "ramp_hours": 118.63974637057134,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1900
+    },
+    "26": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 145.94,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 35.58889450264619,
+          "severity": 0.9368868608722172,
+          "ramp_hours": 118.18110183094296,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 81.02640224347198,
+          "severity": 0.3033101401510717,
+          "ramp_hours": 22.801037250388145,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 750
+    },
+    "25": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 315.07,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 156.52891729934194,
+          "severity": 0.8885791282753893,
+          "ramp_hours": 62.78438192968626,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1550
+    },
+    "16": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1200.85,
+      "environment": "COLD_WEATHER",
+      "faults": [],
+      "n_rows": 5600
+    },
+    "27": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 112.35,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": Infinity,
+          "severity": 0.34823560513502605,
+          "ramp_hours": 35.38426360085404,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": false
+        },
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 0.0,
+          "severity": 0.9022486629540194,
+          "ramp_hours": 28.58986381876205,
+          "cylinder": 4,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 450
+    },
+    "30": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 445.99,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 96.80635629835288,
+          "severity": 0.3766627656554338,
+          "ramp_hours": 69.823945029391,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2050
+    },
+    "28": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 307.42,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 32.600793377810376,
+          "severity": 0.9470125083647426,
+          "ramp_hours": 0.8740925694004131,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1450
+    },
+    "20": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 994.82,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 187.04129412969957,
+          "severity": 0.7538951215269764,
+          "ramp_hours": 84.96843757324804,
+          "cylinder": 4,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 4700
+    },
+    "23": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1200.64,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 145.75418631455787,
+          "severity": 0.34411196729063165,
+          "ramp_hours": 126.61706738968871,
+          "cylinder": 1,
+          "channel": "coolant_temperature",
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5450
+    },
+    "22": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 1158.9,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 116.85131352782346,
+          "severity": 0.2677583100782387,
+          "ramp_hours": 11.984849092478223,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 178.02916876293142,
+          "severity": 0.27943194917343905,
+          "ramp_hours": 87.8232991132547,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5300
+    },
+    "24": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1212.22,
+      "environment": "COLD_WEATHER",
+      "faults": [],
+      "n_rows": 5850
+    },
+    "36": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 100.51,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 0.0,
+          "severity": 0.8492346753230371,
+          "ramp_hours": 135.65730664843602,
+          "cylinder": 3,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 69.6363164553335,
+          "severity": 0.32615914070684615,
+          "ramp_hours": 29.34709824348329,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 450
+    },
+    "29": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1200.96,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 32.910160411529674,
+          "severity": 0.6158820635199764,
+          "ramp_hours": 212.26892194276354,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5300
+    },
+    "34": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 507.71,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 28.732409861372567,
+          "severity": 0.37279705486622344,
+          "ramp_hours": 89.85606639363063,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2350
+    },
+    "31": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 820.81,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 68.95880746656239,
+          "severity": 0.7873953978067764,
+          "ramp_hours": 68.20313492189948,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 3800
+    },
+    "32": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1203.99,
+      "environment": "COLD_WEATHER",
+      "faults": [],
+      "n_rows": 5600
+    },
+    "39": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 292.56,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 193.74644563385456,
+          "severity": 0.9277859723935247,
+          "ramp_hours": 103.1431634283321,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 88.58164026495695,
+          "severity": 0.5318151385532147,
+          "ramp_hours": 24.2857597063186,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 250.639785122257,
+          "severity": 0.4010465796902597,
+          "ramp_hours": 60.44205760863693,
+          "cylinder": 4,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1550
+    },
+    "35": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 1007.67,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 70.65519840174898,
+          "severity": 0.26108753991063605,
+          "ramp_hours": 253.62702625923717,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 4600
+    },
+    "33": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1205.04,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 35.92516288012015,
+          "severity": 0.8627979743006411,
+          "ramp_hours": 85.57692612509149,
+          "cylinder": null,
+          "channel": "cht",
+          "drift_sign": -1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5700
+    },
+    "37": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 949.6,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 554.2560124385079,
+          "severity": 0.6002066721598831,
+          "ramp_hours": 4.913673566086699,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 4300
+    },
+    "40": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1208.52,
+      "environment": "STANDARD",
+      "faults": [],
+      "n_rows": 6000
+    },
+    "43": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 420.2,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 116.16682270456741,
+          "severity": 0.5885074382446043,
+          "ramp_hours": 93.4688677677863,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2050
+    },
+    "38": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 1117.68,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 494.2364115362408,
+          "severity": 0.4085712546396229,
+          "ramp_hours": 62.11061864148871,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 56.82553649472905,
+          "severity": 0.44657558697118765,
+          "ramp_hours": 83.47764182158785,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5100
+    },
+    "47": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 182.07,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 69.40298119818456,
+          "severity": 0.9477137161038361,
+          "ramp_hours": 192.4891369923093,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": Infinity,
+          "severity": 0.7606630777768313,
+          "ramp_hours": 58.66162294025449,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": false
+        },
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 14.57521760995772,
+          "severity": 0.8618934610054811,
+          "ramp_hours": 85.01258600717058,
+          "cylinder": 3,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 950
+    },
+    "45": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 369.39,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 341.3752103401417,
+          "severity": 0.8010220585839142,
+          "ramp_hours": 30.286165315937243,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1900
+    },
+    "46": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 512.97,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 33.93237046094494,
+          "severity": 0.2782491208328061,
+          "ramp_hours": 0.522787585927638,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 68.19413861975531,
+          "severity": 0.4173949003649683,
+          "ramp_hours": 103.16966600302581,
+          "cylinder": 4,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2500
+    },
+    "42": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1200.15,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 412.4509380811517,
+          "severity": 0.46616314676804055,
+          "ramp_hours": 51.202445720516884,
+          "cylinder": null,
+          "channel": "cht",
+          "drift_sign": -1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5350
+    },
+    "41": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1214.64,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 77.85071399491983,
+          "severity": 0.2920208093564924,
+          "ramp_hours": 61.41000690042261,
+          "cylinder": 4,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5550
+    },
+    "44": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1207.29,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 234.43330520722122,
+          "severity": 0.5410240282496377,
+          "ramp_hours": 101.06216343628495,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5550
+    },
+    "50": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 636.07,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 90.23072984270496,
+          "severity": 0.8748941018623391,
+          "ramp_hours": 105.28062602456616,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2850
+    },
+    "52": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 297.72,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 23.058408428174538,
+          "severity": 0.5140809077411534,
+          "ramp_hours": 91.89967636686231,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": Infinity,
+          "severity": 0.30453702631939833,
+          "ramp_hours": 76.01963392384776,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": false
+        }
+      ],
+      "n_rows": 1300
+    },
+    "53": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 179.8,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 122.77037883629914,
+          "severity": 0.8327943068621395,
+          "ramp_hours": 92.13845829775771,
+          "cylinder": 4,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 71.31729163641644,
+          "severity": 0.7363716704126662,
+          "ramp_hours": 26.190283224499424,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 750
+    },
+    "49": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 562.86,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 209.73290060387973,
+          "severity": 0.4057070723655617,
+          "ramp_hours": 112.90692441157768,
+          "cylinder": 3,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 161.69382477348546,
+          "severity": 0.5781590855957561,
+          "ramp_hours": 46.187470211804126,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2400
+    },
+    "51": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1202.76,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 88.64964984281482,
+          "severity": 0.7612944682997506,
+          "ramp_hours": 184.29323229237175,
+          "cylinder": 4,
+          "channel": "egt",
+          "drift_sign": -1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5300
+    },
+    "58": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 179.3,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 11.232882472109496,
+          "severity": 0.9229873443680124,
+          "ramp_hours": 115.06012932115478,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 850
+    },
+    "54": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 467.74,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 395.8560178672085,
+          "severity": 0.632208490908407,
+          "ramp_hours": 71.45529950485835,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2200
+    },
+    "61": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 193.8,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 16.98041282046627,
+          "severity": 0.7010857914229945,
+          "ramp_hours": 1.552207898847591,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 950
+    },
+    "60": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 630.06,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 386.92697532385006,
+          "severity": 0.45555697362568487,
+          "ramp_hours": 52.79031818753193,
+          "cylinder": null,
+          "channel": "rpm",
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 510.4093606267536,
+          "severity": 0.47495615955729253,
+          "ramp_hours": 72.50647401520266,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2850
+    },
+    "48": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1203.95,
+      "environment": "MARITIME",
+      "faults": [],
+      "n_rows": 5300
+    },
+    "55": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 688.91,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 4.336364607096687,
+          "severity": 0.5373517560130763,
+          "ramp_hours": 0.7046479546889914,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 3200
+    },
+    "59": {
+      "split": "train",
+      "failed": true,
+      "life_hours": 1190.93,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 37.78155188724599,
+          "severity": 0.6530980628771512,
+          "ramp_hours": 57.07901809369605,
+          "cylinder": 4,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 186.67736207415544,
+          "severity": 0.7522423632338137,
+          "ramp_hours": 88.00722324321598,
+          "cylinder": 1,
+          "channel": "egt",
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5400
+    },
+    "62": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 314.68,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 38.13458682661444,
+          "severity": 0.683392673440943,
+          "ramp_hours": 115.77093159358567,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 164.90772483796275,
+          "severity": 0.8467689089984982,
+          "ramp_hours": 27.351065107272106,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1650
+    },
+    "63": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 356.93,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 228.09141386457347,
+          "severity": 0.9325699709653865,
+          "ramp_hours": 82.0516908022454,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1700
+    },
+    "56": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1207.09,
+      "environment": "STANDARD",
+      "faults": [],
+      "n_rows": 5600
+    },
+    "66": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 354.49,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 5.484383633906945,
+          "severity": 0.6538064545140755,
+          "ramp_hours": 53.549006019164494,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": Infinity,
+          "severity": 0.5588065917859985,
+          "ramp_hours": 103.42775450994046,
+          "cylinder": 4,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": false
+        }
+      ],
+      "n_rows": 1900
+    },
+    "57": {
+      "split": "train",
+      "failed": false,
+      "life_hours": 1207.16,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 137.3011068415104,
+          "severity": 0.5707064944169673,
+          "ramp_hours": 234.95822638264178,
+          "cylinder": 3,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5550
+    },
+    "71": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 121.8,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 62.38509819932675,
+          "severity": 0.8560395613409508,
+          "ramp_hours": 48.328180943749544,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 700
+    },
+    "69": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 234.03,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 192.051895952215,
+          "severity": 0.7841959726772173,
+          "ramp_hours": 46.92170297240135,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1200
+    },
+    "70": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 526.25,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 267.74720128696447,
+          "severity": 0.48925097260611206,
+          "ramp_hours": 3.2406319475433056,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2400
+    },
+    "67": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 497.64,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 313.21073084678426,
+          "severity": 0.8899550901312352,
+          "ramp_hours": 197.1272823935927,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2200
+    },
+    "72": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 207.07,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 0.0,
+          "severity": 0.9415692732688402,
+          "ramp_hours": 154.92794307177329,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 121.35723360279026,
+          "severity": 0.7901734204539232,
+          "ramp_hours": 58.12482075044172,
+          "cylinder": null,
+          "channel": "manifold_pressure",
+          "drift_sign": -1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1000
+    },
+    "65": {
+      "split": "val",
+      "failed": false,
+      "life_hours": 1203.29,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 83.32984436533553,
+          "severity": 0.5452996983335012,
+          "ramp_hours": 85.67679939754643,
+          "cylinder": 2,
+          "channel": "manifold_pressure",
+          "drift_sign": -1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5550
+    },
+    "64": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 1049.2,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 87.79745619612899,
+          "severity": 0.3326724405348718,
+          "ramp_hours": 36.26294304455856,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 4900
+    },
+    "78": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 219.76,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 68.69464516216881,
+          "severity": 0.4884451725249672,
+          "ramp_hours": 24.141505063726132,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 209.9718391074833,
+          "severity": 0.7001068527761269,
+          "ramp_hours": 143.96295735908836,
+          "cylinder": 2,
+          "channel": "egt",
+          "drift_sign": -1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 950
+    },
+    "68": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 1154.63,
+      "environment": "HOT_WEATHER",
+      "faults": [],
+      "n_rows": 5000
+    },
+    "75": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 620.88,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 539.4955688810701,
+          "severity": 0.7592695828201628,
+          "ramp_hours": 28.393007396443753,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2650
+    },
+    "79": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 132.77,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 0.0,
+          "severity": 0.7902339203942106,
+          "ramp_hours": 4.5961667606119,
+          "cylinder": 3,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 800
+    },
+    "74": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 899.82,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 271.12772958329344,
+          "severity": 0.9293976342581844,
+          "ramp_hours": 238.4260467531076,
+          "cylinder": null,
+          "channel": "fuel_flow",
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 4300
+    },
+    "76": {
+      "split": "val",
+      "failed": false,
+      "life_hours": 1209.64,
+      "environment": "MARITIME",
+      "faults": [],
+      "n_rows": 5350
+    },
+    "83": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 120.71,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 0.0,
+          "severity": 0.5890429722244532,
+          "ramp_hours": 113.16845887862665,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 32.0187947853686,
+          "severity": 0.9245388906958087,
+          "ramp_hours": 21.711935489485818,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 700
+    },
+    "73": {
+      "split": "val",
+      "failed": true,
+      "life_hours": 1035.18,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 38.73482222227135,
+          "severity": 0.8775684083082579,
+          "ramp_hours": 94.95982268466052,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5000
+    },
+    "77": {
+      "split": "val",
+      "failed": false,
+      "life_hours": 1213.07,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 61.22842096601311,
+          "severity": 0.27874500604035346,
+          "ramp_hours": 243.9860736217528,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5400
+    },
+    "86": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 133.0,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 21.96283296533624,
+          "severity": 0.841698717984373,
+          "ramp_hours": 57.45176786647818,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 700
+    },
+    "81": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 671.66,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 58.06596300115322,
+          "severity": 0.4879463508099453,
+          "ramp_hours": 4.996223252749327,
+          "cylinder": 3,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2900
+    },
+    "80": {
+      "split": "val",
+      "failed": false,
+      "life_hours": 1208.27,
+      "environment": "COLD_WEATHER",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 415.8804160118592,
+          "severity": 0.6405643335136965,
+          "ramp_hours": 157.27518091744537,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5750
+    },
+    "87": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 420.03,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 407.57167127454795,
+          "severity": 0.3266085901647603,
+          "ramp_hours": 115.06220615275548,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 213.76506220559745,
+          "severity": 0.9176126420397817,
+          "ramp_hours": 130.6907878739579,
+          "cylinder": 3,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2050
+    },
+    "89": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 375.12,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 354.2635699624835,
+          "severity": 0.7249547783647758,
+          "ramp_hours": 22.240077768067156,
+          "cylinder": 3,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1900
+    },
+    "92": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 81.28,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": Infinity,
+          "severity": 0.47297775618711074,
+          "ramp_hours": 187.15020959978077,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": false
+        },
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 0.0,
+          "severity": 0.9444199961091643,
+          "ramp_hours": 118.23568464860799,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 450
+    },
+    "82": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 889.99,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 90.6619815449956,
+          "severity": 0.42307262912869426,
+          "ramp_hours": 156.40641837141467,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 306.7047285258605,
+          "severity": 0.39301059450069425,
+          "ramp_hours": 150.24185925830648,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 4050
+    },
+    "84": {
+      "split": "test",
+      "failed": false,
+      "life_hours": 1203.45,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 89.9840027646528,
+          "severity": 0.6644301017479777,
+          "ramp_hours": 31.26357606843308,
+          "cylinder": 4,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 516.2895621196436,
+          "severity": 0.263516700738977,
+          "ramp_hours": 152.8051850090448,
+          "cylinder": null,
+          "channel": "rpm",
+          "drift_sign": -1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5550
+    },
+    "90": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 586.79,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 299.6691748255797,
+          "severity": 0.7434358723210062,
+          "ramp_hours": 1.6529294827190584,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2750
+    },
+    "88": {
+      "split": "test",
+      "failed": false,
+      "life_hours": 1207.89,
+      "environment": "COLD_WEATHER",
+      "faults": [],
+      "n_rows": 5700
+    },
+    "91": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 717.85,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 13.876901988927917,
+          "severity": 0.7417561339184849,
+          "ramp_hours": 51.62559255388602,
+          "cylinder": 1,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 3300
+    },
+    "98": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 271.04,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "abnormal_vibration",
+          "onset_hours": 20.257190371211188,
+          "severity": 0.330862852093253,
+          "ramp_hours": 74.76816560743612,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1300
+    },
+    "85": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 1131.27,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 158.98935916488443,
+          "severity": 0.9439507745428569,
+          "ramp_hours": 69.83771483906331,
+          "cylinder": 4,
+          "channel": "manifold_pressure",
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5400
+    },
+    "95": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 536.82,
+      "environment": "STANDARD",
+      "faults": [
+        {
+          "mode": "combustion_instability",
+          "onset_hours": 287.31808097331697,
+          "severity": 0.48962646429784934,
+          "ramp_hours": 84.50721697873891,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 2400
+    },
+    "97": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 313.07,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "overheating_trend",
+          "onset_hours": 177.20497943916968,
+          "severity": 0.8700613868835463,
+          "ramp_hours": 143.46738832604873,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 1300
+    },
+    "94": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 1037.46,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "sensor_drift",
+          "onset_hours": 23.33956500352248,
+          "severity": 0.3831795143969182,
+          "ramp_hours": 97.06024752201205,
+          "cylinder": null,
+          "channel": "manifold_pressure",
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 4850
+    },
+    "93": {
+      "split": "test",
+      "failed": false,
+      "life_hours": 1201.27,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 87.4350137351918,
+          "severity": 0.32695262504869815,
+          "ramp_hours": 36.15889936474738,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 5500
+    },
+    "99": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 678.47,
+      "environment": "HOT_WEATHER",
+      "faults": [
+        {
+          "mode": "misfire",
+          "onset_hours": 6.10490355044317,
+          "severity": 0.5439223978059954,
+          "ramp_hours": 2.0070372319273413,
+          "cylinder": 2,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "cooling_degradation",
+          "onset_hours": 640.5652734250693,
+          "severity": 0.33141214625263643,
+          "ramp_hours": 156.3476105602131,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 3100
+    },
+    "100": {
+      "split": "test",
+      "failed": true,
+      "life_hours": 903.15,
+      "environment": "MARITIME",
+      "faults": [
+        {
+          "mode": "injector_abnormal",
+          "onset_hours": 138.96736211283437,
+          "severity": 0.5859783695113483,
+          "ramp_hours": 148.69031905411705,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        },
+        {
+          "mode": "lubrication_issue",
+          "onset_hours": 96.91641409294071,
+          "severity": 0.4474576144490807,
+          "ramp_hours": 42.4835275855084,
+          "cylinder": null,
+          "channel": null,
+          "drift_sign": 1.0,
+          "expressed": true
+        }
+      ],
+      "n_rows": 4100
+    },
+    "96": {
+      "split": "test",
+      "failed": false,
+      "life_hours": 1206.88,
+      "environment": "HIGH_ALTITUDE",
+      "faults": [],
+      "n_rows": 5400
+    }
+  },
+  "files": {
+    "train": {
+      "path": "data\\synthetic_hazard\\train.parquet",
+      "rows": 201000,
+      "engines": 60,
+      "bytes": 54307185
+    },
+    "val": {
+      "path": "data\\synthetic_hazard\\val.parquet",
+      "rows": 59350,
+      "engines": 20,
+      "bytes": 17197223
+    },
+    "test": {
+      "path": "data\\synthetic_hazard\\test.parquet",
+      "rows": 63400,
+      "engines": 20,
+      "bytes": 18155580
+    }
+  },
+  "elapsed_s": 6375.9,
+  "failed_engines": 75,
+  "faults_injected": 123,
+  "faults_expressed": 116,
+  "faults_never_expressed": {
+    "lubrication_issue": 1,
+    "injector_abnormal": 2,
+    "abnormal_vibration": 2,
+    "cooling_degradation": 2
+  },
+  "censored_engines": 25
+}
