@@ -18,6 +18,21 @@ from layer2_physics import engine_sim as es  # noqa: E402
 from layer4_core.live import LiveTwin  # noqa: E402
 
 
+def _reference_established(t: LiveTwin) -> bool:
+    """Has this engine's own reference -- its build offset -- been fixed yet?
+
+    The twin expects the as-new engine plus this engine's build offset, learned
+    over its first stretch of level flight and then frozen
+    (health.assessment.residual_reference_settle_s). A fault already present
+    while it is learned IS learned, as the build offset, exactly as it would be
+    on a real engine, and nothing is left to see against the twin -- so a fault
+    must arrive after it. Without torch the RUL network is not served, the
+    reference is never fed, and the offset stays 0: there is nothing to wait
+    for, which is the only configuration these tests used to run in.
+    """
+    return not t.rul_net.available or t.rul_net.baseline.frozen
+
+
 @pytest.fixture(scope="module")
 def flown():
     t = LiveTwin(seed=7, speed=1000.0)
@@ -25,7 +40,7 @@ def flown():
     t._thread = object()           # queue commands as a started twin would
     t.begin_profile(es.mission_profile(0.3, 8000), kind="mission", label="T")
     seen = {}
-    first = None
+    first = injected = None
     try:
         for i in range(6000):
             t._tick()
@@ -38,10 +53,12 @@ def flown():
                     first = i
                 else:
                     seen["before"] = tw
-            elif i == first + 300:
-                seen["healthy"] = tw
-                t.inject("cooling_degradation", 0.9)
-            elif i == first + 1500:
+            elif injected is None:
+                if i >= first + 300 and _reference_established(t):
+                    seen["healthy"] = tw
+                    t.inject("cooling_degradation", 0.9)
+                    injected = i
+            elif i == injected + 1200:
                 seen["fault"] = tw
                 seen["fault_cht"] = s.twin["reported"]["cht_max"]["value"]
                 break
@@ -101,13 +118,19 @@ def test_injector_and_vibration_faults_show_against_the_twin():
     t._thread = object()
     t.begin_profile(es.mission_profile(0.3, 8000), kind="mission", label="T")
     try:
-        for i in range(1700):
+        injected = None
+        for i in range(4000):
             t._tick()
             if (t.snapshot().sortie or {}).get("holding"):
                 t.launch()
-            if i == 900:
-                t.inject("injector_abnormal", 0.9)
-                t.inject("abnormal_vibration", 0.9)
+            if injected is None:
+                if i >= 900 and _reference_established(t):
+                    t.inject("injector_abnormal", 0.9)
+                    t.inject("abnormal_vibration", 0.9)
+                    injected = i
+            elif i == injected + 800:
+                break
+        assert injected is not None, "the engine reference never settled"
         tw = t.snapshot().display["twin"]
         for name in ("fuel_flow", "vibration_rms_total", "injection_timing"):
             assert tw[name]["level"] in ("degraded", "fault"), (name, tw[name])
