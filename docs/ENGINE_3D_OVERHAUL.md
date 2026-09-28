@@ -571,5 +571,4 @@ The GLB, `faultLayer.js`, the registries and the fault matrix are **untouched**.
 - **8 `data/models/*` files are still Git LFS pointers** (`tier3.pt`,
   `tier2_extended.joblib`, `rul_lstm.pt`, `survival_head.pkl`, `ood.npz`,
   `fault_namer.joblib`, `tier3_edge.onnx`, `tier3_edge_int8.onnx`). Unrelated to
-  this work and unreachable from here — `git lfs pull`, or
-  `gh release download data-update3` per `docs/DATA_DOWNLOAD.md`.
+  this work and unreachable from here — `git lfs pull` fetches them.

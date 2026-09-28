@@ -1,51 +1,50 @@
-# Getting ASTRA's data
+# Getting the project's data
 
-The code, and the trained models the twin loads at runtime (`data/models/`), come
-with the repository. The larger data sets are attached to a **GitHub Release**
-rather than stored in git, so cloning stays fast and nothing depends on Git LFS
-storage.
+The code, and the trained models the twin loads at runtime (`data/models/`),
+come with the repository through Git LFS (see the main
+[README](../README.md#2--download-and-start)). That is enough to run and
+demonstrate the twin: nothing below is needed for that.
 
-Release: **`data-update3`** on this repository (Releases, on the right of the
-repository page).
+## What this repository does not include
 
-| File | What it is | Unzip into |
+This repository was started fresh from another project's codebase, without
+that project's GitHub Releases. Those releases held the larger data sets used
+to **train and re-measure** the models — none of it is needed to run the twin,
+only to reproduce a training run or a benchmark figure from scratch:
+
+| Not included | What it was | Needed for |
 |---|---|---|
-| `astra-models.zip` (8 MB) | Every trained model the twin loads (`data/models/`): the statistical tier with its per-condition limits, the fault namer, the Tier-3 network and its edge graph, the RUL network, the survival head. The same files come with the clone through Git LFS; use this when LFS cannot fetch them | repository root |
-| `astra-console-dist.zip` (13 MB) | The operator console, already built (`layer5_viz/gcs_console/dist/`). Use it when Node.js is not installed | repository root |
-| `astra-data-synthetic.zip` (975 MB) | The simulated run-to-failure fleet the models are trained and evaluated on (`data/synthetic/`) | the repository folder |
-| `astra-data-synthetic-hazard.zip` (444 MB) | The hazard-scenario data set (`data/synthetic_hazard/`) | the repository folder |
-| `astra-data-benchmarks.zip` (24 MB) | NASA C-MAPSS turbofan benchmark and its paper (`data/benchmarks/`) | the repository folder |
-| `2days.tar.gz` (1.1 GB) | NGAFID "2 days" flight-data benchmark, as published | `data/benchmarks/ngafid/` (extract there) |
-| `astra-data-runtime.zip` (36 MB) | Recorded flights, flight history, audit log, training logs, aircraft and asset registers | the repository folder |
-| `astra-models-backups.zip` (7 MB) | Earlier trained models, kept for comparison | the repository folder |
-| `astra-docs-extra.zip` (213 MB) | Rotax manuals, promo video and stills, older material | the repository folder |
+| The run-to-failure training fleet (`data/synthetic/`) | Simulated engines the models are trained and evaluated on | Retraining |
+| The hazard-scenario fleet (`data/synthetic_hazard/`) | Variant used in the RUL ceiling work | Retraining |
+| NGAFID "2 days" flight-data benchmark | Published third-party benchmark | Re-measuring one benchmark figure |
+| Recorded flights, older trained models, Rotax manuals, promo material | Historical / reference material | Not needed to run or evaluate the twin |
 
-Every zip holds paths relative to the repository root (`data/...`), so unzipping
-into the repository folder puts each file where the code expects it.
+If you need any of this to reproduce a specific figure, say which one and
+where it needs to come from — it is not something this README can safely
+invent an instruction for.
 
-## Quickest way (GitHub CLI)
+## What IS available on demand
+
+**NASA C-MAPSS** (the turbofan benchmark `layer3_ai/tests/test_cmapss.py`
+checks against) is fetched directly from NASA, not redistributed here:
 
 ```bash
-cd ASTRA
-gh release download data-update3 --dir release_data
-# then unzip each file into the repository folder, for example:
-unzip release_data/astra-data-synthetic.zip -d .
-mkdir -p data/benchmarks/ngafid && tar -xzf release_data/2days.tar.gz -C data/benchmarks/ngafid
+python scripts/fetch_benchmarks.py            # fetch what is missing
+python scripts/fetch_benchmarks.py --check    # verify, download nothing
 ```
 
-On Windows PowerShell, `Expand-Archive release_data\astra-data-synthetic.zip -DestinationPath .`
-does the same for each zip.
+It checks the archive against a recorded SHA-256 before extracting it into
+`data/benchmarks/`.
 
-## What is deliberately NOT included
+## What is deliberately NOT included, on any copy
 
-`data/keys/` -- the station's signing keys, audit key and user password store.
+`data/keys/` — the station's signing keys, audit key and user password store.
 They are never shared. A fresh copy creates its own on first run, with one
 account per role and random passwords written to
 `data/keys/FIRST_RUN_CREDENTIALS.txt`.
 
-`data/twin_state/` -- the saved life of the local engine. A fresh copy starts
+`data/twin_state/` — the saved life of the local engine. A fresh copy starts
 the engine as-new.
-
 
 ## Real engine data: NASA ACES (Altus II UAV, Rotax 912)
 

@@ -451,29 +451,22 @@ credential when asked.
 
 ### 2 · Download and start
 
-**Easiest (no Git, no Git LFS, no Node.js):** from the
-[**`astra-update3` release**](https://github.com/omkar-sarswat/ASTRA/releases/tag/astra-update3)
-download **`ASTRA-update3-app.zip`**, extract it (you get an `ASTRA` folder with
-the code, every trained model, the 3D engine and the built console), then:
-
-```bash
-cd ASTRA
-python run.py
-```
-
-Only Python is needed; `run.py` installs the Python packages on first run
-(internet required once). To add the data sets, download the `astra-data-*.zip`
-files and `2days.tar.gz` next to the `ASTRA` folder and run
-`python scripts/unpack_release.py`.
-
-**Or with Git** (to follow updates):
-
 ```bash
 git lfs install                                                 # once per machine
-git clone -b update3 https://github.com/omkar-sarswat/ASTRA.git
-cd ASTRA
+git clone -c lfs.fetchexclude=".runtime_data/**" https://github.com/clu3eater/DIgital-Twin-for-the-Aero-Piston-Engines.git
+cd DIgital-Twin-for-the-Aero-Piston-Engines
 python run.py
 ```
+
+The `-c lfs.fetchexclude` skips a ~950 MB leftover data copy the app never
+reads; everything `run.py` needs (about 70 MB of trained models and the 3D
+engine) still comes down, and the setting is remembered for later pulls too.
+
+**On Windows, clone into a short path** (e.g. `C:\Projects\...`, not deep
+inside `Documents` or `Desktop`). A path near Windows's ~260-character limit
+makes the dependency install fail with
+`OSError: [Errno 2] No such file or directory`, on a file that exists — the
+path to it was just too long.
 
 `run.py` is the entire quickstart. It creates a virtual environment, installs
 the pinned Python packages, **fetches the Git LFS content**, builds the
@@ -574,28 +567,24 @@ degrading engine while every certified limit is still satisfied.**
 > first stretch of **level flight** before the learned models judge it: until
 > then the rules alone decide, and the console says so.
 
-### 6 · The release: models, console and data sets
+### 6 · Trained models, the console build, and the larger data sets
 
-The **[`data-update3` release](https://github.com/omkar-sarswat/ASTRA/releases/tag/data-update3)**
-holds what does not fit in git. Every zip holds paths relative to the
-repository root, so unzip each one in the `ASTRA` folder.
+**Trained models**: come with the clone through Git LFS (step 2), so nothing
+extra is needed to run the twin. If LFS could not fetch them for some reason,
+`git lfs pull` from inside the repository fetches just `data/models/`.
 
-- **`astra-models.zip`**: every trained model the twin loads. Use it if Git
-  LFS could not fetch them (for example, the repository's LFS download quota
-  ran out); unzip it and `run.py` finds them.
-- **`astra-console-dist.zip`**: the operator console, already built. Use it if
-  you have no Node.js; unzip it and `run.py` serves it.
-- **Data sets** (only to retrain or re-measure the models): the training fleets,
-  benchmarks and recorded flights. [docs/DATA_DOWNLOAD.md](docs/DATA_DOWNLOAD.md)
-  lists what each file is. The NASA flight data used for the real-engine check
-  is not redistributed; the same page says how to download it from NASA.
+**The console**: `run.py` builds it from source with Node.js. There is no
+prebuilt fallback in this repository; without Node.js, the app still serves
+every `/api/*` endpoint, but the root URL returns a JSON hint instead of the
+console.
 
-```bash
-gh release download data-update3 -R omkar-sarswat/ASTRA -p "astra-models.zip" -p "astra-console-dist.zip"
-# the data sets, only if you will retrain:  -p "astra-data-*.zip"
-# then unzip each file in the repository root, e.g.
-python -c "import zipfile,glob; [zipfile.ZipFile(z).extractall('.') for z in glob.glob('astra-*.zip')]"
-```
+**The larger training and benchmark data sets** (the run-to-failure fleet in
+`data/synthetic/`, the NGAFID and ACES benchmarks, recorded flights, …) are
+**not included in this repository** — running or evaluating the twin never
+needs them, only retraining or re-measuring a claim does.
+[docs/DATA_DOWNLOAD.md](docs/DATA_DOWNLOAD.md) says exactly what is and is not
+available and why. The one exception is NASA's C-MAPSS turbofan benchmark,
+which `scripts/fetch_benchmarks.py` downloads directly from NASA on demand.
 
 ### 7 · Verify any claim
 

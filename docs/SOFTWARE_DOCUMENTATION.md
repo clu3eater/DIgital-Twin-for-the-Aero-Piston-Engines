@@ -1914,22 +1914,20 @@ minutes.
 | `data/terrain_tiles/` | fetched terrain for the mission planner |
 | `data/training_logs/` | the stdout of every evaluation run, referenced by the README |
 
-### 20.1 Release assets
+### 20.1 What does not fit in git
 
-What does not fit in git lives in GitHub releases. Every zip holds paths
-relative to the repository root, so each unzips in the `ASTRA` folder;
-`python scripts/unpack_release.py` does all of it in one step.
+Trained models (`data/models/`) come with the clone through Git LFS — see the
+main [README](../README.md#2--download-and-start). Running or evaluating the
+twin needs nothing beyond that.
 
-| Asset | Contents |
-|---|---|
-| `ASTRA-update3-app.zip` | the whole application: code, every trained model, the 3D engine, the built console. Only Python is needed after that |
-| `astra-models.zip` | every trained model the twin loads — use it if Git LFS could not fetch them |
-| `astra-console-dist.zip` | the console, already built — use it if you have no Node.js |
-| `astra-data-*.zip`, `2days.tar.gz` | training fleets, benchmarks and recorded flights, only needed to retrain or re-measure |
-
-The NASA flight data used for the real-engine check is **not redistributed**;
-[`docs/DATA_DOWNLOAD.md`](DATA_DOWNLOAD.md) says what each file is and how to
-download that data from NASA.
+The larger training and benchmark data sets (the run-to-failure fleet,
+NGAFID, older models, recorded flights, …) are **not included in this
+repository** — retraining or re-measuring a benchmark figure needs them, running
+the twin does not. [`docs/DATA_DOWNLOAD.md`](DATA_DOWNLOAD.md) lists exactly
+what is and is not available. NASA C-MAPSS is the one exception:
+`scripts/fetch_benchmarks.py` fetches it directly from NASA on demand.
+`scripts/unpack_release.py` is a leftover from that other project's release
+workflow and finds nothing to do here; it is harmless to run.
 
 ---
 
