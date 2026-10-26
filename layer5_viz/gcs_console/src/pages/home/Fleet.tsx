@@ -15,18 +15,18 @@ import { useEffect, useMemo, useState } from "react";
 
 import { type Aircraft, type Focus, ACTION_NAMES, opsGet, opsPost, useOpsBoard } from "../../lib/ops";
 import {
-  Button, Callout, ConfirmButton, Drawer, Empty, Field, Result, Section, Stat, Workspace, utc,
+  Button, Callout, ConfirmButton, Drawer, Empty, Field, Result, Section, Workspace, utc,
 } from "../../ui/kit";
 import {
-  StatusSymbol, Status, aircraftLevel, bandLevel, severityLevel, words,
+  StatusSymbol, Status, aircraftLevel, severityLevel, words,
 } from "../../ui/status";
+import { FleetStatusDashboard } from "./FleetStatusDashboard";
 
 type Mode = "maintain" | "command";
 const RANK: Record<string, number> = {
   UNSERVICEABLE: 0, "AWAITING INSPECTION": 1, "GROUND RUN": 2, "ENGINE RUNNING": 2,
   FLYING: 2, "ON GCS": 3, SERVICEABLE: 4,
 };
-const pct = (v: number | null | undefined) => (v == null ? "—" : `${(v * 100).toFixed(1)} %`);
 
 /** The one thing this aircraft needs next, in words. */
 function nextFor(a: Aircraft, interval: number): string {
@@ -227,8 +227,6 @@ export function FleetHome({ mode, focus }: { mode: Mode; focus?: Focus | null })
 // ---------------------------------------------------------------- tabs
 
 function StatusTab({ a, interval }: { a: any; interval: number }) {
-  const h = a.health ?? {};
-  const toInsp = h.hours_since_inspection != null ? interval - Number(h.hours_since_inspection) : null;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {a.grounding.length > 0 && (
@@ -236,24 +234,7 @@ function StatusTab({ a, interval }: { a: any; interval: number }) {
           {a.grounding.map((g: string) => <div key={g}>{g}</div>)}
         </Callout>
       )}
-      <Section>
-        <div style={{ display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
-          <div>
-            <div className="t-label">Engine health</div>
-            <div style={{ marginTop: 8 }}>
-              <Status level={bandLevel(h.band)} size={20}
-                      text={h.chi != null ? `${pct(h.chi)}` : "Not assessed"} />
-            </div>
-            <div className="t-mute" style={{ marginTop: 2 }}>{h.band ? words(h.band) : "run the engine to assess"}</div>
-          </div>
-          <Stat label="Engine hours" value={h.engine_hours != null ? Number(h.engine_hours).toFixed(1) : "—"} unit="h" />
-          <Stat label="Next inspection" value={toInsp != null ? Math.max(0, toInsp).toFixed(1) : "—"} unit="h"
-                colour={toInsp != null && toInsp < 10 ? "var(--alert-caut)" : undefined} />
-          <Stat label="Before overhaul" value={h.tbo_remaining_hours != null ? Math.round(h.tbo_remaining_hours) : "—"}
-                unit="h" />
-          <Stat label="Sorties" value={a.sorties} sub={`${a.ground_runs} ground runs`} />
-        </div>
-      </Section>
+      <FleetStatusDashboard a={a} interval={interval} />
       <Section title="Airworthiness">
         <dl className="dl">
           <dt>Maintenance release</dt>
