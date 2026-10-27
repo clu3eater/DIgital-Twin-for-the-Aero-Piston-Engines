@@ -154,7 +154,7 @@ function Candidate({ c, aircraft }: { c: any; aircraft?: Board["aircraft"][numbe
   const health = c.health?.chi;
   return <div className="planning-candidate-detail">
     <div className="planning-section-head"><b>{c.engine ?? aircraft?.engine_name ?? "Engine model unavailable"}</b>
-      {c.recommended && <span className="t-label">First in model ranking</span>}</div>
+      {c.recommended && <span className="t-label">First by station ranking</span>}</div>
     <div className="t-dim">{aircraft?.twin_id ? `Engine serial ${aircraft.twin_id}` : "Engine serial unavailable"}{!c.engine_validated && " · Unvalidated engine model"}</div>
     <Status level={verdictLevel(ass.verdict ?? "NOT_ASSESSED")} text={`Model: ${words(ass.verdict ?? "NOT_ASSESSED")}`} />
     <div className="planning-score"><div className="planning-section-head"><span>Heuristic suitability score</span><b className="t-num">{percent(score)}</b></div>

@@ -112,7 +112,7 @@ export function OperationsHome(props: { go: (ws: string) => void; focus?: Focus 
                                            { kind: "allot", id: m.id }); }} />
       )}
       {drawer?.kind === "allot" && byId(drawer.id) && (
-        <AllotDrawer m={byId(drawer.id)} board={board} onClose={() => setDrawer(null)} onDone={done}
+        <AllotDrawer key={drawer.id} m={byId(drawer.id)} board={board} onClose={() => setDrawer(null)} onDone={done}
                      cancel={<CancelMission m={byId(drawer.id)} onDone={done} />} />
       )}
       {drawer?.kind === "mission" && byId(drawer.id) && (
