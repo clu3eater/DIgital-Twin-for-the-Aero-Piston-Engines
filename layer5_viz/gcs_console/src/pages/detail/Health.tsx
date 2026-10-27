@@ -14,9 +14,11 @@
  * judgement, said to be held.
  */
 
+import { useState } from "react";
 import { AssessmentNote, Trend } from "../../components/Core";
 import { type Snapshot } from "../../lib/api";
-import { Empty, Section, Stat } from "../../ui/kit";
+import { Button, Empty, Section, Stat } from "../../ui/kit";
+import { HealthSummary } from "./HealthSummary";
 import { Status, bandLevel, healthLevel, words } from "../../ui/status";
 import { useDamped, useDampedRecord } from "../../lib/damp";
 import { BandScale, HealthIndices, SystemHealth } from "./HealthIndices";
@@ -64,12 +66,14 @@ function useHeldBattery(snap: Snapshot): Snapshot {
   } as Snapshot;
 }
 
-export function HealthPage({ snap: rawSnap, limits, onFocusPart }: {
+export function HealthPage({ snap: rawSnap, limits, onFocusPart, commander = false }: {
   snap: Snapshot; limits: any;
+  commander?: boolean;
   /** Ask for an engine component on the 3D model, which lives on the
    *  Parameters view. Provided by the shell, which also does the move. */
   onFocusPart?: (componentId: string) => void;
 }) {
+  const [expanded, setExpanded] = useState(false);
   const snap = useHeldBattery(rawSnap);
   const rawH = snap.health as any;
   const rawChi = typeof rawH.chi === "number" ? (rawH.chi as number) : null;
@@ -141,7 +145,7 @@ export function HealthPage({ snap: rawSnap, limits, onFocusPart }: {
      * cap goes; the token stays exactly as it is for everyone else. */
     <div style={{ height: "100%", overflow: "auto", paddingRight: 4 }}>
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
-        <Section>
+        {commander ? <HealthSummary chi={chi} h={h} instruction={instruction} /> : <Section>
           {chi == null ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <Status level="standby" text="Not assessed yet" size={18} />
@@ -194,16 +198,18 @@ export function HealthPage({ snap: rawSnap, limits, onFocusPart }: {
               </div>
             </div>
           )}
-        </Section>
+        </Section>}
 
         {/* BAND 2 -- the four subsystems, across the full width.
             Each one carries the measurement its score was made from, which is
             what turns the rest of the screen from empty into evidence. They
             fall to 2x2 on a narrower station without anything being told to. */}
-        <Section title="What sets this score">
-          {chi == null ? <Empty>Shown once the engine has been assessed.</Empty>
+        <Section title="What sets this score" right={commander && <Button kind="quiet" onClick={() => setExpanded(v => !v)}
+          ariaExpanded={expanded} ariaControls="health-score-details">{expanded ? "View less" : "View more"} {expanded ? "−" : "+"}</Button>}>
+          {commander && !expanded && <div className="t-dim">View the measurements, score weights and supporting evidence.</div>}
+          {(!commander || expanded) && <div id="health-score-details">{chi == null ? <Empty>Shown once the engine has been assessed.</Empty>
             : <HealthIndices h={h} snap={snap} limits={limits}
-                             onFocusPart={onFocusPart} />}
+                             onFocusPart={onFocusPart} />}</div>}
         </Section>
 
         {/* BAND 3 -- the session trend and the two standing measurements, side
@@ -215,18 +221,19 @@ export function HealthPage({ snap: rawSnap, limits, onFocusPart }: {
             bottom edge is the honest shape of three cards with different
             amounts to say. */}
         <div style={{ display: "grid", gap: "var(--space-3)", alignItems: "start",
-                      gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))" }}>
+                      gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))" }}>
           <Section title="Trend">
             {/* The chart belongs with the onset and CUSUM figures it supports.
                 A held engine no longer spends a band saying nothing -- Trend
                 states a flat series in words and draws no chart at all. */}
             {chi != null && (
               <div style={{ marginBottom: "var(--space-3)" }}>
-                <Trend series={snap.history.chi} label="Health, this session"
+                <Trend series={commander ? snap.history.chi.map(v => typeof v === "number" && Number.isFinite(v) ? v * 100 : null) : snap.history.chi}
+                       unit={commander ? "%" : undefined} label="Health, this session"
                        height={150} colour="var(--ink-dim)" />
               </div>
             )}
-            <dl className="dl">
+            {(!commander || expanded) && <dl className="dl">
               <dt>Degradation onset</dt>
               <dd className="t-num">{snap.trend.onset_hours != null
                 ? `${(snap.trend.onset_hours as number).toFixed(2)} engine h` : "Not detected"}</dd>
@@ -235,10 +242,11 @@ export function HealthPage({ snap: rawSnap, limits, onFocusPart }: {
               <dt>Health, smoothed</dt>
               <dd className="t-num">{typeof snap.trend.chi_ema === "number" && chi != null
                 ? `${((snap.trend.chi_ema as number) * 100).toFixed(1)} %` : "—"}</dd>
-            </dl>
+            </dl>}
+            {commander && !expanded && <p className="t-dim">Health recorded during this session. A held assessment reflects the last warm, loaded engine run.</p>}
           </Section>
-          <Efficiency snap={snap} />
-          <Battery snap={snap} />
+          {(!commander || expanded) && <Efficiency snap={snap} />}
+          {(!commander || expanded) && <Battery snap={snap} />}
         </div>
       </div>
     </div>

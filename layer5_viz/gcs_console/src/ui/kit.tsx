@@ -19,13 +19,15 @@ export function Button(props: {
   kind?: Kind; large?: boolean; disabled?: boolean; onClick?: () => void;
   children: React.ReactNode; title?: string; type?: "button" | "submit";
   ariaLabel?: string;
+  ariaExpanded?: boolean; ariaControls?: string;
 }) {
   const cls = ["btn", props.kind === "primary" ? "btn-primary"
     : props.kind === "quiet" ? "btn-quiet" : "", props.large ? "btn-lg" : ""]
     .filter(Boolean).join(" ");
   return (
     <button type={props.type ?? "button"} className={cls} disabled={props.disabled}
-            onClick={props.onClick} title={props.title} aria-label={props.ariaLabel}>
+            onClick={props.onClick} title={props.title} aria-label={props.ariaLabel}
+            aria-expanded={props.ariaExpanded} aria-controls={props.ariaControls}>
       {props.children}
     </button>
   );

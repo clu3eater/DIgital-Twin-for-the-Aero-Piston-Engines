@@ -145,6 +145,7 @@ const V = {
                                                partFocus={c.partFocus} /> },
   health: { id: "health", label: "Health", scope: "read:health", legacy: "HEALTH",
             render: (c: Ctx) => <HealthPage snap={c.snap} limits={c.engine}
+                                            commander={session()?.role === "ROLE_COMMANDER"}
                                             onFocusPart={c.focusPart} /> },
   prognostics: { id: "prognostics", label: "Prognostics", scope: "read:prognostics", legacy: "PROGNOSTICS",
                  render: (c: Ctx) => <PrognosticsPage snap={c.snap} /> },
