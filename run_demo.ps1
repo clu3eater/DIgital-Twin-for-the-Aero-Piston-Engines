@@ -13,11 +13,16 @@
     in data\. Run .\run.ps1 once first: that sets up Python and builds the
     console.
 
+    Listens on the local network and prints the Wi-Fi/LAN URLs. Connect the
+    other device to the same Wi-Fi. Allow Python through Windows Firewall on
+    Private networks if prompted. Use only on a trusted local network: demo
+    passwords are public and this launcher serves HTTP.
+
 .EXAMPLE
     .\run_demo.ps1
     .\run_demo.ps1 -Port 9000
 #>
-param([int]$Port = 8011)
+param([ValidateRange(1, 65535)][int]$Port = 8011)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Definition
@@ -44,10 +49,41 @@ $env:DT_DEMO_MODE = '1'
 $env:DT_DEMO_IDLE_RESET_MIN = '0'   # nothing here would restart it, so never exit
 $env:DT_DATA_DIR = Join-Path $run 'data'
 $env:DT_PORT = "$Port"
+$env:DT_HOST = '0.0.0.0'
+$env:DT_ALLOW_INSECURE_BIND = '1'  # explicit opt-in for the trusted LAN demo
 
 $url = "http://127.0.0.1:$Port/"
 Write-Host ''
 Write-Host "  ASTRA demonstration copy:  $url" -ForegroundColor Green
+# Use .NET instead of Get-NetIPConfiguration, which requires CIM access.
+# Prefer Wi-Fi; list other active LAN interfaces too for multi-adapter PCs.
+$lanAddresses = @()
+try {
+    $adapters = [System.Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces() |
+        Where-Object {
+            $_.OperationalStatus -eq 'Up' -and
+            $_.NetworkInterfaceType -notin @('Loopback', 'Tunnel')
+        } |
+        Sort-Object @{Expression = { if ($_.NetworkInterfaceType -eq 'Wireless80211') { 0 } else { 1 } }}
+    foreach ($adapter in $adapters) {
+        foreach ($address in $adapter.GetIPProperties().UnicastAddresses) {
+            $ip = $address.Address
+            if ($ip.AddressFamily -eq [System.Net.Sockets.AddressFamily]::InterNetwork -and
+                -not [System.Net.IPAddress]::IsLoopback($ip) -and
+                $ip.ToString() -notlike '169.254.*') {
+                $lanAddresses += $ip.ToString()
+                Write-Host "  Wi-Fi / LAN ($($adapter.Name)): http://$($ip):$Port/" -ForegroundColor Cyan
+            }
+        }
+    }
+} catch {
+    Write-Warning 'Could not detect the LAN address. Run ipconfig and use http://<IPv4-address>:<port>/.'
+}
+if ($lanAddresses.Count -eq 0) {
+    Write-Warning 'No LAN IPv4 address detected. Connect to Wi-Fi and run ipconfig to find your address.'
+}
+Write-Host '  Other devices: use a Wi-Fi / LAN URL above on the same network.'
+Write-Host '  If blocked, allow Python through Windows Firewall on Private networks.'
 Write-Host '  Logins are on the screen (password sih2026).  Ctrl+C to stop.'
 Write-Host ''
 # Open the browser once the server has had a moment to start.

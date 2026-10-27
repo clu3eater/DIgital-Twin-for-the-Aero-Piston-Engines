@@ -539,7 +539,8 @@ def check_authenticated_fetch() -> list[str]:
     Measured: the FLEET and REPLAY pages both did this, so two of twelve screens
     were unreachable for every role including the commander.
 
-    /api/auth/login is the one legitimate exception: there is no token yet.
+    Login, password change, refresh and demo-account discovery can run before
+    an access token exists. The demo endpoint supplies the login screen.
     """
     out: list[str] = []
     # A fetch whose URL literal starts /api/, in any of the three
@@ -549,10 +550,10 @@ def check_authenticated_fetch() -> list[str]:
     for f in sorted(CONSOLE.rglob("*.tsx")) + sorted(CONSOLE.rglob("*.ts")):
         for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             m = pat.search(line)
-            # Login, password change and refresh run before an access token
-            # exists (or to obtain one), so they are the legitimate exceptions.
-            if m and not m.group(1).startswith(
-                    ("auth/login", "auth/change_password", "auth/refresh")):
+            # Match exact public routes: a prefix exemption could hide a
+            # protected route such as /api/demo/reset from this check.
+            if m and m.group(1) not in {
+                    "auth/login", "auth/change_password", "auth/refresh", "demo"}:
                 out.append(
                     f"{f.relative_to(REPO)}:{i}  bare fetch to /api/{m.group(1)} "
                     f"- use api() so the bearer token is attached"
