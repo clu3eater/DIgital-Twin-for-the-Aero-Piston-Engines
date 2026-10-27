@@ -18,6 +18,7 @@ import { useState } from "react";
 import { AssessmentNote, Trend } from "../../components/Core";
 import { type Snapshot } from "../../lib/api";
 import { Button, Empty, Section, Stat } from "../../ui/kit";
+import { EngineView } from "../../ui/EngineView";
 import { HealthSummary } from "./HealthSummary";
 import { Status, bandLevel, healthLevel, words } from "../../ui/status";
 import { useDamped, useDampedRecord } from "../../lib/damp";
@@ -143,7 +144,8 @@ export function HealthPage({ snap: rawSnap, limits, onFocusPart, commander = fal
      * -- the 1480 px cap was throwing away 584 px of width while the content
      * stopped 314 px short of the bottom: about half the work area empty. The
      * cap goes; the token stays exactly as it is for everyone else. */
-    <div style={{ height: "100%", overflow: "auto", paddingRight: 4 }}>
+    <EngineView enabled={commander} title="Engine health" description="Condition, system health and recorded trend.">
+    <div style={commander ? { minWidth: 0 } : { height: "100%", overflow: "auto", paddingRight: 4 }}>
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
         {commander ? <HealthSummary chi={chi} h={h} instruction={instruction} /> : <Section>
           {chi == null ? (
@@ -250,6 +252,7 @@ export function HealthPage({ snap: rawSnap, limits, onFocusPart, commander = fal
         </div>
       </div>
     </div>
+    </EngineView>
   );
 }
 

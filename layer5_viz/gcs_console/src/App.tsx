@@ -139,9 +139,10 @@ const V = {
   review: { id: "review", label: "Review", scope: "review:defects", legacy: "ENGINEERING", home: true,
             render: () => <ReviewHome /> },
   dashboard: { id: "dashboard", label: "Dashboard", scope: "read:telemetry", legacy: "OVERVIEW",
-               render: (c: Ctx) => <OverviewPage snap={c.snap} limits={c.engine} go={c.go} canGo={c.canGo} /> },
+               render: (c: Ctx) => <OverviewPage snap={c.snap} limits={c.engine} go={c.go} canGo={c.canGo} commander={["ROLE_COMMANDER", "ROLE_OPERATOR"].includes(session()?.role ?? "")} /> },
   parameters: { id: "parameters", label: "Parameters", scope: "read:telemetry", legacy: "ENGINE",
                 render: (c: Ctx) => <EnginePage snap={c.snap} limits={c.engine}
+                                               commander={["ROLE_COMMANDER", "ROLE_OPERATOR"].includes(session()?.role ?? "")}
                                                partFocus={c.partFocus} /> },
   health: { id: "health", label: "Health", scope: "read:health", legacy: "HEALTH",
             render: (c: Ctx) => <HealthPage snap={c.snap} limits={c.engine}

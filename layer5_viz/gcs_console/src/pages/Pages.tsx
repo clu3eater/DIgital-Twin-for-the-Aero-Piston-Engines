@@ -10,6 +10,7 @@ import {
 import { KeyValue, Panel, Trend } from "../components/Core";
 import { EngineModel } from "../components/EngineModel";
 import { Cylinders } from "./detail/Cylinders";
+import { CommanderParameters } from "./detail/CommanderParameters";
 
 /* A grid of panels that stay READABLE rather than staying in one row.
  *
@@ -64,8 +65,9 @@ function m(snap: Snapshot, path: string): Measurement | undefined {
 /* 1. ENGINE                                                                 */
 /* ------------------------------------------------------------------------ */
 
-export function EnginePage({ snap, limits, partFocus }: {
+export function EnginePage({ snap, limits, partFocus, commander = false }: {
   snap: Snapshot; limits: any;
+  commander?: boolean;
   /** A component the operator asked for from another view -- today the
    *  Health page's cylinder balance. Carried by the shell. */
   partFocus?: { componentId: string; n: number } | null;
@@ -107,6 +109,8 @@ export function EnginePage({ snap, limits, partFocus }: {
   const derived = (v: number | null | undefined): Measurement => ({
     value: v ?? null, state: v == null ? "MISSING" : "VALID", age_s: null, reason: "",
   } as any);
+
+  if (commander) return <CommanderParameters snap={snap} limits={limits} partFocus={partFocus} />;
 
   return (
     /* ONE SCREEN, THREE COLUMNS.

@@ -3,11 +3,6 @@
 .health-visual-verdict { display: flex; flex: 1 1 260px; flex-direction: column; gap: 12px; min-width: 0; }
 .health-visual-verdict p { margin: 0; font-size: 18px; line-height: 1.5; }
 .health-system-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
-.health-system-card { display: flex; flex-direction: column; gap: 14px; }
-.health-system-title { display: flex; gap: 10px; align-items: center; font-size: 18px; }
-.health-system-title svg { flex-shrink: 0; color: var(--ink-dim); }
-.health-system-value { font-size: 36px; font-weight: 700; }
-.health-system-value > span { font-size: 18px; margin-left: 5px; color: var(--ink-dim); }
 .health-system-track { height: 12px; border: 1px solid var(--line); background: var(--bg-raised); overflow: hidden; }
 .health-system-track > span { display: block; height: 100%; }
 @container (max-width: 1000px) { .health-system-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

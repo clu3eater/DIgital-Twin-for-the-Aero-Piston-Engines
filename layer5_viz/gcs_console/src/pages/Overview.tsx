@@ -35,11 +35,16 @@
  * keep reading the raw values, where the noise is data.
  */
 
-import React, { useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
 import { AssessmentNote, Panel, Trend } from "../components/Core";
 import { ArcGauge, IndicatorBar, ParamTile, StatRow } from "../components/Widgets";
 import { can, levelColour, levelName, type Snapshot } from "../lib/api";
+
+import { Button, Section } from "../ui/kit";
+import { INK, bandLevel, healthLevel } from "../ui/status";
+import { EngineView, EngineIcon, EngineMetricCard } from "../ui/EngineView";
+const CommanderStyle = createContext(false);
 
 const VERDICT_COLOUR: Record<string, string> = {
   GO: "var(--state-normal)",
@@ -58,7 +63,14 @@ function Card(props: {
   minHeight?: number;
   bodyStyle?: React.CSSProperties;
 }) {
+  const commander = useContext(CommanderStyle);
   if (!can(props.scope)) return null;
+  if (commander) return <Section style={{height: "100%", boxSizing: "border-box"}}
+    title={<span className="engine-section-title"><EngineIcon name={props.title.includes("health") ? "health" : props.title.includes("parameters") ? "systems" : props.title.includes("trend") ? "wave" : "timing"} />{props.title}</span>}
+    right={props.onOpen && <Button kind="quiet" onClick={props.onOpen}>{props.openLabel ?? (props.title === "Real-time parameters" ? "View parameters" : props.title.includes("health") ? "View health" : "View more")} →</Button>}>
+      <div className="engine-card-body">{props.children}</div>
+    </Section>;
+
   return (
     <div style={{ display: "flex", minHeight: 0, flex: 1 }}>
       <Panel
@@ -98,8 +110,10 @@ export function OverviewPage({
   go,
   canGo,
   limits,
+  commander = false,
 }: {
   snap: Snapshot;
+  commander?: boolean;
   go: (page: string) => void;
   /* Whether this role has the page a card drills into. A card whose
      detail the role cannot open shows no button, rather than one that
@@ -147,6 +161,8 @@ export function OverviewPage({
        visible card is an item of one three-column grid and the rows divide
        the height between them: six cards for an operator (3 x 2), nine for
        maintenance and command (3 x 3). */
+    <CommanderStyle.Provider value={commander}>
+    <EngineView enabled={commander} title="Engine overview" description="Condition, key readings and mission readiness.">
     <div className="overview-dashboard">
         {/* ---- engine health overview ---------------------------------- */}
         <Card scope="read:health" title="Engine health"
@@ -156,9 +172,10 @@ export function OverviewPage({
           }}>
             <ArcGauge
               value={withheld(snap.health) ? null : (d.chi ?? null)}
-              label="/ 100"
-              caption={fusion.level_name ?? levelName(level)}
-              colour={gaugeColour}
+              label={commander ? "health / 100" : "/ 100"}
+              caption={commander ? d.band : fusion.level_name ?? levelName(level)}
+              size={commander ? 200 : undefined}
+              colour={commander ? INK[bandLevel(d.band)] : gaugeColour}
             />
             <div style={{ flex: 1, minWidth: 190 }}>
               <StatRow label="Condition" value={d.band ?? "———"} />
@@ -206,7 +223,22 @@ export function OverviewPage({
               fixed in Zone B above it -- and ran to seven tiles in three rows
               in a card with room for two, so the last row hid behind MORE
               BELOW. Six channels, three by two, none of them shown twice. */}
-          <div style={{
+          {commander ? <div className="engine-overview-metrics">
+            {[
+              {title:"Coolant",node:r.coolant_temperature,unit:"°C",icon:"temperature" as const,digits:1},
+              {title:"Oil temperature",node:r.oil_temperature,unit:"°C",icon:"temperature" as const,digits:1},
+              {title:"Fuel flow",node:r.fuel_flow,unit:"L/h",icon:"fuel" as const,digits:1},
+              {title:"Manifold pressure",node:r.manifold_pressure,unit:"bar",icon:"fuel" as const,digits:2},
+              {title:"Vibration",node:{value:r.vibration?.rms_total,state:"VALID"},unit:"m/s²",icon:"wave" as const,digits:2},
+              {title:"Bus voltage",node:r.electrical?.bus_voltage,unit:"V",icon:"power" as const,digits:1},
+            ].map(metric => {
+              const value = v(metric.node);
+              return <EngineMetricCard key={metric.title} title={metric.title} icon={metric.icon} unit={metric.unit}
+                value={typeof value === "number" && Number.isFinite(value) ? value.toFixed(metric.digits) : "—"}>
+                {metric.node?.state && metric.node.state !== "VALID" && <span className="t-mute">{metric.node.state}</span>}
+              </EngineMetricCard>;
+            })}
+          </div> : <div style={{
             display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
             gap: 6,
           }}>
@@ -228,7 +260,7 @@ export function OverviewPage({
                        series={snap.history?.vibration_rms_total} compact />
             <ParamTile label="BUS VOLTS" value={v(r.electrical?.bus_voltage)} unit="V"
                        digits={1} compact />
-          </div>
+          </div>}
         </Card>
 
         {/* ---- active alerts ------------------------------------------- */}
@@ -297,7 +329,20 @@ export function OverviewPage({
         {/* ---- subsystem indicators ------------------------------------ */}
         <Card scope="read:health" title="Subsystem health"
               onOpen={open("HEALTH")} minHeight={236}>
-          {["thermal", "mechanical", "electrical", "combustion"].map((k) => (
+          {commander ? <div className="engine-overview-metrics">{[
+            {key:"thermal",label:"Thermal",icon:"temperature" as const},
+            {key:"mechanical",label:"Mechanical",icon:"wave" as const},
+            {key:"combustion",label:"Combustion",icon:"combustion" as const},
+            {key:"electrical",label:"Electrical",icon:"power" as const},
+          ].map(system => {
+            const raw = health[system.key];
+            const score = typeof raw === "number" && Number.isFinite(raw) && raw >= 0 && raw <= 1 ? raw : null;
+            return <EngineMetricCard key={system.key} title={system.label} icon={system.icon} value={score == null ? "—" : (score * 100).toFixed(1)} unit={score == null ? undefined : "%"}>
+              <div className="engine-score-track" role="img" aria-label={`${system.label} health ${score == null ? "not assessed" : `${(score * 100).toFixed(1)} percent`}`}>
+                {score != null && <span style={{width:`${score * 100}%`,background:INK[healthLevel(score) ?? "normal"]}} />}
+              </div>
+            </EngineMetricCard>;
+          })}</div> : ["thermal", "mechanical", "electrical", "combustion"].map((k) => (
             <IndicatorBar key={k} label={k}
                           value={typeof health[k] === "number" ? health[k] : null} />
           ))}
@@ -532,5 +577,7 @@ export function OverviewPage({
           )}
         </Card>
     </div>
+    </EngineView>
+    </CommanderStyle.Provider>
   );
 }

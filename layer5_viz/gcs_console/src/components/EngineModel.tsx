@@ -1021,7 +1021,8 @@ export function EngineModel({ snap, onSelect, focusPart }: {
       {/* The operator can take the engine apart and put it back without
           waiting for a fault to do it for them. */}
       {status === "ready" && (
-        <div style={{ position: "absolute", left: 8, top: 8, display: "flex",
+        <div className="engine-model-toolbar" style={{ position: "absolute", left: 8, top: 8, display: "flex",
+                      flexWrap: "wrap", maxWidth: "calc(100% - 16px)",
                       gap: "var(--space-2)" }}>
           <button style={btn} onClick={() => explode(!exploded)}>
             {exploded ? "REASSEMBLE" : "EXPLODE VIEW"}
@@ -1098,7 +1099,8 @@ export function EngineModel({ snap, onSelect, focusPart }: {
           operator who clicks a glowing part is asking what it is, and the
           answer already exists in the data the highlight came from. */}
       {part && (
-        <div style={{ position: "absolute", right: 8, top: 8, maxWidth: 330,
+        <div className="engine-selected-part" style={{ position: "absolute", right: 8, top: "var(--engine-part-top, 8px)", maxWidth: "min(330px, calc(100% - 16px))",
+                      boxSizing: "border-box", maxHeight: "var(--engine-part-height, calc(100% - 16px))", overflowY: "auto",
                       background: "var(--bg-panel)", border: "1px solid var(--line)",
                       borderRadius: "var(--radius)", padding: "var(--space-3)",
                       fontSize: 16, lineHeight: 1.45 }}>
@@ -1106,7 +1108,7 @@ export function EngineModel({ snap, onSelect, focusPart }: {
                         letterSpacing: "0.07em", marginBottom: "var(--space-2)",
                         display: "flex", justifyContent: "space-between" }}>
             <span>SELECTED PART</span>
-            <span onClick={() => setPart(null)} style={{ cursor: "pointer" }}>CLOSE</span>
+            <button type="button" aria-label="Close selected part details" onClick={() => setPart(null)} style={{ ...btn, padding: "2px 8px" }}>CLOSE</button>
           </div>
 
           <div style={{ fontWeight: 700, fontSize: 18 }}>

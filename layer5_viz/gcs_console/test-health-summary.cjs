@@ -17,7 +17,7 @@ createRoot(document.getElementById('root')).render(<App/>);
  try{
   const page=await browser.newPage({viewport:{width:1440,height:1000}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  const css=['src/theme/tokens.css','src/theme/ui.css','src/pages/detail/health-summary.css'].map(p=>fs.readFileSync(path.join(__dirname,p),'utf8')).join('\n');
+  const css=['src/theme/tokens.css','src/theme/ui.css','src/ui/engine-view.css','src/pages/detail/health-summary.css'].map(p=>fs.readFileSync(path.join(__dirname,p),'utf8')).join('\n');
   await page.setContent('<style>'+css+'body{padding:16px;box-sizing:border-box}#root{height:100%}</style><div id="root"></div>');
   await page.addScriptTag({content:code});
   const more=page.getByRole('button',{name:'View more +',exact:true});await more.waitFor();
