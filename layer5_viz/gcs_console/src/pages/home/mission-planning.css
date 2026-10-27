@@ -1,0 +1,33 @@
+.planning-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; }
+.planning-steps li { display: flex; align-items: center; gap: 8px; padding: 10px; border: 1px solid var(--line); color: var(--ink-mute); border-radius: var(--radius-lg); }
+.planning-steps li span { display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border: 1px solid currentColor; border-radius: 50%; }
+.planning-steps li[aria-current="step"] { color: var(--ink); border: 2px solid var(--ink); font-weight: 700; }
+.planning-steps .is-complete { color: var(--ink-dim); background: var(--bg-raised); }
+.planning-fields, .planning-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.planning-summary { padding: 16px; border: 1px solid var(--line); background: var(--bg-raised); border-radius: var(--radius-lg); }
+.planning-summary > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.planning-summary strong { font: 700 24px var(--font-num); }
+.planning-title { margin: 0; font-size: 20px; }
+.planning-note { padding: 12px 14px; border-left: 3px solid var(--ink-mute); background: var(--bg-raised); color: var(--ink-dim); line-height: 1.5; }
+.planning-explanation { margin: 0; line-height: 1.5; color: var(--ink-dim); }
+.planning-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.planning-candidates { display: flex; flex-direction: column; gap: 14px; }
+.planning-candidate { display: block; border: 1px solid var(--line); padding: 16px; border-radius: var(--radius-lg); cursor: pointer; }
+.planning-candidate.is-selected { border: 2px solid var(--ink); padding: 15px; background: var(--bg-raised); }
+.planning-candidate-choice { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.planning-candidate-choice input { width: 20px; height: 20px; }
+.planning-candidate-detail { display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
+.planning-candidate-detail ul { margin: 6px 0 0; padding-left: 22px; line-height: 1.5; }
+.planning-candidate-facts { display: flex; gap: 10px 16px; flex-wrap: wrap; color: var(--ink-dim); }
+.planning-score-track { height: 12px; border: 1px solid var(--line); background: var(--bg-panel); margin-top: 8px; overflow: hidden; }
+.planning-score-track > span { display: block; height: 100%; background: var(--data); }
+.drawer:has(.planning-steps) { width: min(760px, 100%); box-sizing: border-box; }
+.drawer:has(.planning-steps) .drawer-foot { flex-wrap: wrap; }
+.drawer:has(.planning-steps) .btn { white-space: normal; }
+@media (max-width: 550px) {
+  .planning-fields { grid-template-columns: minmax(0, 1fr); }
+  .drawer:has(.planning-steps) .drawer-body { padding: 16px; }
+}
+@media (max-width: 360px) {
+  .planning-summary, .planning-steps { grid-template-columns: minmax(0, 1fr); }
+}

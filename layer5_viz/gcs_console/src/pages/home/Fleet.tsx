@@ -45,7 +45,7 @@ function nextFor(a: Aircraft, interval: number): string {
 
 export function FleetHome({ mode, focus }: { mode: Mode; focus?: Focus | null }) {
   const { board, error, reload } = useOpsBoard();
-  const [sel, setSel] = useState<string | null>(null);
+  const [sel, setSel] = useState<string | null>(focus?.tail ?? null);
   const [tab, setTab] = useState("status");
   // A task in "Waiting on you" opens the aircraft it is about.
   useEffect(() => { if (focus?.tail) { setSel(focus.tail); setTab("status"); } }, [focus?.n]);
@@ -106,8 +106,8 @@ export function FleetHome({ mode, focus }: { mode: Mode; focus?: Focus | null })
   return (
     <Workspace title="Fleet"
                sub={`${board.unit} · ${ready} of ${list.length} aircraft ready to fly`}>
-      <div style={{ display: "grid", gridTemplateColumns: "340px minmax(0, 1fr)", gap: 16,
-                    alignItems: "start", maxWidth: "var(--content-max)" }}>
+      <div className="fleet-master-detail" style={{ display: "grid", gap: 16,
+                    alignItems: "start", width: "100%" }}>
         <div className="card-flat" style={{ padding: 0, overflow: "hidden" }}>
           {list.map((x) => (
             <button key={x.tail} className="list-item" aria-current={x.tail === tail}
@@ -130,7 +130,7 @@ export function FleetHome({ mode, focus }: { mode: Mode; focus?: Focus | null })
           <div style={{ display: "flex", flexDirection: "column", gap: 16, minWidth: 0 }}>
             <Section>
               <div style={{ display: "flex", gap: 16, alignItems: "flex-start", flexWrap: "wrap" }}>
-                <div style={{ flex: 1, minWidth: 260 }}>
+                <div style={{ flex: 1, minWidth: "min(100%, 260px)" }}>
                   <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
                     <span className="t-title" style={{ fontSize: 28 }}>{a.tail}</span>
                     <Status level={aircraftLevel(a.status)} text={words(a.status)} size={18} />
@@ -235,23 +235,6 @@ function StatusTab({ a, interval }: { a: any; interval: number }) {
         </Callout>
       )}
       <FleetStatusDashboard a={a} interval={interval} />
-      <Section title="Airworthiness">
-        <dl className="dl">
-          <dt>Maintenance release</dt>
-          <dd>{a.released ? `Signed by ${a.release_by}, ${utc(a.release_utc)}`
-            + (a.release_note ? ` · ${a.release_note}` : "") : "Not signed"}</dd>
-          <dt>Limitations</dt>
-          <dd>{a.limitations?.max_mission_hours != null || a.limitations?.max_altitude_ft != null
-            ? `${a.limitations.max_mission_hours != null ? `≤ ${a.limitations.max_mission_hours} h missions ` : ""}`
-              + `${a.limitations.max_altitude_ft != null ? `≤ ${Number(a.limitations.max_altitude_ft).toLocaleString()} ft ` : ""}`
-              + `(${a.limitations.note || "no reason given"}, ${a.limitations.by})`
-            : "None"}</dd>
-          <dt>Mission</dt>
-          <dd>{a.mission ? `${a.mission.id} ${a.mission.name} · ${words(a.mission.status)}` : "Not allotted"}</dd>
-          {a.pending_maintenance.length > 0 && <><dt>Awaiting engine run</dt>
-            <dd>{a.pending_maintenance.map((p: any) => p.action_id).join(", ")} reach the twin at the next engine run</dd></>}
-        </dl>
-      </Section>
     </div>
   );
 }

@@ -84,6 +84,7 @@ interface Ctx {
   go: (legacy: string) => void;
   canGo: (legacy: string) => boolean;
   goSpace: (id: string) => void;
+  openAircraft: (tail: string) => void;
   /* THE WORKSPACE A `home` VIEW HAS TO DRAW FOR ITSELF.
    *
    * A home view renders its own `Workspace` -- that is how it gets a title,
@@ -130,7 +131,7 @@ const V = {
   mission: { id: "mission", label: "Mission", scope: "fly:mission", legacy: "FLIGHT", home: true,
              render: (c: Ctx) => <MissionHome snap={c.snap} focus={c.focus} /> },
   operations: { id: "operations", label: "Operations", scope: "plan:mission", legacy: "OPERATIONS", home: true,
-                render: (c: Ctx) => <OperationsHome go={c.goSpace} focus={c.focus} /> },
+                render: (c: Ctx) => <OperationsHome go={c.goSpace} focus={c.focus} onAircraft={c.openAircraft} /> },
   fleetMaintain: { id: "fleet", label: "Fleet", scope: "write:maintenance", legacy: "AIRCRAFT", home: true,
                    render: (c: Ctx) => <FleetHome mode="maintain" focus={c.focus} /> },
   fleetCommand: { id: "fleet", label: "Fleet", scope: "admin:fleet", legacy: "AIRCRAFT", home: true,
@@ -330,6 +331,10 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
       go("ENGINE");
     },
     goSpace: (id) => open(id),
+    openAircraft: (selectedTail) => {
+      setFocus({ tail: selectedTail, n: Date.now() });
+      open("fleet");
+    },
     tabs: space.views.map((v) => ({ id: v.id, label: v.label })),
     tab: view.id,
     onTab: (id) => open(space.id, id),
@@ -369,7 +374,7 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
   const num = (m: any, f: (v: number) => string) => (m?.value != null ? f(m.value) : "—");
 
   return (
-    <div style={{ height: "100%", display: "flex", flexDirection: "column",
+    <div className="console-shell" style={{ height: "100%", display: "flex", flexDirection: "column",
                   gap: "var(--gap)", padding: "var(--gap)", background: "var(--bg-void)" }}>
 
       {/* --- Zone A: global status bar ---------------------------------- */}
@@ -492,7 +497,7 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
       )}
 
       {/* --- Zones C and D ------------------------------------------------ */}
-      <div style={{ flex: 1, minHeight: 0, display: "flex", gap: "var(--gap)", minWidth: 0 }}>
+      <div className="console-workarea" style={{ flex: 1, minHeight: 0, display: "flex", gap: "var(--gap)", minWidth: 0 }}>
         <main style={{ flex: 1, minWidth: 0, minHeight: 0, overflow: "hidden", position: "relative",
                        display: "flex", flexDirection: "column", opacity: link === "OK" ? 1 : 0.55 }}>
           <PageBoundary name={`${space.label}: ${view.label}`}>

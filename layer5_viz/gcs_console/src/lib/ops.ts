@@ -17,6 +17,7 @@ export interface Aircraft {
   released: boolean;
   release_by: string | null;
   release_utc: string | null;
+  release_note?: string;
   limitations: Record<string, any>;
   health: Record<string, any>;
   pending_maintenance: any[];

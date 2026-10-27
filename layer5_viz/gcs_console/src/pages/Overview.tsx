@@ -147,11 +147,7 @@ export function OverviewPage({
        visible card is an item of one three-column grid and the rows divide
        the height between them: six cards for an operator (3 x 2), nine for
        maintenance and command (3 x 3). */
-    <div style={{
-      display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-      gridAutoRows: "minmax(0, 1fr)", gap: "var(--gap)",
-      height: "100%", minHeight: 0,
-    }}>
+    <div className="overview-dashboard">
         {/* ---- engine health overview ---------------------------------- */}
         <Card scope="read:health" title="Engine health"
               onOpen={open("HEALTH")} minHeight={272}>

@@ -91,6 +91,43 @@
   padding: 4px 4px 0;
 }
 .ws-head-text { flex: 1; min-width: 240px; }
+.fleet-master-detail { grid-template-columns: 340px minmax(0, 1fr); }
+.engine-details-link {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  width: 100%; min-height: 44px; margin: 8px 0; padding: 8px;
+  font: inherit; font-size: 16px; text-align: left; color: var(--ink);
+  background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); cursor: pointer; overflow-wrap: anywhere;
+}
+.engine-details-link:hover { border-color: var(--ink-mute); }
+.overview-dashboard {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(300px, 1fr); gap: var(--gap);
+  flex: 1; min-height: 0; overflow: auto; align-content: start;
+}
+/* Zoom changes the CSS viewport. Reflow cards and keep the work area
+   scrollable instead of compressing its contents into unreadable rows. */
+@media (max-width: 1200px) {
+  .overview-dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fleet-master-detail { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px), (max-height: 700px) {
+  .console-shell { height: auto !important; min-height: 100%; box-sizing: border-box; }
+  .console-workarea { flex: 1 0 auto !important; min-height: 65vh !important; }
+  .console-workarea > main { overflow: visible !important; }
+  .console-workarea .ws { height: auto; min-height: 65vh; }
+  .console-workarea .ws-body, .console-workarea .ws-body-fixed { overflow: visible; flex: 1 0 auto; }
+  .gsb { flex-wrap: wrap; }
+  .gsb-nav { flex-wrap: wrap; margin-left: 0; }
+  .strip { flex-wrap: wrap; }
+  .strip > .strip-cell { flex: 1 1 180px !important; }
+  .overview-dashboard { overflow: visible; flex: 1 0 auto; }
+}
+@media (max-width: 650px) {
+  .overview-dashboard { grid-template-columns: minmax(0, 1fr); }
+  .ws-head-text { min-width: 0; }
+  .ws-head { align-items: flex-start; }
+}
 .ws-sub { font-size: 16px; color: var(--ink-dim); margin-top: 4px; }
 .ws-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 4px 8px; }
 .ws-body-fixed { flex: 1; min-height: 0; overflow: hidden; padding: 16px 0 0;
@@ -327,6 +364,9 @@ textarea.input { min-height: 88px; resize: vertical; line-height: 1.4; }
   .strip-context { display: none; }
   .board { grid-template-columns: repeat(5, minmax(180px, 1fr)); overflow-x: auto; }
   .gsb-tab { padding: 0 10px; font-size: 16px; }
+}
+@media (max-width: 900px) {
+  .board { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 }
 
 /* THE FOUR HEALTH DRIVERS: FOUR ACROSS, OR TWO BY TWO. NEVER THREE.

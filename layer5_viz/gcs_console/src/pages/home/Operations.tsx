@@ -10,7 +10,7 @@
  *                mission is where its column says it is; nothing else to read.
  *   Drawers      planning and allotment open beside the board, never over the
  *                engine strip. Allotment ranks every aircraft by the twin's
- *                predicted success FOR THIS MISSION and says why any aircraft
+ *                heuristic score (uncalibrated) FOR THIS MISSION and says why any aircraft
  *                may not be chosen, so a refusal is never a surprise.
  *
  * The rules (serviceable, released, not already allotted, inside its
@@ -19,13 +19,15 @@
 
 import { useEffect, useState } from "react";
 
-import { type Aircraft, type Board, type Focus, opsGet, opsPost, useOpsBoard } from "../../lib/ops";
+import { type Aircraft, type Board, type Focus, opsPost, useOpsBoard } from "../../lib/ops";
 import {
   Button, ConfirmButton, Drawer, Empty, Field, Result, Workspace, utc,
 } from "../../ui/kit";
 import {
   Status, aircraftLevel, bandLevel, missionLevel, verdictLevel, words,
 } from "../../ui/status";
+
+import { PlanDrawer, AllotDrawer } from "./MissionPlanning";
 
 const COLUMNS: { id: string; label: string; has: string[] }[] = [
   { id: "planned", label: "Planned", has: ["PLANNED"] },
@@ -39,8 +41,9 @@ const pct0 = (v: number | null | undefined) => (v == null ? "—" : `${(v * 100)
 
 type DrawerState = null | { kind: "plan" } | { kind: "allot"; id: string } | { kind: "mission"; id: string };
 
-export function OperationsHome(props: { go: (ws: string) => void; focus?: Focus | null }) {
+export function OperationsHome(props: { go: (ws: string) => void; focus?: Focus | null; onAircraft: (tail: string) => void }) {
   const { board, error, reload } = useOpsBoard();
+  const [createdMission, setCreatedMission] = useState<any>(null);
   const [drawer, setDrawer] = useState<DrawerState>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -55,7 +58,7 @@ export function OperationsHome(props: { go: (ws: string) => void; focus?: Focus 
 
   const ready = board.aircraft.filter((a) => a.status === "SERVICEABLE").length;
   const open = board.missions.filter((m) => !["COMPLETED", "CANCELLED", "ABORTED"].includes(m.status));
-  const byId = (id: string) => board.missions.find((m) => m.id === id);
+  const byId = (id: string) => board.missions.find((m) => m.id === id) ?? (createdMission?.id === id ? createdMission : null);
   const done = (text: string, ok = true, next: DrawerState = null) => {
     setMsg({ ok, text }); if (ok) setDrawer(next); reload();
   };
@@ -71,8 +74,8 @@ export function OperationsHome(props: { go: (ws: string) => void; focus?: Focus 
         <div>
           <div className="t-section" style={{ marginBottom: 10 }}>Readiness</div>
           <div style={{ display: "grid", gap: 12,
-                        gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
-            {board.aircraft.map((a) => <ReadinessTile key={a.tail} a={a} />)}
+                        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))" }}>
+            {board.aircraft.map((a) => <ReadinessTile key={a.tail} a={a} onOpen={() => props.onAircraft(a.tail)} />)}
           </div>
         </div>
 
@@ -105,11 +108,12 @@ export function OperationsHome(props: { go: (ws: string) => void; focus?: Focus 
 
       {drawer?.kind === "plan" && (
         <PlanDrawer board={board} onClose={() => setDrawer(null)}
-                    onPlanned={(m) => done(`${m.id} planned. Allot an aircraft and operator.`, true,
-                                           { kind: "allot", id: m.id })} />
+                    onPlanned={(m) => { setCreatedMission(m); done(`${m.id} planned. Choose an aircraft and operator.`, true,
+                                           { kind: "allot", id: m.id }); }} />
       )}
       {drawer?.kind === "allot" && byId(drawer.id) && (
-        <AllotDrawer m={byId(drawer.id)} board={board} onClose={() => setDrawer(null)} onDone={done} />
+        <AllotDrawer m={byId(drawer.id)} board={board} onClose={() => setDrawer(null)} onDone={done}
+                     cancel={<CancelMission m={byId(drawer.id)} onDone={done} />} />
       )}
       {drawer?.kind === "mission" && byId(drawer.id) && (
         <MissionDrawer m={byId(drawer.id)} board={board} onClose={() => setDrawer(null)} onDone={done}
@@ -122,7 +126,7 @@ export function OperationsHome(props: { go: (ws: string) => void; focus?: Focus 
 
 // ------------------------------------------------------------------ pieces
 
-function ReadinessTile({ a }: { a: Aircraft }) {
+function ReadinessTile({ a, onOpen }: { a: Aircraft; onOpen: () => void }) {
   const h = a.health ?? {};
   const lim = a.limitations ?? {};
   const doing = a.mission ? `${a.mission.id} · ${words(a.mission.status)}`
@@ -132,6 +136,11 @@ function ReadinessTile({ a }: { a: Aircraft }) {
   return (
     <div className="card" style={{ padding: "14px 16px" }}>
       <b style={{ fontSize: 20, whiteSpace: "nowrap" }}>{a.tail}</b>
+      <button type="button" className="engine-details-link" onClick={onOpen}
+              aria-label={`View ${a.engine_name} engine details for ${a.tail}`}>
+        <span>{a.engine_name || a.engine_key}</span>
+        <span className="t-dim">Engine details →</span>
+      </button>
       <div style={{ marginTop: 4 }}><Status level={aircraftLevel(a.status)} text={words(a.status)} /></div>
       <div className="t-dim" style={{ marginTop: 6, minHeight: 22, overflow: "hidden",
                                        textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={doing}>
@@ -145,8 +154,8 @@ function ReadinessTile({ a }: { a: Aircraft }) {
             : <Status level={bandLevel(h.band)} text={pct0(h.chi)} bold={false} />}
         </span>
         <span>
-          <span className="t-mute">Longest </span>
-          {lim.max_mission_hours != null ? `${lim.max_mission_hours} h` : "no limit"}
+          <span className="t-mute">Endurance limit </span>
+          {lim.max_mission_hours != null ? `${lim.max_mission_hours} h` : "not recorded"}
         </span>
       </div>
     </div>
@@ -174,8 +183,8 @@ function MissionCard(props: { m: any; board: Board; onOpen: () => void }) {
       {m.status === "APPROVED" && v && (
         <div style={{ marginTop: 6 }}>
           <Status level={verdictLevel(v)} bold={false}
-                  text={`Twin ${words(v).toLowerCase()}${m.assessment?.success_probability != null
-                    ? ` ${pct0(m.assessment.success_probability)}` : ""}`} />
+                  text={`Model ${words(v).toLowerCase()}${m.assessment?.success_probability != null
+                    ? ` · heuristic score ${pct0(m.assessment.success_probability)}` : ""}`} />
         </div>
       )}
       {["COMPLETED", "ABORTED", "CANCELLED"].includes(m.status) && (
@@ -186,163 +195,6 @@ function MissionCard(props: { m: any; board: Board; onOpen: () => void }) {
 }
 
 // ------------------------------------------------------------------ drawers
-
-function PlanDrawer(props: { board: Board; onClose: () => void; onPlanned: (m: any) => void }) {
-  const { board } = props;
-  const first = Object.keys(board.mission_types)[0] ?? "";
-  const [plan, setPlan] = useState<any>({ type: first, name: "", area: "", launch_utc: "",
-                                          priority: "ROUTINE", notes: "" });
-  const [err, setErr] = useState<string | null>(null);
-  const t = board.mission_types[plan.type] ?? {};
-  const set = (k: string, v: any) => setPlan({ ...plan, [k]: v });
-
-  const submit = async () => {
-    setErr(null);
-    try { props.onPlanned(await opsPost("/api/ops/missions", plan)); }
-    catch (e: any) { setErr(e.message); }
-  };
-
-  return (
-    <Drawer open title="Plan a mission" onClose={props.onClose}
-            sub={`Reliability is assessed for the planned endurance; the demonstration flies a ${Math.round(board.simulated_cruise_hours * 60)}-minute cruise.`}
-            footer={<>
-              <Button kind="quiet" onClick={props.onClose}>Cancel</Button>
-              <Button kind="primary" onClick={submit}>Plan mission</Button>
-            </>}>
-      <Field label="Task">
-        <select className="input" value={plan.type}
-                onChange={(e) => setPlan({ ...plan, type: e.target.value, duration_h: undefined,
-                                           altitude_ft: undefined, environment: undefined })}>
-          {Object.entries(board.mission_types).map(([k, v]: any) => <option key={k} value={k}>{v.label}</option>)}
-        </select>
-      </Field>
-      <Field label="Name">
-        <input className="input" value={plan.name} placeholder={t.label} onChange={(e) => set("name", e.target.value)} />
-      </Field>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-        <Field label="Endurance (h)">
-          <input className="input" type="number" min={0.25} max={40} step={0.5}
-                 value={plan.duration_h ?? t.duration_h ?? ""} onChange={(e) => set("duration_h", Number(e.target.value))} />
-        </Field>
-        <Field label="Altitude (ft)">
-          <input className="input" type="number" min={1000} max={25000} step={500}
-                 value={plan.altitude_ft ?? t.altitude_ft ?? ""} onChange={(e) => set("altitude_ft", Number(e.target.value))} />
-        </Field>
-        <Field label="Conditions">
-          <select className="input" value={plan.environment ?? t.environment ?? "STANDARD"}
-                  onChange={(e) => set("environment", e.target.value)}>
-            {board.environments.map((x) => <option key={x} value={x}>{words(x)}</option>)}
-          </select>
-        </Field>
-        {/* Its own full row: three choices do not fit half the drawer, and the
-            third was cut to "Immedi". */}
-        <div style={{ gridColumn: "1 / -1" }}>
-        <Field label="Priority">
-          <div className="segmented" role="group" aria-label="Priority">
-            {["ROUTINE", "PRIORITY", "IMMEDIATE"].map((p) => (
-              <button key={p} type="button" aria-pressed={plan.priority === p}
-                      onClick={() => set("priority", p)}>{words(p)}</button>
-            ))}
-          </div>
-        </Field>
-        </div>
-      </div>
-      <Field label="Area or route">
-        <input className="input" value={plan.area} placeholder="e.g. northern border sector, 120 km"
-               onChange={(e) => set("area", e.target.value)} />
-      </Field>
-      <Field label="Planned launch (UTC)">
-        <input className="input" value={plan.launch_utc} placeholder="0600Z" style={{ maxWidth: 200 }}
-               onChange={(e) => set("launch_utc", e.target.value)} />
-      </Field>
-      <Field label="Notes for the crew">
-        <textarea className="input" value={plan.notes} onChange={(e) => set("notes", e.target.value)} />
-      </Field>
-      {err && <Result msg={{ ok: false, text: err }} />}
-    </Drawer>
-  );
-}
-
-function AllotDrawer(props: { m: any; board: Board; onClose: () => void;
-                              onDone: (t: string, ok?: boolean) => void }) {
-  const { m, board } = props;
-  const [cands, setCands] = useState<any[] | null>(null);
-  const [tail, setTail] = useState(m.tail ?? "");
-  const [operator, setOperator] = useState(m.operator ?? board.operators[0] ?? "");
-  const [note, setNote] = useState("");
-  const [err, setErr] = useState<string | null>(null);
-
-  useEffect(() => {
-    opsGet(`/api/ops/missions/${m.id}/candidates`)
-      .then((c) => {
-        setCands(c);
-        if (!m.tail) {
-          const rec = c.find((x: any) => x.recommended) ?? c.find((x: any) => x.eligible);
-          if (rec) setTail(rec.tail);
-        }
-      })
-      .catch((e) => setErr(e.message));
-  }, [m.id]);
-
-  const approve = async () => {
-    setErr(null);
-    try {
-      await opsPost(`/api/ops/missions/${m.id}/approve`, { tail, operator, note });
-      props.onDone(`${m.id} approved: ${tail} allotted to ${operator}.`);
-    } catch (e: any) { setErr(e.message); }
-  };
-
-  return (
-    <Drawer open title={`${m.status === "APPROVED" ? "Re-allot" : "Allot"} ${m.id}`}
-            sub={`${m.name} · ${m.duration_h} h at ${Number(m.altitude_ft).toLocaleString()} ft · ${words(m.environment)}`}
-            onClose={props.onClose}
-            footer={<>
-              <Button kind="quiet" onClick={props.onClose}>Close</Button>
-              <Button kind="primary" disabled={!tail || !operator} onClick={approve}>
-                {tail ? `Approve and allot ${tail}` : "Choose an aircraft"}</Button>
-            </>}>
-      <div>
-        <div className="t-section" style={{ marginBottom: 8 }}>Aircraft, best first</div>
-        {!cands ? <Empty>The twin is assessing each aircraft for this mission…</Empty> : (
-          <div role="radiogroup" aria-label="Aircraft">
-            {cands.map((c) => (
-              <label key={c.tail} className="check" style={{ opacity: c.eligible ? 1 : 0.6,
-                                                             cursor: c.eligible ? "pointer" : "not-allowed" }}>
-                <input type="radio" name={`allot-${m.id}`} disabled={!c.eligible}
-                       checked={tail === c.tail} onChange={() => setTail(c.tail)} />
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-                    <b>{c.tail}</b>
-                    {c.recommended && <span className="t-label">Recommended</span>}
-                    <span style={{ marginLeft: "auto" }}>
-                      <Status level={verdictLevel(c.assessment.verdict)} bold={false}
-                              text={`${words(c.assessment.verdict)}${c.assessment.success_probability != null
-                                ? ` · ${pct0(c.assessment.success_probability)}` : ""}`} />
-                    </span>
-                  </span>
-                  <span className="t-dim" style={{ display: "block", marginTop: 2 }}>
-                    {c.problems.length ? c.problems.join("; ")
-                      : `health ${pct0(c.health?.chi)}${c.assessment.verdict === "NOT_ASSESSED" ? " · not yet assessed by the twin" : ""}`}
-                  </span>
-                </span>
-              </label>
-            ))}
-          </div>
-        )}
-      </div>
-      <Field label="Operator">
-        <select className="input" value={operator} onChange={(e) => setOperator(e.target.value)}>
-          {board.operators.map((o) => <option key={o} value={o}>{o}</option>)}
-        </select>
-      </Field>
-      <Field label="Approval note (optional)">
-        <input className="input" value={note} onChange={(e) => setNote(e.target.value)} />
-      </Field>
-      {err && <Result msg={{ ok: false, text: err }} />}
-      {CANCELLABLE.includes(m.status) && <CancelMission m={m} onDone={props.onDone} />}
-    </Drawer>
-  );
-}
 
 function MissionDrawer(props: { m: any; board: Board; onClose: () => void;
                                 onDone: (t: string, ok?: boolean) => void;
@@ -372,7 +224,7 @@ function MissionDrawer(props: { m: any; board: Board; onClose: () => void;
         {m.approved_by && <><dt>Approved</dt><dd>{m.approved_by} · {t(m.approved_utc)}</dd></>}
         {v && <><dt>Twin verdict</dt>
           <dd><Status level={verdictLevel(v)} text={`${words(v)}${m.assessment?.success_probability != null
-            ? ` · ${pct0(m.assessment.success_probability)} predicted success` : ""}`} /></dd></>}
+            ? ` · ${pct0(m.assessment.success_probability)} heuristic score (uncalibrated)` : ""}`} /></dd></>}
         {m.launched_utc && <><dt>Launched</dt><dd>{t(m.launched_utc)}</dd></>}
         {m.landed_utc && <><dt>Landed</dt><dd>{t(m.landed_utc)}</dd></>}
         {m.engine_hours != null && <><dt>Engine hours</dt><dd>{Number(m.engine_hours).toFixed(2)} h</dd></>}

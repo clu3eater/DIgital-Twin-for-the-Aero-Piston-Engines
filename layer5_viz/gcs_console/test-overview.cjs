@@ -13,8 +13,8 @@ const marker = {authorised:false,scope:'read:prognostics'};
 const base = {twin:{reported:{},alerts:{active:[]}},history:{},health:{},fusion:{},display:{},mission:{},maintenance:marker,rul:marker,survival:marker};
 for (const forecasts of [marker, undefined, null, []]) {
  const html = renderToStaticMarkup(React.createElement(OverviewPage,{snap:{...base,fault_forecast:forecasts},go(){}}));
- assert.ok(html.includes('REAL-TIME PARAMETERS'));
- assert.ok(!html.includes('FAULTS NEEDING ACTION'));
+ assert.ok(html.includes('Real-time parameters'));
+ assert.ok(!html.includes('Faults needing action'));
 }
 scopes.push('read:prognostics');
 const html = renderToStaticMarkup(React.createElement(OverviewPage,{snap:{...base,fault_forecast:[{mode:'test_fault',reportable:true,hours_to_action:10}]},go(){}}));
