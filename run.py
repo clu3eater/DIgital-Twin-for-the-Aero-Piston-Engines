@@ -144,6 +144,24 @@ def run(cmd: list[str], **kw) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, cwd=kw.pop("cwd", ROOT), **kw)
 
 
+def npm_command() -> list[str] | None:
+    """Return an npm command prefix that subprocess can launch on this OS."""
+    if os.name == "nt":
+        # Windows PATH can list npm's extensionless Unix shell shim before
+        # npm.cmd. CreateProcess cannot execute that shim (WinError 193), and
+        # batch files need cmd.exe to launch them.
+        npm = shutil.which("npm.cmd")
+        if npm:
+            return [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c", "call", npm]
+
+        # Some Node distributions provide a native npm.exe instead.
+        npm = shutil.which("npm.exe")
+        return [npm] if npm else None
+
+    npm = shutil.which("npm")
+    return [npm] if npm else None
+
+
 # ---------------------------------------------------------------------------
 # 1. Interpreter
 # ---------------------------------------------------------------------------
@@ -370,7 +388,7 @@ def ensure_console(skip: bool) -> bool:
             ok("already built")
             return True
 
-    npm = shutil.which("npm")
+    npm = npm_command()
     if stale and not npm:
         warn("the console source is newer than its build, and npm is not on")
         warn("PATH to rebuild it: serving the OLD console. Install Node.js 20+.")
@@ -389,13 +407,13 @@ def ensure_console(skip: bool) -> bool:
     else:
         sub = "ci" if (CONSOLE / "package-lock.json").exists() else "install"
         info(f"npm {sub}  (a few minutes on a cold cache)")
-        r = run([npm, sub], cwd=CONSOLE)
+        r = run([*npm, sub], cwd=CONSOLE)
         if r.returncode != 0:
             warn("npm install failed; continuing without the console")
             return False
 
     info("npm run build")
-    r = run([npm, "run", "build"], cwd=CONSOLE)
+    r = run([*npm, "run", "build"], cwd=CONSOLE)
     if r.returncode != 0 or not (CONSOLE_DIST / "index.html").exists():
         warn("console build failed; continuing without it")
         return False
