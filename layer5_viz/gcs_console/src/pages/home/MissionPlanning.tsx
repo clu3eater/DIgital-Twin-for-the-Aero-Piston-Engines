@@ -145,30 +145,37 @@ export function AllotDrawer({ m, board, onClose, onDone, cancel, preferredTail }
     onClose={() => { if (!busy) onClose(); }} footer={<>
       <Button kind="quiet" disabled={busy} onClick={onClose}>Close</Button>
       <Button kind="primary" disabled={!canApprove} onClick={approve}>
-        {busy ? "Approving…" : selected?.eligible && operator ? `Approve and assign ${tail}` : "Choose eligible aircraft and operator"}</Button>
+        {busy ? "Approving…" : !selected?.eligible ? "Select available aircraft" : !operator ? "Select operator" : "Approve assignment"}</Button>
     </>}>
-    <div className="planning-assignment-context">
-      <b>{board.mission_types[m.type]?.label ?? words(m.type)}</b>
-      <span>{m.duration_h} h · {Number(m.altitude_ft).toLocaleString()} ft · {words(m.environment)}</span>
-      {m.area && <span>{m.area}</span>}
-    </div>
-    <div className="planning-section-head"><h3 className="planning-title">Select the UAV and installed engine</h3><Button disabled={busy || !cands && !err} onClick={() => setRefresh(n => n + 1)}>Refresh assessment</Button></div>
-    <p className="planning-explanation">Your selected UAV is preselected. Review its mission-specific eligibility and saved engine condition, then assign an operator.</p>
+    <div className="planning-section-head"><h3 className="planning-title">Choose aircraft</h3><Button disabled={busy || !cands && !err} onClick={() => setRefresh(n => n + 1)}>Refresh</Button></div>
+    <p className="planning-explanation">Choose an available aircraft. Expand a row for engine details or the reason it is unavailable.</p>
     {!cands ? <Empty>{err ? "Assessment unavailable. Refresh to try again." : "Loading mission-specific aircraft assessments…"}</Empty> : cands.length === 0 ? <Empty>No aircraft are registered.</Empty> : <>
-      {!cands.some(c => c.eligible) && <div className="planning-note" role="status">No aircraft currently eligible. Resolve the listed restrictions in Fleet or revise the mission profile.</div>}
+      {!cands.some(c => c.eligible) && <div className="planning-note" role="status">No aircraft can be assigned to this mission.</div>}
       <div className="planning-candidates" role="radiogroup" aria-label="Aircraft and installed engine">
-        {cands.map(c => <label className={`planning-candidate ${tail === c.tail ? "is-selected" : ""}`} key={c.tail}>
-          <div className="planning-candidate-choice"><input type="radio" name={`aircraft-${m.id}`} aria-label={`Select ${c.tail}`} checked={tail === c.tail} disabled={!c.eligible} onChange={() => setTail(c.tail)} />
-            <b>{c.tail}</b><span className="t-dim">{c.eligible ? "Eligible under station rules" : "Unavailable"}</span></div>
-          <Candidate c={c} aircraft={board.aircraft.find(a => a.tail === c.tail)} />
-        </label>)}
+        {cands.map(c => <article className={`planning-candidate ${tail === c.tail ? "is-selected" : ""}`} key={c.tail}>
+          <div className="planning-candidate-main">
+            <label className="planning-candidate-choice">
+              <input type="radio" name={`aircraft-${m.id}`} aria-label={`Select ${c.tail}`} checked={tail === c.tail} disabled={!c.eligible} onChange={() => setTail(c.tail)} />
+              <span className="planning-candidate-name"><b>{c.tail}</b><span className="t-dim">{c.engine ?? board.aircraft.find(a => a.tail === c.tail)?.engine_name ?? "Engine model unavailable"}</span></span>
+            </label>
+            <span className={`planning-availability ${c.eligible ? "is-available" : "is-unavailable"}`}>
+              {c.eligible ? "Can assign" : "Unavailable"}
+            </span>
+          </div>
+          <details className="planning-candidate-more">
+            <summary>{c.eligible ? "More info" : "Why unavailable"}</summary>
+            <Candidate c={c} aircraft={board.aircraft.find(a => a.tail === c.tail)} />
+          </details>
+        </article>)}
       </div>
     </>}
     <Field label="Assign operator"><select className="input" value={operator} onChange={e => setOperator(e.target.value)}><option value="">Choose an operator</option>{board.operators.map(o => <option key={o} value={o}>{o}</option>)}</select></Field>
     {board.operators.length === 0 && <div className="planning-note">No operators available. Add an operator account in Admin before assigning this mission.</div>}
-    <Field label="Approval note (optional)"><textarea className="input" value={note} onChange={e => setNote(e.target.value)} /></Field>
-    <div className="planning-note">Approval records the aircraft and operator. Eligibility is checked again when you approve. Maintenance release, preflight, fuel and payload checks, and launch clearance remain separate.</div>
-    <div className="planning-note"><b>How to read the assessment</b><br />Scores are uncalibrated heuristics, not measured success probabilities. Assessments use each aircraft's last saved engine condition, planned duration, altitude and task throttle. Selected weather conditions are not an input to this ranking. “Not assessed” means unknown suitability, even if station rules allow assignment.</div>
+    <details className="planning-optional-note">
+      <summary>Optional approval note</summary>
+      <Field label="Note for the record"><textarea className="input" value={note} onChange={e => setNote(e.target.value)} /></Field>
+    </details>
+    <p className="planning-map-hint">Eligibility is checked again when you approve. Operator preflight and launch clearance are still required.</p>
     {err && <Result msg={{ ok: false, text: err }} />}
     {cancel}
   </Drawer>;
@@ -180,15 +187,17 @@ function Candidate({ c, aircraft }: { c: any; aircraft?: Board["aircraft"][numbe
   const scored = numeric(score) && score >= 0 && score <= 1;
   const health = c.health?.chi;
   return <div className="planning-candidate-detail">
-    <div className="planning-section-head"><b>{c.engine ?? aircraft?.engine_name ?? "Engine model unavailable"}</b>
-      {c.recommended && <span className="t-label">First by station ranking</span>}</div>
-    <div className="t-dim">{aircraft?.twin_id ? `Engine serial ${aircraft.twin_id}` : "Engine serial unavailable"}{!c.engine_validated && " · Unvalidated engine model"}</div>
+    <div className="planning-section-head">
+      <span className="t-dim">{aircraft?.twin_id ? `Engine serial ${aircraft.twin_id}` : "Engine serial unavailable"}{!c.engine_validated && " · Unvalidated engine model"}</span>
+      {c.recommended && <span className="t-label">Recommended</span>}
+    </div>
     <Status level={verdictLevel(ass.verdict ?? "NOT_ASSESSED")} text={`Model: ${words(ass.verdict ?? "NOT_ASSESSED")}`} />
     <div className="planning-score"><div className="planning-section-head"><span>Heuristic suitability score</span><b className="t-num">{percent(score)}</b></div>
       <div className="planning-score-track" role="img" aria-label={`Heuristic suitability score ${percent(score)}`}>{scored && <span style={{ width: `${score * 100}%` }} />}</div></div>
     <div className="planning-candidate-facts"><span>Saved health: {numeric(health) && health >= 0 && health <= 1 ? `${Math.round(health * 100)}%` : "Not assessed"}</span>
       <span>{ass.assessed_utc ? `Condition saved ${utc(ass.assessed_utc)}` : "No assessment time available"}</span></div>
-    {c.problems?.length > 0 && <div><b>Assignment blocked</b><ul>{c.problems.map((p: string, i: number) => <li key={i}>{p}</li>)}</ul></div>}
+    {c.problems?.length > 0 && <div><b>Unavailable because</b><ul>{c.problems.map((p: string, i: number) => <li key={i}>{p}</li>)}</ul></div>}
+    {!c.eligible && !c.problems?.length && <div>This aircraft does not meet the assignment rules for this mission.</div>}
     {ass.reasons?.length > 0 && <div><b>Assessment reasons</b><ul>{ass.reasons.map((r: string, i: number) => <li key={i}>{r}</li>)}</ul></div>}
     {ass.recommendations?.length > 0 && <div><b>Model advice</b><ul>{ass.recommendations.map((r: string, i: number) => <li key={i}>{r}</li>)}</ul></div>}
     {ass.verdict === "NOT_ASSESSED" && <div className="planning-note">Engine suitability is unknown. A warm, loaded engine run is needed for an assessment.</div>}
