@@ -39,7 +39,7 @@ const COLUMNS: { id: string; label: string; has: string[] }[] = [
 const CANCELLABLE = ["PLANNED", "APPROVED", "PREFLIGHT"];
 const pct0 = (v: number | null | undefined) => (v == null ? "—" : `${(v * 100).toFixed(0)} %`);
 
-type DrawerState = null | { kind: "plan" } | { kind: "allot"; id: string } | { kind: "mission"; id: string };
+type DrawerState = null | { kind: "plan" } | { kind: "allot"; id: string; preferredTail?: string } | { kind: "mission"; id: string };
 
 export function OperationsHome(props: { go: (ws: string) => void; focus?: Focus | null; onAircraft: (tail: string) => void }) {
   const { board, error, reload } = useOpsBoard();
@@ -108,11 +108,12 @@ export function OperationsHome(props: { go: (ws: string) => void; focus?: Focus 
 
       {drawer?.kind === "plan" && (
         <PlanDrawer board={board} onClose={() => setDrawer(null)}
-                    onPlanned={(m) => { setCreatedMission(m); done(`${m.id} planned. Choose an aircraft and operator.`, true,
-                                           { kind: "allot", id: m.id }); }} />
+                    onPlanned={(m, preferredTail) => { setCreatedMission(m); done(`${m.id} planned. Review the selected aircraft and assign an operator.`, true,
+                                           { kind: "allot", id: m.id, preferredTail }); }} />
       )}
       {drawer?.kind === "allot" && byId(drawer.id) && (
         <AllotDrawer key={drawer.id} m={byId(drawer.id)} board={board} onClose={() => setDrawer(null)} onDone={done}
+                     preferredTail={drawer.preferredTail}
                      cancel={<CancelMission m={byId(drawer.id)} onDone={done} />} />
       )}
       {drawer?.kind === "mission" && byId(drawer.id) && (
@@ -176,6 +177,7 @@ function MissionCard(props: { m: any; board: Board; onOpen: () => void }) {
         {m.duration_h} h · {Number(m.altitude_ft).toLocaleString()} ft
         {m.status === "PLANNED" ? ` · ${board.mission_types[m.type]?.label ?? words(m.type)}` : ""}
       </div>
+      {m.area && <div className="t-dim" style={{ marginTop: 4, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={m.area}>{m.area}</div>}
       {m.tail && <div style={{ marginTop: 4 }}>{m.tail} · {m.operator}</div>}
       {["PREFLIGHT", "ENGINE_RUNNING", "AIRBORNE", "RTB", "ABORTING"].includes(m.status) && (
         <div style={{ marginTop: 6 }}><Status level="advisory" text={words(m.status)} bold={false} /></div>
@@ -216,7 +218,7 @@ function MissionDrawer(props: { m: any; board: Board; onClose: () => void;
         <dt>Task</dt><dd>{board.mission_types[m.type]?.label ?? words(m.type)}</dd>
         <dt>Endurance</dt><dd>{m.duration_h} h at {Number(m.altitude_ft).toLocaleString()} ft · {words(m.environment)}</dd>
         <dt>Priority</dt><dd>{words(m.priority)}</dd>
-        {m.area && <><dt>Area</dt><dd>{m.area}</dd></>}
+        {m.area && <><dt>Area / route</dt><dd>{m.area}</dd></>}
         {m.launch_utc && <><dt>Launch</dt><dd>{m.launch_utc}</dd></>}
         <dt>Planned</dt><dd>{m.created_by} · {t(m.created_utc)}</dd>
         {m.tail && <><dt>Aircraft</dt><dd>{m.tail}</dd></>}

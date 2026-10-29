@@ -1,104 +1,134 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { type Board, opsGet, opsPost } from "../../lib/ops";
 import { Button, Drawer, Empty, Field, Result, utc } from "../../ui/kit";
 import { Status, verdictLevel, words } from "../../ui/status";
+import { AIRBASES, greatCircleKm } from "../../data/airbases";
+import { MissionMap } from "../../components/MissionMap";
+import { Playback } from "../../mission/clock";
+import { buildPlan, expand, MISSION_TYPES, TYPE_BY_KEY } from "../../mission/plan";
 import "./mission-planning.css";
 
 const percent = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1 ? `${Math.round(v * 100)} / 100` : "Unavailable";
 const numeric = (v: unknown) => typeof v === "number" && Number.isFinite(v);
 
-function Steps({ current }: { current: number }) {
-  return <ol className="planning-steps" aria-label="Mission planning progress">
-    {["Define mission", "Review profile", "Select aircraft", "Approve assignment"].map((label, i) =>
-      <li key={label} aria-current={i === current ? "step" : undefined} className={i < current ? "is-complete" : ""}>
-        <span>{i + 1}</span>{label}
-      </li>)}
-  </ol>;
-}
-
-function Profile({ m, board }: { m: any; board: Board }) {
-  return <section className="planning-summary" aria-label="Mission profile summary">
-    <div><span className="t-label">Task</span><b>{board.mission_types[m.type]?.label ?? words(m.type)}</b></div>
-    <div><span className="t-label">Planned endurance</span><strong>{m.duration_h} h</strong></div>
-    <div><span className="t-label">Cruise altitude</span><strong>{Number(m.altitude_ft).toLocaleString()} ft</strong></div>
-    <div><span className="t-label">Conditions</span><b>{words(m.environment)}</b></div>
-    <div><span className="t-label">Task cruise throttle</span><b>{m.throttle_pct ?? board.mission_types[m.type]?.throttle_pct ?? 70}%</b></div>
-  </section>;
-}
-
-export function PlanDrawer({ board, onClose, onPlanned }: { board: Board; onClose: () => void; onPlanned: (m: any) => void }) {
+export function PlanDrawer({ board, onClose, onPlanned }: { board: Board; onClose: () => void; onPlanned: (m: any, preferredTail: string) => void }) {
   const first = Object.keys(board.mission_types)[0] ?? "";
   const defaults = board.mission_types[first] ?? {};
   const [plan, setPlan] = useState<any>({ type: first, name: "", area: "", launch_utc: "", priority: "ROUTINE", notes: "",
     duration_h: defaults.duration_h ?? "", altitude_ft: defaults.altitude_ft ?? "", environment: defaults.environment ?? "STANDARD" });
-  const [review, setReview] = useState(false);
+  const initialTail = board.active_tail && board.aircraft.some(a => a.tail === board.active_tail)
+    ? board.active_tail : board.aircraft[0]?.tail ?? "";
+  const [preferredTail, setPreferredTail] = useState(initialTail);
+  const [departureId, setDepartureId] = useState("VIJO");
+  const [recoveryId, setRecoveryId] = useState("VIUT");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const pending = useRef(false);
+  const playback = useRef(new Playback());
   const set = (k: string, v: any) => { setPlan((p: any) => ({ ...p, [k]: v })); setErr(null); };
-  const valid = first && plan.duration_h !== "" && Number.isFinite(Number(plan.duration_h)) && Number(plan.duration_h) >= .25 && Number(plan.duration_h) <= 40
+  const valid = !!first && !!preferredTail && plan.duration_h !== "" && Number.isFinite(Number(plan.duration_h)) && Number(plan.duration_h) >= .25 && Number(plan.duration_h) <= 40
     && plan.altitude_ft !== "" && Number.isFinite(Number(plan.altitude_ft)) && Number(plan.altitude_ft) >= 1000 && Number(plan.altitude_ft) <= 25000;
-  const profile = { ...plan, name: plan.name.trim() || board.mission_types[plan.type]?.label, duration_h: Number(plan.duration_h), altitude_ft: Number(plan.altitude_ft) };
+  const departure = AIRBASES.find(b => b.id === departureId) ?? AIRBASES[0];
+  const recovery = AIRBASES.find(b => b.id === recoveryId) ?? AIRBASES[1] ?? AIRBASES[0];
+  const missionType = MISSION_TYPES.find(t => t.profile === plan.type) ?? TYPE_BY_KEY[plan.type] ?? TYPE_BY_KEY.TRANSIT;
+  const routePlan = useMemo(() => buildPlan(missionType, departure, recovery, {
+    name: plan.name.trim() || missionType.label,
+  }), [missionType, departure, recovery, plan.name]);
+  const expansion = useMemo(() => expand(routePlan), [routePlan]);
+  const routeArea = `Route: ${departure.name} (${departure.id}) → ${recovery.name} (${recovery.id})${plan.area.trim() ? ` · Area: ${plan.area.trim()}` : ""}`;
+  const profile = { ...plan, name: plan.name.trim() || board.mission_types[plan.type]?.label,
+    area: routeArea, duration_h: Number(plan.duration_h), altitude_ft: Number(plan.altitude_ft) };
   const submit = async () => {
     if (!valid || pending.current) return;
     pending.current = true; setBusy(true); setErr(null);
-    try { onPlanned(await opsPost("/api/ops/missions", profile)); }
+    try { onPlanned(await opsPost("/api/ops/missions", profile), preferredTail); }
     catch (e: any) { setErr(e.message); }
     finally { pending.current = false; setBusy(false); }
   };
-  return <Drawer open title="Plan a mission" sub="Define the task before choosing an aircraft and its installed engine."
+  return <Drawer open title="Plan a mission" sub="Choose the aircraft, task, departure and recovery fields."
     onClose={() => { if (!busy) onClose(); }} footer={<>
-      <Button kind="quiet" disabled={busy} onClick={() => review ? setReview(false) : onClose()}>{review ? "Edit profile" : "Cancel"}</Button>
-      <Button kind="primary" disabled={!valid || busy} onClick={() => review ? submit() : setReview(true)}>
-        {busy ? "Saving mission…" : review ? "Save and compare aircraft" : "Review mission"}</Button>
+      <Button kind="quiet" disabled={busy} onClick={onClose}>Cancel</Button>
+      <Button kind="primary" disabled={!valid || busy} onClick={submit}>
+        {busy ? "Saving mission…" : "Plan mission"}</Button>
     </>}>
-    <Steps current={review ? 1 : 0} />
-    {review ? <>
-      <h3 className="planning-title">{profile.name}</h3>
-      <Profile m={profile} board={board} />
-      <dl className="dl"><dt>Priority</dt><dd>{words(plan.priority)}</dd><dt>Area / route brief</dt><dd>{plan.area || "Not provided"}</dd>
-        <dt>Launch brief (UTC)</dt><dd>{plan.launch_utc || "Not specified"}</dd><dt>Crew notes</dt><dd>{plan.notes || "None"}</dd></dl>
-      <div className="planning-note">Saving creates a planned mission. Aircraft assignment and approval happen next. It does not start the engine or authorise take-off.</div>
-    </> : <>
-      <Field label="Mission task" hint="Task presets supply endurance, altitude and cruise throttle; you can change endurance and altitude below.">
-        <select className="input" value={plan.type} onChange={e => {
-          const t = board.mission_types[e.target.value];
-          setPlan({ ...plan, type: e.target.value, duration_h: t.duration_h, altitude_ft: t.altitude_ft, environment: t.environment ?? "STANDARD" });
-        }}>{Object.entries(board.mission_types).map(([k, t]: any) => <option value={k} key={k}>{t.label}</option>)}</select>
-      </Field>
-      <Field label="Mission name" hint="Leave blank to use the task name."><input className="input" value={plan.name} onChange={e => set("name", e.target.value)} /></Field>
-      <div className="planning-fields">
-        <Field label="Planned endurance (h)" hint="0.25–40 h. Used for aircraft suitability, not fuel planning."><input className="input" type="number" min="0.25" max="40" step="0.25" value={plan.duration_h} onChange={e => set("duration_h", e.target.value)} /></Field>
-        <Field label="Cruise altitude (ft)" hint="1,000–25,000 ft."><input className="input" type="number" min="1000" max="25000" step="100" value={plan.altitude_ft} onChange={e => set("altitude_ft", e.target.value)} /></Field>
+    <div className="planning-mission-layout">
+      <div className="planning-mission-fields">
+        <Field label="Mission task" hint="Task presets fill the endurance, altitude and route preview.">
+          <select className="input" value={plan.type} onChange={e => {
+            const t = board.mission_types[e.target.value];
+            setPlan({ ...plan, type: e.target.value, duration_h: t.duration_h, altitude_ft: t.altitude_ft, environment: t.environment ?? "STANDARD" });
+            setErr(null);
+          }}>{Object.entries(board.mission_types).map(([k, t]: any) => <option value={k} key={k}>{t.label}</option>)}</select>
+        </Field>
+        <Field label="Mission name" hint="Leave blank to use the task name."><input className="input" value={plan.name} onChange={e => set("name", e.target.value)} /></Field>
+        <Field label="UAV" hint="This is your requested aircraft. Mission-specific eligibility is checked before assignment approval.">
+          <select className="input" value={preferredTail} onChange={e => { setPreferredTail(e.target.value); setErr(null); }}>
+            <option value="">Choose a UAV</option>
+            {board.aircraft.map(a => <option value={a.tail} key={a.tail}>{a.tail} · {a.engine_name || a.engine_key}</option>)}
+          </select>
+        </Field>
+        <div className="planning-fields">
+          <Field label="Planned endurance (h)" hint="0.25–40 h; used for suitability, not fuel planning."><input className="input" type="number" min="0.25" max="40" step="0.25" value={plan.duration_h} onChange={e => set("duration_h", e.target.value)} /></Field>
+          <Field label="Cruise altitude (ft)" hint="1,000–25,000 ft."><input className="input" type="number" min="1000" max="25000" step="100" value={plan.altitude_ft} onChange={e => set("altitude_ft", e.target.value)} /></Field>
+        </div>
+        <Field label="Operating conditions"><select className="input" value={plan.environment} onChange={e => set("environment", e.target.value)}>
+          {board.environments.map(x => <option key={x} value={x}>{words(x)}</option>)}</select></Field>
+        <Field label="Priority"><div className="segmented" role="group" aria-label="Priority">
+          {["ROUTINE", "PRIORITY", "IMMEDIATE"].map(p => <button type="button" key={p} aria-pressed={plan.priority === p} onClick={() => set("priority", p)}>{words(p)}</button>)}
+        </div></Field>
+        <Field label="Planned launch brief (UTC)" hint="Crew coordination only; launch still needs operator checks and clearance."><input className="input" value={plan.launch_utc} placeholder="e.g. 28 Oct 0600Z" onChange={e => set("launch_utc", e.target.value)} /></Field>
       </div>
-      {!valid && <div className="planning-note" role="status">Enter an endurance of 0.25–40 h and an altitude of 1,000–25,000 ft to continue.</div>}
-      <Field label="Operating conditions"><select className="input" value={plan.environment} onChange={e => set("environment", e.target.value)}>
-        {board.environments.map(x => <option key={x} value={x}>{words(x)}</option>)}</select></Field>
-      <Field label="Priority"><div className="segmented" role="group" aria-label="Priority">
-        {["ROUTINE", "PRIORITY", "IMMEDIATE"].map(p => <button type="button" key={p} aria-pressed={plan.priority === p} onClick={() => set("priority", p)}>{words(p)}</button>)}
-      </div></Field>
-      <Field label="Area or route brief" hint="Briefing text only; this does not generate or validate a waypoint route."><input className="input" value={plan.area} onChange={e => set("area", e.target.value)} /></Field>
-      <Field label="Planned launch brief (UTC)" hint="For crew coordination only. Launch still requires the operator's preflight checks and clearance."><input className="input" value={plan.launch_utc} placeholder="e.g. 28 Oct 0600Z" onChange={e => set("launch_utc", e.target.value)} /></Field>
+      <section className="planning-route-panel" aria-label="Mission route preview">
+        <div className="planning-section-head"><h3 className="planning-title">Route</h3><span className="t-dim">{Math.round(greatCircleKm(departure.lat_deg, departure.lon_deg, recovery.lat_deg, recovery.lon_deg))} km direct</span></div>
+        <div className="planning-route-fields">
+          <Field label="Source / departure"><select className="input" value={departureId} onChange={e => { setDepartureId(e.target.value); setErr(null); }}>
+            {AIRBASES.map(b => <option key={b.id} value={b.id}>{b.name} · {b.id}</option>)}
+          </select></Field>
+          <button className="planning-route-swap" type="button" aria-label="Swap source and destination" title="Swap source and destination"
+            onClick={() => { setDepartureId(recoveryId); setRecoveryId(departureId); setErr(null); }}>⇄</button>
+          <Field label="Destination / recovery"><select className="input" value={recoveryId} onChange={e => { setRecoveryId(e.target.value); setErr(null); }}>
+            {AIRBASES.map(b => <option key={b.id} value={b.id}>{b.name} · {b.id}</option>)}
+          </select></Field>
+        </div>
+        <div className="planning-map-preview">
+          <MissionMap
+            points={routePlan.points} patrols={expansion.patrols} routeLine={expansion.waypoints}
+            selectedId={null} onSelect={() => {}} onAddPoint={() => {}} onMovePoint={() => {}}
+            onBaseAction={(base, role) => {
+              if (role === "DEPARTURE") setDepartureId(base.id);
+              if (role === "RECOVERY") setRecoveryId(base.id);
+            }} alternateId={routePlan.alternate_id} playback={playback.current}
+            height="100%" stage="PLAN" editable={false} selectBases baseActions={["DEPARTURE", "RECOVERY"]} clickIntent="select"
+          />
+        </div>
+        <p className="planning-map-hint">Simulation map preview. Click an airfield to set the source or destination. The line is indicative, not a validated flight plan.</p>
+      </section>
+    </div>
+    <div className="planning-extra-fields">
+      <Field label="Task area or route brief" hint="Optional briefing text saved with the mission."><input className="input" maxLength={80} value={plan.area} onChange={e => set("area", e.target.value)} /></Field>
       <Field label="Notes for the crew"><textarea className="input" value={plan.notes} onChange={e => set("notes", e.target.value)} /></Field>
-    </>}
+    </div>
+    {!preferredTail && <div className="planning-note" role="status">Choose a UAV before planning this mission.</div>}
+    {(plan.duration_h === "" || !Number.isFinite(Number(plan.duration_h)) || Number(plan.duration_h) < .25 || Number(plan.duration_h) > 40
+      || plan.altitude_ft === "" || !Number.isFinite(Number(plan.altitude_ft)) || Number(plan.altitude_ft) < 1000 || Number(plan.altitude_ft) > 25000)
+      && <div className="planning-note" role="status">Enter an endurance of 0.25–40 h and an altitude of 1,000–25,000 ft to continue.</div>}
     <div className="planning-note"><b>Demonstration scope</b><br />Suitability uses the planned endurance. The demonstration cruise is {Math.round(board.simulated_cruise_hours * 60)} minutes of simulated engine time. Weather, fuel, payload, airspace and route feasibility are not validated by this form.</div>
     {err && <Result msg={{ ok: false, text: err }} />}
   </Drawer>;
 }
 
-export function AllotDrawer({ m, board, onClose, onDone, cancel }: { m: any; board: Board; onClose: () => void; onDone: (text: string, ok?: boolean) => void; cancel?: ReactNode }) {
+export function AllotDrawer({ m, board, onClose, onDone, cancel, preferredTail }: { m: any; board: Board; onClose: () => void; onDone: (text: string, ok?: boolean) => void; cancel?: ReactNode; preferredTail?: string }) {
   const [cands, setCands] = useState<any[] | null>(null);
-  const [tail, setTail] = useState(m.tail ?? "");
+  const [tail, setTail] = useState(m.tail ?? preferredTail ?? "");
   const [operator, setOperator] = useState(m.operator ?? "");
   const [note, setNote] = useState("");
-  const [review, setReview] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const pending = useRef(false);
   useEffect(() => {
     let active = true;
-    setCands(null); setErr(null); setReview(false);
+    setCands(null); setErr(null);
     opsGet(`/api/ops/missions/${m.id}/candidates`).then(c => { if (active) setCands(c); }).catch(e => { if (active) setErr(e.message); });
     return () => { active = false; };
   }, [m.id, refresh]);
@@ -108,42 +138,39 @@ export function AllotDrawer({ m, board, onClose, onDone, cancel }: { m: any; boa
     if (!canApprove || pending.current) return;
     pending.current = true; setBusy(true); setErr(null);
     try { await opsPost(`/api/ops/missions/${m.id}/approve`, { tail, operator, note }); onDone(`${m.id} approved: ${tail} allotted to ${operator}. Operator preflight and launch clearance are still required.`); }
-    catch (e: any) { setErr(e.message); setReview(false); }
+    catch (e: any) { setErr(e.message); }
     finally { pending.current = false; setBusy(false); }
   };
   return <Drawer open title={`${m.status === "APPROVED" ? "Re-allot" : "Assign aircraft"} · ${m.id}`} sub={m.name}
     onClose={() => { if (!busy) onClose(); }} footer={<>
-      <Button kind="quiet" disabled={busy} onClick={() => review ? setReview(false) : onClose()}>{review ? "Back to selection" : "Close"}</Button>
-      <Button kind="primary" disabled={!canApprove} onClick={() => review ? approve() : setReview(true)}>{busy ? "Approving…" : review ? "Approve assignment" : "Review assignment"}</Button>
+      <Button kind="quiet" disabled={busy} onClick={onClose}>Close</Button>
+      <Button kind="primary" disabled={!canApprove} onClick={approve}>
+        {busy ? "Approving…" : selected?.eligible && operator ? `Approve and assign ${tail}` : "Choose eligible aircraft and operator"}</Button>
     </>}>
-    <Steps current={review ? 3 : 2} />
-    {!review && <Profile m={m} board={board} />}
-    {review && selected ? <>
-      <h3 className="planning-title">Assignment review · {tail}</h3>
-      <Candidate c={selected} aircraft={board.aircraft.find(a => a.tail === tail)} />
-      <dl className="dl"><dt>Operator</dt><dd>{operator}</dd><dt>Approval note</dt><dd>{note || "None"}</dd></dl>
-      <Profile m={m} board={board} />
-      <div className="planning-note">Approval records this aircraft and operator. The server rechecks eligibility when you approve. Maintenance release, preflight, fuel / payload checks and launch clearance remain separate.</div>
-    </> : <>
-      <div className="planning-section-head"><h3 className="planning-title">Compare aircraft and installed engines</h3><Button disabled={busy || !cands && !err} onClick={() => setRefresh(n => n + 1)}>Refresh assessment</Button></div>
-      <p className="planning-explanation">Choose the aircraft with its installed engine. Engine changes are handled in Fleet. Ranking follows station eligibility, model verdict, then heuristic score; selection is yours.</p>
-      {!cands ? <Empty>{err ? "Assessment unavailable. Refresh to try again." : "Loading mission-specific aircraft assessments…"}</Empty> : cands.length === 0 ? <Empty>No aircraft are registered.</Empty> : <>
-        {!cands.some(c => c.eligible) && <div className="planning-note" role="status">No aircraft currently eligible. Resolve the listed restrictions in Fleet or close this planned mission and create a revised profile.</div>}
-        <div className="planning-candidates" role="radiogroup" aria-label="Aircraft and installed engine">
-          {cands.map(c => <label className={`planning-candidate ${tail === c.tail ? "is-selected" : ""}`} key={c.tail}>
-            <div className="planning-candidate-choice"><input type="radio" name={`aircraft-${m.id}`} aria-label={`Select ${c.tail}`} checked={tail === c.tail} disabled={!c.eligible} onChange={() => setTail(c.tail)} />
-              <b>{c.tail}</b><span className="t-dim">{c.eligible ? "Eligible under station rules" : "Unavailable"}</span></div>
-            <Candidate c={c} aircraft={board.aircraft.find(a => a.tail === c.tail)} />
-          </label>)}
-        </div>
-      </>}
-      <Field label="Assign operator"><select className="input" value={operator} onChange={e => setOperator(e.target.value)}><option value="">Choose an operator</option>{board.operators.map(o => <option key={o} value={o}>{o}</option>)}</select></Field>
-      {board.operators.length === 0 && <div className="planning-note">No operators available. Add an operator account in Admin before assigning this mission.</div>}
-      <Field label="Approval note (optional)"><textarea className="input" value={note} onChange={e => setNote(e.target.value)} /></Field>
+    <div className="planning-assignment-context">
+      <b>{board.mission_types[m.type]?.label ?? words(m.type)}</b>
+      <span>{m.duration_h} h · {Number(m.altitude_ft).toLocaleString()} ft · {words(m.environment)}</span>
+      {m.area && <span>{m.area}</span>}
+    </div>
+    <div className="planning-section-head"><h3 className="planning-title">Select the UAV and installed engine</h3><Button disabled={busy || !cands && !err} onClick={() => setRefresh(n => n + 1)}>Refresh assessment</Button></div>
+    <p className="planning-explanation">Your selected UAV is preselected. Review its mission-specific eligibility and saved engine condition, then assign an operator.</p>
+    {!cands ? <Empty>{err ? "Assessment unavailable. Refresh to try again." : "Loading mission-specific aircraft assessments…"}</Empty> : cands.length === 0 ? <Empty>No aircraft are registered.</Empty> : <>
+      {!cands.some(c => c.eligible) && <div className="planning-note" role="status">No aircraft currently eligible. Resolve the listed restrictions in Fleet or revise the mission profile.</div>}
+      <div className="planning-candidates" role="radiogroup" aria-label="Aircraft and installed engine">
+        {cands.map(c => <label className={`planning-candidate ${tail === c.tail ? "is-selected" : ""}`} key={c.tail}>
+          <div className="planning-candidate-choice"><input type="radio" name={`aircraft-${m.id}`} aria-label={`Select ${c.tail}`} checked={tail === c.tail} disabled={!c.eligible} onChange={() => setTail(c.tail)} />
+            <b>{c.tail}</b><span className="t-dim">{c.eligible ? "Eligible under station rules" : "Unavailable"}</span></div>
+          <Candidate c={c} aircraft={board.aircraft.find(a => a.tail === c.tail)} />
+        </label>)}
+      </div>
     </>}
+    <Field label="Assign operator"><select className="input" value={operator} onChange={e => setOperator(e.target.value)}><option value="">Choose an operator</option>{board.operators.map(o => <option key={o} value={o}>{o}</option>)}</select></Field>
+    {board.operators.length === 0 && <div className="planning-note">No operators available. Add an operator account in Admin before assigning this mission.</div>}
+    <Field label="Approval note (optional)"><textarea className="input" value={note} onChange={e => setNote(e.target.value)} /></Field>
+    <div className="planning-note">Approval records the aircraft and operator. Eligibility is checked again when you approve. Maintenance release, preflight, fuel and payload checks, and launch clearance remain separate.</div>
     <div className="planning-note"><b>How to read the assessment</b><br />Scores are uncalibrated heuristics, not measured success probabilities. Assessments use each aircraft's last saved engine condition, planned duration, altitude and task throttle. Selected weather conditions are not an input to this ranking. “Not assessed” means unknown suitability, even if station rules allow assignment.</div>
     {err && <Result msg={{ ok: false, text: err }} />}
-    {!review && cancel}
+    {cancel}
   </Drawer>;
 }
 

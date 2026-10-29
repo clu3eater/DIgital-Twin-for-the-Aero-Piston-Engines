@@ -108,6 +108,10 @@ export interface MissionMapProps {
   height: number | string;
   /** PLAN / SIMULATE / ANALYZE -- changes what the map emphasises. */
   stage: "PLAN" | "FLYING" | "ANALYZE";
+  /** Expose airfield actions while keeping the route itself read-only. */
+  selectBases?: boolean;
+  /** Which airfield actions to show. Defaults to all roles for existing callers. */
+  baseActions?: BaseRole[];
   /* THE MAP IS THE PAGE, NOT A WIDGET ON IT. Full bleed drops the border and
    * the corner radius: there is nothing beside it for a frame to separate it
    * from, and a card edge around the whole workspace is a line that says the
@@ -585,7 +589,13 @@ export function MissionMap(props: MissionMapProps) {
       velRef.current = { x: 0, y: 0 };
       const r = boxRef.current!.getBoundingClientRect();
       const px = e.clientX - r.left, py = e.clientY - r.top;
-      if (!props.editable) return;               // locked: a click only selects
+      if (!props.editable) {
+        if (props.selectBases) {
+          const base = hitBase(px, py);
+          if (base) setMenu({ base, x: px, y: py });
+        }
+        return;                                   // locked: no route edits
+      }
       const base = hitBase(px, py);
       if (base) { setMenu({ base, x: px, y: py }); return; }
       if (wasMoving) return;                     // a click on a waypoint selects it
@@ -1147,7 +1157,7 @@ export function MissionMap(props: MissionMapProps) {
               {menu.base.id} · {menu.base.elevation_ft.toLocaleString()} ft
             </div>
           </div>
-          {(["DEPARTURE", "RECOVERY", "ALTERNATE"] as BaseRole[]).map((role) => (
+          {(props.baseActions ?? (["DEPARTURE", "RECOVERY", "ALTERNATE"] as BaseRole[])).map((role) => (
             <button key={role} style={menuItem}
                     onClick={() => { props.onBaseAction(menu.base, role); setMenu(null); }}>
               SET {role}
