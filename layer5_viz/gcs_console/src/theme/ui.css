@@ -15,13 +15,14 @@
 :root {
   --radius-lg: 6px;
   --content-max: 1480px;
+  --page-inset: clamp(12px, 1vw, 20px);
 }
 
 /* ------------------------------------------------------------------ */
 /* Text                                                                */
 /* ------------------------------------------------------------------ */
-.t-title { font-size: 24px; font-weight: 700; line-height: 1.2; }
-.t-section { font-size: 18px; font-weight: 650; line-height: 1.3; }
+.t-title { font-size: clamp(21px, 1.55vw, 24px); font-weight: 700; line-height: 1.2; }
+.t-section { font-size: clamp(17px, 1.2vw, 18px); font-weight: 650; line-height: 1.3; }
 .t-body { font-size: 16px; line-height: 1.45; }
 .t-dim { color: var(--ink-dim); }
 .t-mute { color: var(--ink-mute); }
@@ -67,17 +68,17 @@
   padding: 0 10px;
 }
 .btn-quiet:hover:not(:disabled) { color: var(--ink); border-color: var(--line); }
-.btn-lg { min-height: 52px; padding: 0 24px; font-size: 18px; }
+.btn-lg { min-height: 48px; padding: 0 20px; font-size: 16px; }
 
 /* ------------------------------------------------------------------ */
 /* Surfaces                                                            */
 /* ------------------------------------------------------------------ */
 .card {
   background: var(--bg-panel); border: 1px solid var(--line);
-  border-radius: var(--radius-lg); padding: 16px 20px; min-width: 0;
+  border-radius: var(--radius-lg); padding: clamp(12px, 1vw, 18px); min-width: 0;
 }
 .card-flat { background: var(--bg-panel); border-radius: var(--radius-lg);
-             padding: 16px 20px; min-width: 0; }
+             padding: clamp(12px, 1vw, 18px); min-width: 0; }
 .well { background: var(--bg-raised); border-radius: var(--radius-lg);
         padding: 12px 16px; }
 .divider { height: 1px; background: var(--line); border: 0; margin: 16px 0; }
@@ -85,7 +86,7 @@
 /* ------------------------------------------------------------------ */
 /* Workspace frame: title, context line, tabs                          */
 /* ------------------------------------------------------------------ */
-.ws { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.ws { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; }
 .ws-head {
   display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap;
   padding: 4px 4px 0;
@@ -102,7 +103,7 @@
 .engine-details-link:hover { border-color: var(--ink-mute); }
 .overview-dashboard {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: minmax(300px, 1fr); gap: var(--gap);
+  grid-auto-rows: minmax(clamp(220px, 25vh, 280px), 1fr); gap: var(--gap);
   flex: 1; min-height: 0; overflow: auto; align-content: start;
 }
 /* Zoom changes the CSS viewport. Reflow cards and keep the work area
@@ -111,12 +112,13 @@
   .overview-dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fleet-master-detail { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 900px), (max-height: 700px) {
-  .console-shell { height: auto !important; min-height: 100%; box-sizing: border-box; }
+@media (max-width: 1120px), (max-height: 800px) {
+  .console-shell { height: auto !important; min-height: 100vh; box-sizing: border-box; }
   .console-workarea { flex: 1 0 auto !important; min-height: 65vh !important; }
   .console-workarea > main { overflow: visible !important; }
   .console-workarea .ws { height: auto; min-height: 65vh; }
   .console-workarea .ws-body, .console-workarea .ws-body-fixed { overflow: visible; flex: 1 0 auto; }
+  .console-workarea .panel-body { overflow: visible !important; flex: 0 0 auto !important; }
   .gsb { flex-wrap: wrap; }
   .gsb-nav { flex-wrap: wrap; margin-left: 0; }
   .strip { flex-wrap: wrap; }
@@ -129,8 +131,12 @@
   .ws-head { align-items: flex-start; }
 }
 .ws-sub { font-size: 16px; color: var(--ink-dim); margin-top: 4px; }
-.ws-body { flex: 1; min-height: 0; overflow: auto; padding: 16px 4px 8px; }
-.ws-body-fixed { flex: 1; min-height: 0; overflow: hidden; padding: 16px 0 0;
+.ws-body, .ws-body-fixed {
+  box-sizing: border-box; flex: 1; min-height: 0; min-width: 0;
+  container-type: inline-size; overscroll-behavior: contain;
+}
+.ws-body { overflow: auto; padding: var(--page-inset) 4px 8px; }
+.ws-body-fixed { overflow: auto; padding: var(--page-inset) 0 0;
                  display: flex; flex-direction: column; }
 
 .ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -323,6 +329,16 @@ textarea.input { min-height: 88px; resize: vertical; line-height: 1.4; }
 .strip-cell { padding: 8px 18px; border-left: 1px solid var(--line); min-width: 0;
               display: flex; flex-direction: column; justify-content: center; }
 .strip-cell:first-child { border-left: 0; }
+.station-aircraft { gap: 2px; }
+.station-aircraft-select {
+  width: 100%; min-width: 0; min-height: 34px; padding: 2px 24px 2px 0;
+  border: 0; border-radius: 0; background: transparent; color: var(--ink);
+  font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+}
+.station-aircraft-select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.station-aircraft-select:disabled { color: var(--ink); cursor: default; opacity: 1; }
+.station-aircraft-state { font-size: 16px; font-weight: 650; line-height: 1.25; }
+.station-switch-error { color: var(--alert-warn); font-size: 16px; padding: 4px 8px; }
 /* Flight context: label size, two columns, after the four it serves. */
 .strip-context { display: grid; grid-template-columns: repeat(2, minmax(120px, auto));
                  gap: 2px 20px; align-content: center; flex: 0 0 auto; }
@@ -367,6 +383,105 @@ textarea.input { min-height: 88px; resize: vertical; line-height: 1.4; }
 }
 @media (max-width: 900px) {
   .board { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+}
+
+/* Responsive data displays used across role workspaces. */
+.comparison-chart { min-width: 0; margin: 0; }
+.comparison-chart-title { margin-bottom: 8px; color: var(--ink-dim); font-weight: 600; }
+.comparison-chart-axis {
+  display: flex; justify-content: space-between; margin: 0 52px 4px 0;
+  color: var(--ink-mute); font-size: 16px;
+}
+.comparison-chart-rows { display: grid; gap: 6px; }
+.comparison-chart-row {
+  display: grid; grid-template-columns: minmax(96px, .8fr) minmax(64px, 1.5fr) 48px;
+  align-items: center; gap: 10px; min-width: 0;
+}
+.comparison-chart-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.comparison-chart-track {
+  height: 12px; min-width: 0; overflow: hidden; border: 1px solid var(--line);
+  border-radius: 3px; background: var(--bg-raised);
+}
+.comparison-chart-bar { display: block; height: 100%; min-width: 2px; }
+.comparison-chart-bar.is-normal { background: var(--data); }
+.comparison-chart-bar.is-neutral { background: var(--data); }
+.comparison-chart-bar.is-caution { background: var(--alert-caut); }
+.comparison-chart-bar.is-warning { background: var(--alert-warn); }
+.comparison-chart-value { text-align: right; font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.maintenance-layout {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr); gap: var(--gap);
+  min-height: 100%; min-width: 0; align-content: start;
+}
+.maintenance-summary { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .45fr); gap: 20px; align-items: center; }
+.maintenance-notice { grid-column: 1 / -1; min-width: 0; }
+.role-admin-layout, .engine-definitions-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--gap); min-height: 100%; min-width: 0; }
+.engine-telemetry-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--gap); height: 100%; min-height: 0; min-width: 0; }
+.engine-telemetry-visual { grid-row: 1 / span 2; display: flex; min-height: 0; min-width: 0; }
+.mission-metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.mission-detail-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); gap: var(--gap); align-items: start; max-width: var(--content-max); }
+.replay-page, .simulation-page, .prognostics-page, .health-page { min-width: 0; min-height: 100%; }
+.replay-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.replay-data-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: var(--gap); align-items: start; }
+.simulation-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: var(--gap); max-width: var(--content-max); align-items: start; }
+.health-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: var(--space-5); align-items: start; }
+.review-health-chart { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.user-table { min-width: 680px; }
+.user-table-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Workspaces reflow by their usable width, which also accounts for the
+   alert rail and browser zoom. Narrow layouts grow with their content; the
+   workspace itself handles any remaining vertical overflow. */
+@container (max-width: 1120px) {
+  .fleet-master-detail { grid-template-columns: minmax(0, 1fr); }
+  .maintenance-layout { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .maintenance-summary { grid-column: 1; }
+  .maintenance-notice { grid-column: 1; }
+  .role-admin-layout, .engine-definitions-layout { height: auto; grid-template-columns: minmax(0, 1fr); }
+  .engine-telemetry-grid { height: auto; min-height: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+  .engine-telemetry-visual { grid-row: 1 / span 2; min-height: 420px; }
+  .mission-detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .mission-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .replay-layout { grid-template-columns: minmax(0, 1fr); }
+  .replay-data-grid, .simulation-layout { grid-template-columns: minmax(0, 1fr); }
+  .overview-dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(240px, auto); overflow: visible; flex: 1 0 auto; }
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .panel-body { overflow: visible !important; flex: 0 0 auto !important; }
+}
+@container (max-width: 640px) {
+  .overview-dashboard, .board { grid-template-columns: minmax(0, 1fr); }
+  .maintenance-summary { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .comparison-chart-row { grid-template-columns: minmax(84px, .8fr) minmax(56px, 1.5fr) 44px; gap: 7px; }
+  .engine-telemetry-grid { grid-template-columns: minmax(0, 1fr); }
+  .engine-telemetry-visual { grid-row: auto; min-height: 380px; }
+  .mission-metric-grid { grid-template-columns: minmax(0, 1fr); }
+  .replay-data-grid { grid-template-columns: minmax(0, 1fr); }
+  .user-table-wrap, .review-engine-table-wrap { overflow-x: visible !important; }
+  .user-table, .review-engine-table { display: block; width: 100%; min-width: 0; }
+  .user-table thead, .review-engine-table thead { display: none; }
+  .user-table tbody, .review-engine-table tbody { display: grid; gap: 10px; }
+  .user-table tbody tr, .review-engine-table tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px;
+    border: 1px solid var(--line); border-radius: var(--radius-lg);
+  }
+  .user-table tbody td, .review-engine-table tbody td {
+    display: grid; grid-template-columns: minmax(104px, .7fr) minmax(0, 1fr);
+    align-items: center; gap: 10px; padding: 8px !important;
+    text-align: left !important; border-bottom: 1px solid var(--line);
+  }
+  .user-table tbody td::before, .review-engine-table tbody td::before {
+    content: attr(data-label); color: var(--ink-dim); font-weight: 600;
+  }
+  .user-table tbody td:last-child, .review-engine-table tbody td:last-child { border-bottom: 0; }
+  .user-table td[data-label="Role"] select { width: 100%; min-width: 0; }
+  .user-table td[data-label="Actions"], .review-engine-table td[data-label="Actions"] {
+    display: flex !important; flex-wrap: wrap; gap: 6px;
+  }
+  .user-table td[data-label="Actions"]::before, .review-engine-table td[data-label="Actions"]::before { flex-basis: 100%; }
+  .user-table-actions { width: 100%; }
+  .ws-head-text { min-width: 0; }
+  .ws-head { align-items: flex-start; }
 }
 
 /* THE FOUR HEALTH DRIVERS: FOUR ACROSS, OR TWO BY TWO. NEVER THREE.

@@ -53,7 +53,7 @@ export function PrognosticsPage({ snap }: { snap: Snapshot }) {
   const maint: any = (snap as any).maintenance ?? {};
 
   return (
-    <div style={{ height: "100%", overflow: "auto", paddingRight: 4 }}>
+    <div className="prognostics-page">
       <div style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: "var(--content-max)" }}>
 
         <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
@@ -62,7 +62,7 @@ export function PrognosticsPage({ snap }: { snap: Snapshot }) {
             {rul.reportable ? (
               <>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-                  <span style={{ fontFamily: "var(--font-num)", fontSize: 48, fontWeight: 600, lineHeight: 1 }}>
+                  <span style={{ fontFamily: "var(--font-num)", fontSize: 36, fontWeight: 600, lineHeight: 1 }}>
                     {Math.round(rul.hours)}</span>
                   <span className="t-dim">engine hours</span>
                 </div>

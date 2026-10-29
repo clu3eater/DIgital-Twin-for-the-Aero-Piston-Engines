@@ -116,9 +116,8 @@ export function ReplayPage() {
   const list = source === "flights" ? flights : lives;
 
   return (
-    <div style={{ height: "100%", overflow: "auto", paddingRight: 4 }}>
-      <div style={{ display: "grid", gap: 16, alignItems: "start",
-                    gridTemplateColumns: "300px minmax(0, 1fr)" }}>
+    <div className="replay-page">
+      <div className="replay-layout">
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div className="segmented" role="group" aria-label="What to replay">
             <button type="button" aria-pressed={source === "flights"} onClick={() => setSource("flights")}>
@@ -208,8 +207,7 @@ export function ReplayPage() {
                 </div>
               </Section>
 
-              <div style={{ display: "grid", gap: 16, gridTemplateColumns: "minmax(0, 1.6fr) minmax(280px, 1fr)",
-                            alignItems: "start" }}>
+              <div className="replay-data-grid">
                 <Section title="Recorded trace"
                          right={
                            <select className="input" style={{ width: "auto", minWidth: 200 }} value={channel}

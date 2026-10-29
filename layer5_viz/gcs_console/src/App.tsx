@@ -29,7 +29,8 @@ import {
   useEngineInfo,
   useLiveState,
 } from "./lib/api";
-import { type Focus, OpsProvider, useOpsBoard } from "./lib/ops";
+import { type Aircraft, type Focus, opsPost, OpsProvider, useOpsBoard } from "./lib/ops";
+import { isAirborne } from "./lib/flight";
 import { type AlertRow, AlertStack, Master, Readout } from "./components/Core";
 import { ChecklistDrawer } from "./components/Checklist";
 import { TwinLine } from "./components/TwinCompare";
@@ -78,6 +79,8 @@ export interface PartFocus { componentId: string; n: number }
 interface Ctx {
   snap: Snapshot;
   engine: any;
+  aircraft: Aircraft | null;
+  airborne: boolean;
   focus: Focus | null;
   partFocus: PartFocus | null;
   focusPart: (componentId: string) => void;
@@ -139,14 +142,12 @@ const V = {
   review: { id: "review", label: "Review", scope: "review:defects", legacy: "ENGINEERING", home: true,
             render: () => <ReviewHome /> },
   dashboard: { id: "dashboard", label: "Dashboard", scope: "read:telemetry", legacy: "OVERVIEW",
-               render: (c: Ctx) => <OverviewPage snap={c.snap} limits={c.engine} go={c.go} canGo={c.canGo} commander={["ROLE_COMMANDER", "ROLE_OPERATOR"].includes(session()?.role ?? "")} /> },
+               render: (c: Ctx) => <OverviewPage snap={c.snap} go={c.go} canGo={c.canGo} aircraft={c.aircraft} airborne={c.airborne} /> },
   parameters: { id: "parameters", label: "Parameters", scope: "read:telemetry", legacy: "ENGINE",
                 render: (c: Ctx) => <EnginePage snap={c.snap} limits={c.engine}
-                                               commander={["ROLE_COMMANDER", "ROLE_OPERATOR"].includes(session()?.role ?? "")}
                                                partFocus={c.partFocus} /> },
   health: { id: "health", label: "Health", scope: "read:health", legacy: "HEALTH",
-            render: (c: Ctx) => <HealthPage snap={c.snap} limits={c.engine}
-                                            commander={session()?.role === "ROLE_COMMANDER"}
+            render: (c: Ctx) => <HealthPage snap={c.snap} limits={c.engine} aircraft={c.aircraft}
                                             onFocusPart={c.focusPart} /> },
   prognostics: { id: "prognostics", label: "Prognostics", scope: "read:prognostics", legacy: "PROGNOSTICS",
                  render: (c: Ctx) => <PrognosticsPage snap={c.snap} /> },
@@ -264,8 +265,8 @@ export default function App() {
 
 function Console({ onSignOut }: { onSignOut: () => void }) {
   const { snap, link, lastUpdate } = useLiveState();
-  const engine = useEngineInfo();
-  const { board } = useOpsBoard();
+  const engine = useEngineInfo(snap?.twin?.metadata?.engine_key);
+  const { board, reload: reloadOps } = useOpsBoard();
   const who = session();
   const [spaces] = useState(() => spacesFor(who?.role));
   const [spaceId, setSpaceId] = useState(spaces[0]?.id ?? "engine");
@@ -282,6 +283,8 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
     masterCaution: !!snap?.twin.alerts.master_caution,
   });
   const [proc, setProc] = useState<null | { key: string; legend: string; level: number }>(null);
+  const [switchingTail, setSwitchingTail] = useState<string | null>(null);
+  const [aircraftSwitchError, setAircraftSwitchError] = useState<string | null>(null);
   const [procPhase, setProcPhase] = useState<Record<string, "airborne" | "ground">>({});
   const [procDone, setProcDone] = useState<Record<string, boolean[]>>({});
   const opened = useRef<Set<string>>(new Set());
@@ -297,6 +300,10 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
       setProc({ key: alertKey(w), legend: w.legend, level: w.level });
     }
   }, [active.map(alertKey).join(","), checklists]);
+
+  useEffect(() => {
+    if (switchingTail && board?.active_tail === switchingTail) setSwitchingTail(null);
+  }, [board?.active_tail, switchingTail]);
 
   const find = (legacy: string) => {
     for (const s of spaces) {
@@ -322,8 +329,25 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
 
   const space = spaces.find((s) => s.id === spaceId) ?? spaces[0];
   const view = space.views.find((v) => v.id === viewBy[space.id]) ?? space.views[0];
+  const selectedTail = board?.active_tail ?? snap.twin.metadata.aircraft_id;
+  const selectedAircraft = board?.aircraft.find((a) => a.tail === selectedTail) ?? null;
+  const airborne = isAirborne(snap, selectedAircraft?.status);
+  const canConnectAircraft = can("write:maintenance") || can("review:defects") || can("plan:mission");
+  const aircraftSwitchBlocked = switchingTail !== null || Boolean(board?.busy);
+  const switchAircraft = async (nextTail: string) => {
+    if (!nextTail || nextTail === selectedTail || switchingTail) return;
+    setAircraftSwitchError(null);
+    setSwitchingTail(nextTail);
+    try {
+      await opsPost(`/api/ops/aircraft/${encodeURIComponent(nextTail)}/connect`);
+      reloadOps();
+    } catch (e) {
+      setAircraftSwitchError(e instanceof Error ? e.message : "Could not connect that aircraft.");
+      setSwitchingTail(null);
+    }
+  };
   const ctx: Ctx = {
-    snap, engine, focus, go, canGo: (p) => find(p) !== null,
+    snap, engine, aircraft: selectedAircraft, airborne, focus, go, canGo: (p) => find(p) !== null,
     partFocus,
     // Name the part, then go where the model is. ENGINE is the Parameters
     // view's legacy id, which is what `go` routes on.
@@ -364,10 +388,7 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
     : ["WARM-UP", "RUN-UP", "COOL-DOWN"].includes(so.phase)
       ? (so.holding ? "Warm-up, holding" : words(so.phase))
     : typeof phaseCode === "number" ? PHASE[phaseCode] : "—";
-  const tail = board?.active_tail ?? snap.twin.metadata.aircraft_id;
-  // Which half of a procedure applies: in the air, or engine running on the ground.
-  const airborne = (rep.environmental?.altitude_ft?.value ?? 0) > 100
-    || (typeof phaseCode === "number" && phaseCode >= 3 && phaseCode <= 7 && !["WARM-UP", "RUN-UP", "COOL-DOWN"].includes(so.phase));
+  const tail = selectedTail;
   const run = so.kind === "mission" ? so.label : so.kind === "ground_run" ? "Ground run" : "";
 
   const tasks = board?.tasks ?? [];
@@ -445,11 +466,25 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
       <div className="strip">
         {/* Which aircraft these four numbers belong to, and what it is doing:
             the one piece of context the numbers cannot carry themselves. */}
-        <div className="strip-cell" style={{ width: 280, flex: "0 0 auto" }}
-             title={`${tail} on the ground station${run ? `, ${run}` : ""}: ${phase}`}>
-          <span className="t-label ellipsis">{tail}{run ? ` · ${run}` : ""}</span>
-          <span className="ellipsis" style={{ fontWeight: 700, fontSize: 18 }}>
-            {running ? phase : so.state === "complete" ? "Shut down" : "Parked, engine off"}
+        <div className="strip-cell station-aircraft" style={{ width: 280, flex: "0 1 280px" }}
+             title={`${tail}${selectedAircraft?.engine_name ? ` · ${selectedAircraft.engine_name}` : ""} on the ground station${run ? `, ${run}` : ""}: ${phase}`}>
+          {board?.aircraft.length ? (
+            <select className="station-aircraft-select"
+                    aria-label="Aircraft and engine on the ground station"
+                    title={board.busy ? `Finish the active ${board.busy.kind} before changing aircraft`
+                      : canConnectAircraft ? "Choose an aircraft to connect to the ground station"
+                      : "Prepare your allotted mission to change aircraft"}
+                    value={tail}
+                    disabled={!canConnectAircraft || aircraftSwitchBlocked}
+                    onChange={(ev) => { void switchAircraft(ev.target.value); }}>
+              {board.aircraft.map((a) => (
+                <option key={a.tail} value={a.tail}>{a.tail} · {a.engine_name || a.engine_key}</option>
+              ))}
+            </select>
+          ) : <span className="t-label ellipsis">{tail}</span>}
+          <span className="ellipsis station-aircraft-state" aria-live="polite">
+            {switchingTail ? `Connecting ${switchingTail}…` : aircraftSwitchError
+              ? "Aircraft switch failed" : `${running ? phase : so.state === "complete" ? "Shut down" : "Parked, engine off"}${run ? ` · ${run}` : ""}`}
           </span>
         </div>
         <div className="strip-cell" style={{ flex: 1 }}>
@@ -488,6 +523,11 @@ function Console({ onSignOut }: { onSignOut: () => void }) {
       </div>
       </div>
       </div>
+      {aircraftSwitchError && (
+        <div className="station-switch-error" role="alert">
+          {aircraftSwitchError}
+        </div>
+      )}
 
       {link !== "OK" && (
         /* s7.3: values that are no longer live must not look live (HMI-03). */

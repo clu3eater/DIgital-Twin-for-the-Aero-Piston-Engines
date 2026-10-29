@@ -329,7 +329,11 @@ class OpsStore:
         mission = getattr(snap, "mission", None) or {}
         inputs = mission.get("inputs") or {}
         maint = getattr(snap, "maintenance", None) or {}
-        if health.get("chi") is not None:
+        assessment = health.get("assessment") or (getattr(snap, "display", None) or {}).get("assessment") or {}
+        # A held assessment contains numeric values, but they are the previous
+        # warm, loaded result. Do not refresh its recorded time or overwrite
+        # the aircraft's saved assessment while the engine is cold or idle.
+        if health.get("chi") is not None and assessment.get("state") in (None, "live"):
             h.update({
                 "chi": health.get("chi"), "band": health.get("band"),
                 "subsystems": {k: health.get(k) for k in

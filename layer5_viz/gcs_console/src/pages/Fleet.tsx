@@ -143,7 +143,7 @@ export function FleetPage() {
             <div
               style={{
                 fontFamily: "var(--font-num)",
-                fontSize: 40,
+                fontSize: 32,
                 fontWeight: 700,
                 lineHeight: 1.1,
               }}
@@ -179,7 +179,7 @@ export function FleetPage() {
                 <div
                   style={{
                     fontFamily: "var(--font-num)",
-                    fontSize: 26,
+                    fontSize: 20,
                     fontWeight: 700,
                     color: st.colour,
                   }}
@@ -199,7 +199,7 @@ export function FleetPage() {
             <div
               style={{
                 fontFamily: "var(--font-num)",
-                fontSize: 26,
+                fontSize: 20,
                 fontWeight: 700,
               }}
             >

@@ -190,7 +190,7 @@ export function MissionHome({ snap, focus }: { snap: Snapshot; focus?: Focus | n
     const margins: any[] = d.margins ?? [];
     body = (
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>
+        <div className="mission-metric-grid">
           <Stat label="Altitude" value={rep.environmental?.altitude_ft?.value != null
             ? Math.round(rep.environmental.altitude_ft.value).toLocaleString() : "—"} unit="ft" />
           <Stat label="Airspeed" value={rep.environmental?.airspeed_kmh?.value != null
@@ -248,14 +248,13 @@ export function MissionHome({ snap, focus }: { snap: Snapshot; focus?: Focus | n
                    {open.map((x) => <option key={x.id} value={x.id}>{x.id} · {x.name} · {words(x.status)}</option>)}
                  </select>
                ) : undefined}>
-      <div style={{ display: "grid", gap: 16, gridTemplateColumns: "minmax(0, 1.7fr) minmax(320px, 1fr)",
-                    alignItems: "start", maxWidth: "var(--content-max)" }}>
+      <div className="mission-detail-grid">
         <div style={{ display: "flex", flexDirection: "column", gap: 16, minWidth: 0 }}>
           <div className="card-flat" style={{ padding: "14px 20px" }}>
             <Stepper steps={STEPS} at={stepOf(m.status)} />
           </div>
           <Section>
-            <div className="t-title" style={{ fontSize: 28, marginBottom: 12 }}>{head}</div>
+            <div className="t-title" style={{ marginBottom: 12 }}>{head}</div>
             {body}
             {(primary || secondary) && (
               <div style={{ display: "flex", gap: 12, justifyContent: "flex-end",

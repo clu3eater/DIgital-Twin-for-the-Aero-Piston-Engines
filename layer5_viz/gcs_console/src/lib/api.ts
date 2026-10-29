@@ -382,11 +382,21 @@ export function useLiveState(): {
 }
 
 /** Static engine data: identity, certified limits, alert thresholds. */
-export function useEngineInfo() {
+export function useEngineInfo(engineKey?: string | null) {
   const [info, setInfo] = useState<any>(null);
   useEffect(() => {
-    api("/api/engine").then((r) => r.json()).then(setInfo).catch(() => setInfo(null));
-  }, []);
+    if (!engineKey) return;
+    let current = true;
+    setInfo(null);
+    api("/api/engine")
+      .then((r) => {
+        if (!r.ok) throw new Error("engine limits unavailable");
+        return r.json();
+      })
+      .then((value) => { if (current) setInfo(value); })
+      .catch(() => { if (current) setInfo(null); });
+    return () => { current = false; };
+  }, [engineKey]);
   return info;
 }
 

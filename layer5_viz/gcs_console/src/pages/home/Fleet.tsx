@@ -132,7 +132,7 @@ export function FleetHome({ mode, focus }: { mode: Mode; focus?: Focus | null })
               <div style={{ display: "flex", gap: 16, alignItems: "flex-start", flexWrap: "wrap" }}>
                 <div style={{ flex: 1, minWidth: "min(100%, 260px)" }}>
                   <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
-                    <span className="t-title" style={{ fontSize: 28 }}>{a.tail}</span>
+                    <span className="t-title">{a.tail}</span>
                     <Status level={aircraftLevel(a.status)} text={words(a.status)} size={18} />
                     {a.on_gcs && <span className="app-state">ON GCS</span>}
                   </div>

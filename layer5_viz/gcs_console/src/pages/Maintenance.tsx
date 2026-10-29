@@ -20,8 +20,9 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { Panel } from "../components/Core";
+import { ComparisonChart } from "../components/ComparisonChart";
 import { api, can, type Snapshot } from "../lib/api";
-import { Button, Drawer, Empty, Field, Result, Stat, utc } from "../ui/kit";
+import { Button, Drawer, Empty, Field, Result, utc } from "../ui/kit";
 import { type Level, Status, StatusSymbol } from "../ui/status";
 
 const INDEX_LABEL: Record<string, string> = {
@@ -40,7 +41,7 @@ const INDEX_LABEL: Record<string, string> = {
 };
 
 const pct = (v: number | null | undefined) =>
-  v == null ? "—" : `${(v * 100).toFixed(1)} %`;
+  typeof v !== "number" || !Number.isFinite(v) ? "—" : `${(v * 100).toFixed(1)} %`;
 
 /** Quiet when healthy: a symbol only when an index needs looking at. */
 function healthLevel(v: number | null | undefined): Level | null {
@@ -93,17 +94,17 @@ export function MaintenancePage({ snap }: { snap: Snapshot }) {
   const performed: any[] = [...(cat.performed ?? [])].reverse();
   const pending: any[] = cat.pending ?? [];
   const writer = can("write:maintenance");
+  const systemHealth = ["chi", "thermal", "mechanical", "combustion", "electrical"];
 
   return (
-    <div style={{ display: "grid", gap: "var(--gap)", height: "100%", minHeight: 0,
-                  gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)",
-                  gridTemplateRows: "auto auto minmax(0, 1fr)" }}>
-      <div className="card" style={{ gridColumn: "1 / -1", display: "flex", gap: 32,
-                                     flexWrap: "wrap", alignItems: "flex-end" }}>
-        {["chi", "thermal", "mechanical", "combustion", "electrical"].map((k) => (
-          <Stat key={k} label={INDEX_LABEL[k].replace(" subsystem", "")} value={<Pct v={h[k]} />} />
-        ))}
-        <div style={{ flex: 1 }} />
+    <div className="maintenance-layout">
+      <div className="maintenance-summary card">
+        <ComparisonChart label="Latest assessed health by system"
+          items={systemHealth.map((k) => ({
+            label: INDEX_LABEL[k].replace(" subsystem", ""),
+            value: typeof h[k] === "number" ? h[k] * 100 : null,
+            display: pct(h[k]),
+          }))} />
         <dl className="dl" style={{ gap: "2px 16px" }}>
           {cat.hours_since_oil_change != null && <>
             <dt>Oil changed</dt><dd className="t-num">{Number(cat.hours_since_oil_change).toFixed(1)} h ago</dd></>}
@@ -112,7 +113,7 @@ export function MaintenancePage({ snap }: { snap: Snapshot }) {
         </dl>
       </div>
 
-      <div style={{ gridColumn: "1 / -1" }}>
+      <div className="maintenance-notice">
         <Result msg={notice} />
         {!writer && <Empty>Read only: recording work needs the maintenance role.</Empty>}
       </div>
@@ -191,6 +192,7 @@ export function MaintenancePage({ snap }: { snap: Snapshot }) {
                   Nothing replaced: the engine's condition and trends are unchanged.
                 </div>
               ) : keys.length > 0 && (
+                <div className="table-scroll">
                 <table className="table" style={{ marginTop: 6 }}>
                   <thead>
                     <tr><th>Index</th><th className="num">Before</th>
@@ -216,6 +218,7 @@ export function MaintenancePage({ snap }: { snap: Snapshot }) {
                     })}
                   </tbody>
                 </table>
+                </div>
               )}
               {!nothing && !after && (
                 <div className="t-mute" style={{ marginTop: 6 }}>

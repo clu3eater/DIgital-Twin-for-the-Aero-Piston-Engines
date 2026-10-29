@@ -19,10 +19,12 @@
 import { useState } from "react";
 
 import { type Aircraft, ACTION_NAMES, opsPost, useOpsBoard } from "../../lib/ops";
+import { ComparisonChart } from "../../components/ComparisonChart";
 import { Button, Drawer, Empty, Field, Result, Section, Workspace, utc } from "../../ui/kit";
 import { type Level, Status, StatusSymbol, aircraftLevel, severityLevel, words } from "../../ui/status";
 
-const pct = (v: number | null | undefined) => (v == null ? "—" : `${(v * 100).toFixed(1)} %`);
+const pct = (v: number | null | undefined) =>
+  typeof v !== "number" || !Number.isFinite(v) ? "—" : `${(v * 100).toFixed(1)} %`;
 
 /** Health is quiet until it is not: no symbol at all when it is fine. */
 function healthLevel(v: number | null | undefined): Level | null {
@@ -122,8 +124,16 @@ export function ReviewHome() {
         {tab === "engines" && (
           <Section title="Engines across the squadron"
                    right={<span className="t-mute">Health is the twin's last judgement, warm and loaded</span>}>
-            <div style={{ overflowX: "auto" }}>
-              <table className="table">
+            <div className="review-health-chart">
+              <ComparisonChart label="Last recorded overall health by aircraft"
+                items={board.aircraft.map((a) => ({
+                  label: a.tail,
+                  value: typeof a.health?.chi === "number" ? a.health.chi * 100 : null,
+                  display: pct(a.health?.chi),
+                }))} />
+            </div>
+            <div className="review-engine-table-wrap" style={{ overflowX: "auto" }}>
+              <table className="table review-engine-table">
                 <thead>
                   <tr>
                     <th>Aircraft</th><th>Engine</th><th>Status</th>
@@ -139,19 +149,19 @@ export function ReviewHome() {
                     const s = h.subsystems ?? {};
                     return (
                       <tr key={a.tail}>
-                        <td><b>{a.tail}</b></td>
-                        <td>{a.engine_key}{!a.engine_validated && <span className="t-mute"> · unvalidated</span>}</td>
-                        <td><Status level={aircraftLevel(a.status)} text={words(a.status)} bold={false} /></td>
-                        <td className="num" title={h.assessed_utc ? `assessed ${utc(h.assessed_utc)}` : "never assessed on this station"}>
+                        <td data-label="Aircraft"><b>{a.tail}</b></td>
+                        <td data-label="Engine">{a.engine_key}{!a.engine_validated && <span className="t-mute"> · unvalidated</span>}</td>
+                        <td data-label="Status"><Status level={aircraftLevel(a.status)} text={words(a.status)} bold={false} /></td>
+                        <td data-label="Health" className="num" title={h.assessed_utc ? `assessed ${utc(h.assessed_utc)}` : "never assessed on this station"}>
                           <Health v={h.chi} /></td>
                         {["thermal", "mechanical", "combustion", "electrical"].map((k) => (
-                          <td key={k} className="num"><Health v={s[k]} /></td>
+                          <td key={k} data-label={words(k)} className="num"><Health v={s[k]} /></td>
                         ))}
-                        <td className="num">{h.engine_hours != null ? Number(h.engine_hours).toFixed(1) : "—"}</td>
-                        <td className="num">{h.hours_since_inspection != null
+                        <td data-label="Engine hours" className="num">{h.engine_hours != null ? Number(h.engine_hours).toFixed(1) : "—"}</td>
+                        <td data-label="To inspection" className="num">{h.hours_since_inspection != null
                           ? `${Math.max(0, board.inspection_interval_h - h.hours_since_inspection).toFixed(1)} h` : "—"}</td>
-                        <td className="num">{h.tbo_remaining_hours != null ? `${Math.round(h.tbo_remaining_hours)} h` : "—"}</td>
-                        <td style={{ textAlign: "right" }}>
+                        <td data-label="TBO remaining" className="num">{h.tbo_remaining_hours != null ? `${Math.round(h.tbo_remaining_hours)} h` : "—"}</td>
+                        <td data-label="Actions" style={{ textAlign: "right" }}>
                           <Button kind="quiet" onClick={() => { setMsg(null); setLimitsFor(a); }}>Limits</Button>
                         </td>
                       </tr>

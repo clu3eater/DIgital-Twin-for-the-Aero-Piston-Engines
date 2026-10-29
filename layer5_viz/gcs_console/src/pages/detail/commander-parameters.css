@@ -4,9 +4,9 @@
 .parameter-model-card section { margin: 0; }
 .parameter-model-card section > header { flex-wrap: wrap; }
 .parameter-model-hint { margin-bottom: 12px; line-height: 1.5; }
-.commander-engine-view { height: clamp(420px, 65vh, 760px); min-width: 0; --engine-part-top: 56px; --engine-part-height: calc(100% - 64px); }
+.commander-engine-view { width: 100%; aspect-ratio: 1.35; min-height: 300px; max-height: 70vh; min-width: 0; --engine-part-top: 56px; --engine-part-height: calc(100% - 64px); }
 .model-expanded .parameter-model-card { grid-column: 1 / -1; position: relative; }
-.model-expanded .commander-engine-view { height: max(360px, 72vh); }
+.model-expanded .commander-engine-view { max-height: 78vh; }
 .model-expanded .parameter-data-column { grid-column: 1 / -1; }
 .parameter-data-column { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .parameter-data-column > section { margin: 0; }
@@ -25,11 +25,10 @@
 @container (max-width: 1100px) {
   .commander-parameter-grid { grid-template-columns: minmax(0, 1fr); }
   .parameter-model-card { position: relative; }
-  .commander-engine-view { height: 480px; }
 }
 @container (max-width: 600px) {
   .commander-cylinder-grid, .parameter-technical-grid { grid-template-columns: minmax(0, 1fr); }
-  .commander-engine-view { height: 380px; }
+  .commander-engine-view { min-height: 260px; max-height: 66vh; }
 }
 @media (max-width: 900px), (max-height: 700px) {
   .commander-parameters { overflow: visible; flex: 1 0 auto; }

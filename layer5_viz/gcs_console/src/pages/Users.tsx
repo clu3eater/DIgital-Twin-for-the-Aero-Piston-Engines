@@ -11,6 +11,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 
 import { Panel } from "../components/Core";
+import { ComparisonChart } from "../components/ComparisonChart";
 import { api, session } from "../lib/api";
 import { Button, Drawer, Field } from "../ui/kit";
 
@@ -91,10 +92,15 @@ export function UsersPage() {
 
   if (error) return <Panel title="Accounts"><div style={{ color: "var(--alert-caut)" }}>{error}</div></Panel>;
   if (!data) return <Panel title="Accounts"><div style={{ color: "var(--ink-dim)" }}>ACQUIRING</div></Panel>;
+  const roleChart = data.roles.map((role: string) => {
+    const count = data.users.filter((u: any) => u.role === role).length;
+    return { label: role.replace("ROLE_", ""), value: data.users.length
+      ? (count / data.users.length) * 100 : 0,
+      display: `${count} (${data.users.length ? Math.round((count / data.users.length) * 100) : 0}%)` };
+  });
 
   return (
-    <div style={{ display: "grid", gap: "var(--gap)", height: "100%", minHeight: 0,
-                  gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr)" }}>
+    <div className="role-admin-layout">
       <Panel title="Accounts" grow>
         {msg && (
           <div role="status" style={{
@@ -103,7 +109,8 @@ export function UsersPage() {
             color: msg.ok ? "var(--state-normal)" : "var(--alert-warn)",
           }}>{msg.text}</div>
         )}
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 16 }}>
+        <div className="user-table-wrap table-scroll">
+        <table className="user-table" style={{ width: "100%", borderCollapse: "collapse", fontSize: 16 }}>
           <thead>
             <tr style={{ color: "var(--ink-dim)", textAlign: "left" }}>
               <th style={{ padding: "6px 8px" }}>User</th>
@@ -115,8 +122,8 @@ export function UsersPage() {
           <tbody>
             {data.users.map((u: any) => (
               <tr key={u.username} style={{ borderTop: "1px solid var(--line)" }}>
-                <td style={{ padding: "8px" }}>{u.username}{u.username === me ? " (you)" : ""}</td>
-                <td style={{ padding: "8px" }}>
+                <td data-label="User" style={{ padding: "8px" }}>{u.username}{u.username === me ? " (you)" : ""}</td>
+                <td data-label="Role" style={{ padding: "8px" }}>
                   <select value={u.role} disabled={u.username === me}
                           onChange={(e) => change(u.username, { role: e.target.value },
                                                   `role set to ${e.target.value.replace("ROLE_", "")}`)}
@@ -126,11 +133,12 @@ export function UsersPage() {
                     ))}
                   </select>
                 </td>
-                <td style={{ padding: "8px",
+                <td data-label="State" style={{ padding: "8px",
                              color: u.disabled ? "var(--alert-warn)" : "var(--ink-dim)" }}>
                   {u.disabled ? "DISABLED" : u.must_change ? "must change password" : "active"}
                 </td>
-                <td style={{ padding: "8px", display: "flex", gap: 6, flexWrap: "wrap" }}>
+                <td data-label="Actions" style={{ padding: "8px" }}>
+                  <div className="user-table-actions">
                   {u.username !== me && (
                     <button style={BTN} onClick={() => change(
                       u.username, { disabled: !u.disabled }, u.disabled ? "enabled" : "disabled")}>
@@ -140,11 +148,13 @@ export function UsersPage() {
                   <button style={BTN} onClick={() => { setResetFor(u.username); setPw(""); }}>
                     RESET PASSWORD
                   </button>
+                  </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       </Panel>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--gap)", minHeight: 0 }}>
@@ -169,6 +179,7 @@ export function UsersPage() {
           </div>
         </Panel>
         <Panel title="What each role does" grow>
+          <ComparisonChart label="Accounts by role" items={roleChart} tone="neutral" />
           {Object.entries(ROLE_DUTY).map(([r, d]) => (
             <div key={r} style={{ marginBottom: 10, fontSize: 16 }}>
               <b>{r.replace("ROLE_", "")}</b>

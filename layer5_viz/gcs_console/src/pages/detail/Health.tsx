@@ -15,14 +15,15 @@
  */
 
 import { useState } from "react";
-import { AssessmentNote, Trend } from "../../components/Core";
+import { Trend } from "../../components/Core";
 import { type Snapshot } from "../../lib/api";
-import { Button, Empty, Section, Stat } from "../../ui/kit";
+import { type Aircraft } from "../../lib/ops";
+import { Button, Empty, Section, Stat, utc } from "../../ui/kit";
 import { EngineView } from "../../ui/EngineView";
 import { HealthSummary } from "./HealthSummary";
-import { Status, bandLevel, healthLevel, words } from "../../ui/status";
+import { Status, healthLevel, words } from "../../ui/status";
 import { useDamped, useDampedRecord } from "../../lib/damp";
-import { BandScale, HealthIndices, SystemHealth } from "./HealthIndices";
+import { HealthIndices } from "./HealthIndices";
 import { CompareToAsNew, Figure, NoTrace } from "./HealthFigures";
 import { SohScale } from "./SohScale";
 
@@ -67,9 +68,9 @@ function useHeldBattery(snap: Snapshot): Snapshot {
   } as Snapshot;
 }
 
-export function HealthPage({ snap: rawSnap, limits, onFocusPart, commander = false }: {
+export function HealthPage({ snap: rawSnap, limits, aircraft, onFocusPart }: {
   snap: Snapshot; limits: any;
-  commander?: boolean;
+  aircraft: Aircraft | null;
   /** Ask for an engine component on the 3D model, which lives on the
    *  Parameters view. Provided by the shell, which also does the move. */
   onFocusPart?: (componentId: string) => void;
@@ -77,7 +78,14 @@ export function HealthPage({ snap: rawSnap, limits, onFocusPart, commander = fal
   const [expanded, setExpanded] = useState(false);
   const snap = useHeldBattery(rawSnap);
   const rawH = snap.health as any;
-  const rawChi = typeof rawH.chi === "number" ? (rawH.chi as number) : null;
+  const assessment = snap.display?.assessment ?? rawH.assessment ?? {};
+  const savedHealth: any = aircraft?.health ?? {};
+  const hasCurrentAssessment = ["live", "held"].includes(assessment.state)
+    && typeof rawH.chi === "number" && Number.isFinite(rawH.chi);
+  const selectedHealth: any = hasCurrentAssessment ? rawH
+    : { ...savedHealth, ...(savedHealth.subsystems ?? {}) };
+  const recordedAt = savedHealth.assessed_utc ? utc(savedHealth.assessed_utc) : null;
+  const rawChi = typeof selectedHealth.chi === "number" ? selectedHealth.chi : null;
   const band = rawChi == null ? undefined : limits?.chi_bands?.find((b: any) => rawChi >= b.min);
   /* THE HEADLINE NUMBER, HELD STILL.
    *
@@ -103,17 +111,21 @@ export function HealthPage({ snap: rawSnap, limits, onFocusPart, commander = fal
    * one number, passed to both. The level word (healthy / caution / warning) is
    * the snap key, so a subsystem changing state is shown at once. */
   const dSub = useDampedRecord({
-    thermal: { value: typeof rawH.thermal === "number" ? rawH.thermal : null,
-               deadband: 0.002, band: healthLevel(rawH.thermal) ?? "ok" },
-    mechanical: { value: typeof rawH.mechanical === "number" ? rawH.mechanical : null,
-                  deadband: 0.002, band: healthLevel(rawH.mechanical) ?? "ok" },
-    electrical: { value: typeof rawH.electrical === "number" ? rawH.electrical : null,
-                  deadband: 0.002, band: healthLevel(rawH.electrical) ?? "ok" },
-    combustion: { value: typeof rawH.combustion === "number" ? rawH.combustion : null,
-                  deadband: 0.002, band: healthLevel(rawH.combustion) ?? "ok" },
+    thermal: { value: typeof selectedHealth.thermal === "number" ? selectedHealth.thermal : null,
+               deadband: 0.002, band: healthLevel(selectedHealth.thermal) ?? "ok" },
+    mechanical: { value: typeof selectedHealth.mechanical === "number" ? selectedHealth.mechanical : null,
+                  deadband: 0.002, band: healthLevel(selectedHealth.mechanical) ?? "ok" },
+    electrical: { value: typeof selectedHealth.electrical === "number" ? selectedHealth.electrical : null,
+                  deadband: 0.002, band: healthLevel(selectedHealth.electrical) ?? "ok" },
+    combustion: { value: typeof selectedHealth.combustion === "number" ? selectedHealth.combustion : null,
+                  deadband: 0.002, band: healthLevel(selectedHealth.combustion) ?? "ok" },
   });
   const h: any = {
-    ...rawH,
+    ...selectedHealth,
+    assessment: hasCurrentAssessment ? assessment : rawChi != null ? {
+      state: "held", age_s: null,
+      reason: `Last warm, loaded assessment${recordedAt ? ` recorded ${recordedAt}` : "; time unavailable"}.`,
+    } : assessment,
     ...(dSub.thermal != null ? { thermal: dSub.thermal } : {}),
     ...(dSub.mechanical != null ? { mechanical: dSub.mechanical } : {}),
     ...(dSub.electrical != null ? { electrical: dSub.electrical } : {}),
@@ -144,72 +156,23 @@ export function HealthPage({ snap: rawSnap, limits, onFocusPart, commander = fal
      * -- the 1480 px cap was throwing away 584 px of width while the content
      * stopped 314 px short of the bottom: about half the work area empty. The
      * cap goes; the token stays exactly as it is for everyone else. */
-    <EngineView enabled={commander} title="Engine health" description="Condition, system health and recorded trend.">
-    <div style={commander ? { minWidth: 0 } : { height: "100%", overflow: "auto", paddingRight: 4 }}>
+    <EngineView title="Engine health" description="Condition, system health and recorded trend.">
+    <div className="health-page" style={{ minWidth: 0 }}>
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-3)" }}>
-        {commander ? <HealthSummary chi={chi} h={h} instruction={instruction} /> : <Section>
-          {chi == null ? (
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <Status level="standby" text="Not assessed yet" size={18} />
-              <div className="t-dim">
-                The engine's condition is judged only when it is warm, loaded and steady.
-                It has not been since this station started.
-              </div>
-              <AssessmentNote a={h.assessment} />
-            </div>
-          ) : (
-            /* THE VERDICT AS AN INSTRUMENT, NOT A PARAGRAPH.
-               The number, the scale it sits on, and what the number is made
-               of -- read left to right in the order the question is asked:
-               how healthy, how close to the next band, and what is costing it. */
-            <div style={{ display: "grid", gap: "var(--space-5)", alignItems: "start",
-                          gridTemplateColumns: "minmax(230px, auto) minmax(260px, 1.1fr) minmax(260px, 1fr)" }}>
-              <div>
-                <div className="t-label">Engine health</div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginTop: 2 }}>
-                  <span style={{ fontFamily: "var(--font-num)", fontSize: 64, fontWeight: 600,
-                                 lineHeight: 1, letterSpacing: "-0.02em" }}>
-                    {(chi * 100).toFixed(1)}
-                  </span>
-                  <span className="t-dim" style={{ fontSize: 20 }}>%</span>
-                </div>
-                <div style={{ marginTop: 10 }}>
-                  <Status level={bandLevel(h.band) === "normal" ? "normal" : bandLevel(h.band)}
-                          text={words(h.band)} size={20} />
-                </div>
-                {instruction && (
-                  <div style={{ marginTop: 8, fontSize: 18 }}>{instruction}</div>
-                )}
-                <div style={{ marginTop: 8 }}><AssessmentNote a={h.assessment} /></div>
-              </div>
-
-              <div>
-                <div className="t-label" style={{ marginBottom: 8 }}>
-                  Against the bands
-                </div>
-                <BandScale chi={chi} bands={limits?.chi_bands ?? null}
-                           level={bandLevel(h.band) === "warning" ? "warning"
-                                : bandLevel(h.band) === "caution" ? "caution" : "normal"} />
-              </div>
-
-              <div>
-                <div className="t-label" style={{ marginBottom: 8 }}>
-                  Health by system
-                </div>
-                <SystemHealth h={h} weights={limits?.composite_weights ?? null} />
-              </div>
-            </div>
-          )}
-        </Section>}
+        <HealthSummary chi={chi} h={h} instruction={instruction} />
+        {assessment.state !== "live" && chi != null && <div className="t-dim">
+          Last warm, loaded assessment · {recordedAt ?? "recording time unavailable"}
+        </div>}
 
         {/* BAND 2 -- the four subsystems, across the full width.
             Each one carries the measurement its score was made from, which is
             what turns the rest of the screen from empty into evidence. They
             fall to 2x2 on a narrower station without anything being told to. */}
-        <Section title="What sets this score" right={commander && <Button kind="quiet" onClick={() => setExpanded(v => !v)}
+        <Section title="What sets this score" right={<Button kind="quiet" onClick={() => setExpanded(v => !v)}
           ariaExpanded={expanded} ariaControls="health-score-details">{expanded ? "View less" : "View more"} {expanded ? "−" : "+"}</Button>}>
-          {commander && !expanded && <div className="t-dim">View the measurements, score weights and supporting evidence.</div>}
-          {(!commander || expanded) && <div id="health-score-details">{chi == null ? <Empty>Shown once the engine has been assessed.</Empty>
+          {!expanded && <div className="t-dim">View the measurements, score weights and supporting evidence.</div>}
+          {expanded && <div id="health-score-details">{chi == null ? <Empty>Shown once the engine has been assessed.</Empty>
+            : !hasCurrentAssessment ? <Empty>The saved record includes the composite and subsystem scores. Per-channel evidence is available during the current engine session.</Empty>
             : <HealthIndices h={h} snap={snap} limits={limits}
                              onFocusPart={onFocusPart} />}</div>}
         </Section>
@@ -230,12 +193,12 @@ export function HealthPage({ snap: rawSnap, limits, onFocusPart, commander = fal
                 states a flat series in words and draws no chart at all. */}
             {chi != null && (
               <div style={{ marginBottom: "var(--space-3)" }}>
-                <Trend series={commander ? snap.history.chi.map(v => typeof v === "number" && Number.isFinite(v) ? v * 100 : null) : snap.history.chi}
-                       unit={commander ? "%" : undefined} label="Health, this session"
+                <Trend series={snap.history.chi.map(v => typeof v === "number" && Number.isFinite(v) ? v * 100 : null)}
+                       unit="%" label="Health, this session"
                        height={150} colour="var(--ink-dim)" />
               </div>
             )}
-            {(!commander || expanded) && <dl className="dl">
+            {expanded && <dl className="dl">
               <dt>Degradation onset</dt>
               <dd className="t-num">{snap.trend.onset_hours != null
                 ? `${(snap.trend.onset_hours as number).toFixed(2)} engine h` : "Not detected"}</dd>
@@ -245,10 +208,10 @@ export function HealthPage({ snap: rawSnap, limits, onFocusPart, commander = fal
               <dd className="t-num">{typeof snap.trend.chi_ema === "number" && chi != null
                 ? `${((snap.trend.chi_ema as number) * 100).toFixed(1)} %` : "—"}</dd>
             </dl>}
-            {commander && !expanded && <p className="t-dim">Health recorded during this session. A held assessment reflects the last warm, loaded engine run.</p>}
+            {!expanded && <p className="t-dim">A held assessment reflects the last warm, loaded engine run.</p>}
           </Section>
-          {(!commander || expanded) && <Efficiency snap={snap} />}
-          {(!commander || expanded) && <Battery snap={snap} />}
+          {expanded && <Efficiency snap={snap} />}
+          {expanded && <Battery snap={snap} />}
         </div>
       </div>
     </div>

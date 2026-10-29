@@ -65,9 +65,9 @@ function m(snap: Snapshot, path: string): Measurement | undefined {
 /* 1. ENGINE                                                                 */
 /* ------------------------------------------------------------------------ */
 
-export function EnginePage({ snap, limits, partFocus, commander = false }: {
+export function EnginePage({ snap, limits, partFocus, unifiedLayout = true }: {
   snap: Snapshot; limits: any;
-  commander?: boolean;
+  unifiedLayout?: boolean;
   /** A component the operator asked for from another view -- today the
    *  Health page's cylinder balance. Carried by the shell. */
   partFocus?: { componentId: string; n: number } | null;
@@ -110,7 +110,7 @@ export function EnginePage({ snap, limits, partFocus, commander = false }: {
     value: v ?? null, state: v == null ? "MISSING" : "VALID", age_s: null, reason: "",
   } as any);
 
-  if (commander) return <CommanderParameters snap={snap} limits={limits} partFocus={partFocus} />;
+  if (unifiedLayout) return <CommanderParameters snap={snap} limits={limits} partFocus={partFocus} />;
 
   return (
     /* ONE SCREEN, THREE COLUMNS.
@@ -123,9 +123,7 @@ export function EnginePage({ snap, limits, partFocus, commander = false }: {
        and the cylinder bars (the same eight numbers, twice) are one table;
        the ten secondary readings share one panel; the model comparison keeps
        its chart and its differences together. */
-    <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr 1fr",
-                  gridTemplateRows: "minmax(0, 1fr) minmax(0, 1fr)",
-                  gap: "var(--gap)", height: "100%", minHeight: 0 }}>
+    <div className="engine-telemetry-grid">
       {/* THE ENGINE, WITH THE DETECTED FAULT ON THE PART.
           Driven by the network's fault probabilities, not by the simulator's
           injected truth: a fault the twin has not found is not lit here. The
@@ -133,7 +131,7 @@ export function EnginePage({ snap, limits, partFocus, commander = false }: {
           click reports the part the operator actually pointed at. RPM, CHT
           max, EGT max and OIL PRESS are in Zone B above, on every page, and
           are not repeated here. */}
-      <div style={{ gridRow: "1 / span 2", display: "flex", minHeight: 0, minWidth: 0 }}>
+      <div className="engine-telemetry-visual">
         <Panel grow title="Engine — detected faults on the part"
                right={<span style={{ fontSize: 16, color: "var(--ink-dim)" }}>
                  {picked ? picked.replace(/^ROTAX_915IS_/, "").replace(/_/g, " ")

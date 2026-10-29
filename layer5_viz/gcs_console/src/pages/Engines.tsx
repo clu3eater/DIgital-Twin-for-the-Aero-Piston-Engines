@@ -113,8 +113,7 @@ export function EnginesPage() {
   if (!data) return <Panel title="Engines"><div style={{ color: "var(--ink-dim)" }}>ACQUIRING</div></Panel>;
 
   return (
-    <div style={{ display: "grid", gap: "var(--gap)", height: "100%", minHeight: 0,
-                  gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)" }}>
+    <div className="engine-definitions-layout">
       <Panel title="Engine definitions" grow>
         {data.engines.map((e: any) => {
           const running = e.key === data.running;

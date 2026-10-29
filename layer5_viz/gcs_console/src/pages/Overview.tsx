@@ -35,16 +35,16 @@
  * keep reading the raw values, where the noise is data.
  */
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
-import { AssessmentNote, Panel, Trend } from "../components/Core";
-import { ArcGauge, IndicatorBar, ParamTile, StatRow } from "../components/Widgets";
+import { Trend } from "../components/Core";
+import { ArcGauge, StatRow } from "../components/Widgets";
 import { can, levelColour, levelName, type Snapshot } from "../lib/api";
+import { type Aircraft } from "../lib/ops";
 
-import { Button, Section } from "../ui/kit";
+import { Button, Section, utc } from "../ui/kit";
 import { INK, bandLevel, healthLevel } from "../ui/status";
 import { EngineView, EngineIcon, EngineMetricCard } from "../ui/EngineView";
-const CommanderStyle = createContext(false);
 
 const VERDICT_COLOUR: Record<string, string> = {
   GO: "var(--state-normal)",
@@ -63,33 +63,12 @@ function Card(props: {
   minHeight?: number;
   bodyStyle?: React.CSSProperties;
 }) {
-  const commander = useContext(CommanderStyle);
   if (!can(props.scope)) return null;
-  if (commander) return <Section style={{height: "100%", boxSizing: "border-box"}}
+  return <Section style={{height: "100%", boxSizing: "border-box"}}
     title={<span className="engine-section-title"><EngineIcon name={props.title.includes("health") ? "health" : props.title.includes("parameters") ? "systems" : props.title.includes("trend") ? "wave" : "timing"} />{props.title}</span>}
     right={props.onOpen && <Button kind="quiet" onClick={props.onOpen}>{props.openLabel ?? (props.title === "Real-time parameters" ? "View parameters" : props.title.includes("health") ? "View health" : "View more")} →</Button>}>
-      <div className="engine-card-body">{props.children}</div>
+      <div className="engine-card-body" style={props.bodyStyle}>{props.children}</div>
     </Section>;
-
-  return (
-    <div style={{ display: "flex", minHeight: 0, flex: 1 }}>
-      <Panel
-        grow
-        title={props.title}
-        bodyStyle={props.bodyStyle}
-        right={
-          props.onOpen && (
-            <button className="btn btn-quiet" onClick={props.onOpen}
-                    style={{ minHeight: 36 }}>
-              {props.openLabel ?? "Details"} →
-            </button>
-          )
-        }
-      >
-        {props.children}
-      </Panel>
-    </div>
-  );
 }
 
 function useMediaQuery(q: string): boolean {
@@ -109,60 +88,56 @@ export function OverviewPage({
   snap,
   go,
   canGo,
-  limits,
-  commander = false,
+  aircraft,
+  airborne,
 }: {
   snap: Snapshot;
-  commander?: boolean;
+  aircraft: Aircraft | null;
+  airborne: boolean;
   go: (page: string) => void;
   /* Whether this role has the page a card drills into. A card whose
      detail the role cannot open shows no button, rather than one that
      does nothing. */
   canGo?: (page: string) => boolean;
-  /* /api/engine: the limits the rule engine alerts on (HMI-02). */
-  limits?: any;
 }) {
   const open = (p: string) => (canGo ? canGo(p) : true) ? () => go(p) : undefined;
   const r: any = snap.twin?.reported ?? {};
   const rows: any[] = snap.twin?.alerts?.active ?? [];
-  const fusion: any = snap.fusion ?? {};
   const rul: any = snap.rul ?? {};
   const surv: any = (snap as any).survival ?? {};
   const mission: any = snap.mission ?? {};
   const maint: any = snap.maintenance ?? {};
   const health: any = snap.health ?? {};
   const d: any = (snap as any).display ?? {};
+  const assessment = d.assessment ?? health.assessment ?? {};
+  const hasCurrentAssessment = ["live", "held"].includes(assessment.state)
+    && typeof health.chi === "number" && Number.isFinite(health.chi);
+  const savedHealth: any = aircraft?.health ?? {};
+  const shownHealth: any = hasCurrentAssessment ? health : savedHealth;
+  const chi = hasCurrentAssessment
+    ? (typeof d.chi === "number" && Number.isFinite(d.chi) ? d.chi : health.chi)
+    : (typeof savedHealth.chi === "number" && Number.isFinite(savedHealth.chi) ? savedHealth.chi : null);
+  const band = hasCurrentAssessment ? (d.band ?? health.band) : savedHealth.band;
+  const subsystems: any = shownHealth.subsystems ?? shownHealth;
+  const assessedUtc = savedHealth.assessed_utc ?? null;
+  const healthProvenance = assessment.state === "live" && hasCurrentAssessment
+    ? (airborne ? "Live warm, loaded assessment" : "Live assessment during a ground run")
+    : chi != null
+      ? `Last warm, loaded assessment${assessedUtc ? ` · ${utc(assessedUtc)}` : " · time unavailable"}`
+      : "No qualifying assessment recorded yet";
   const forecasts: any[] = (Array.isArray((snap as any).fault_forecast) ? (snap as any).fault_forecast : [])
     .filter((f: any) => f && f.reportable);
 
-  const level: number = fusion.level ?? 1;
-  const healthy = level <= 1 && rows.length === 0;
-  const gaugeColour = healthy ? "var(--state-normal)" : levelColour(level);
   const v = (m: any) => (m && m.state === "VALID" ? m.value : null);
-  // The served threshold table. `snap.twin.limits` does not exist, so every
-  // tile's limit was undefined and OVER LIMIT could never appear (HMI-02).
-  const lim: any = limits?.parameters ?? {};
   // Zone D's alert rail is hidden below 1500 px (theme/tokens.css); only then
   // does the overview carry its own alert card.
   const railHidden = useMediaQuery("(max-width: 1500px)");
 
   return (
-    /* The dashboard fits the screen it is on.
-       Three rows of cards with a 272 px floor each came to more than the 824 px
-       a 1080-line display leaves, so the bottom row sat below the fold --
-       on the one page whose whole job is to be taken in at a glance.
-       Rows share the height now; a card that cannot fit scrolls its own body
-       and shows the affordance Panel already provides. */
-    /* ONE GRID, SIZED TO THE CARDS THIS ROLE CAN SEE.
-       Three fixed rows each laid out their own cards with auto-fit, so a row
-       of four on a work area that holds three wrapped its fourth card into a
-       new line and every card in that row was squeezed to a sliver behind a
-       MORE BELOW strip -- subsystem health showed one bar of four. Now every
-       visible card is an item of one three-column grid and the rows divide
-       the height between them: six cards for an operator (3 x 2), nine for
-       maintenance and command (3 x 3). */
-    <CommanderStyle.Provider value={commander}>
-    <EngineView enabled={commander} title="Engine overview" description="Condition, key readings and mission readiness.">
+    /* One shared, auto-height dashboard grid for every role. The columns
+       reflow to the available work area and the workspace handles vertical
+       overflow, so cards keep their full content instead of clipping it. */
+    <EngineView title="Engine overview" description={`Condition and live engine readings · ${airborne ? "in flight" : "on the ground"}`}>
     <div className="overview-dashboard">
         {/* ---- engine health overview ---------------------------------- */}
         <Card scope="read:health" title="Engine health"
@@ -171,24 +146,30 @@ export function OverviewPage({
             display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap",
           }}>
             <ArcGauge
-              value={withheld(snap.health) ? null : (d.chi ?? null)}
-              label={commander ? "health / 100" : "/ 100"}
-              caption={commander ? d.band : fusion.level_name ?? levelName(level)}
-              size={commander ? 200 : undefined}
-              colour={commander ? INK[bandLevel(d.band)] : gaugeColour}
+              value={chi}
+              label="health / 100"
+              caption={band ?? ""}
+              size={200}
+              colour={INK[bandLevel(band)]}
             />
             <div style={{ flex: 1, minWidth: 190 }}>
-              <StatRow label="Condition" value={d.band ?? "———"} />
-              <AssessmentNote a={d.assessment} />
-              <StatRow
+              <StatRow label="Condition" value={chi == null ? "Not assessed" : (band ?? "Assessed")} />
+              <div className="t-dim" aria-live="polite">{healthProvenance}</div>
+              {chi == null && <div className="t-mute" style={{ marginTop: 8 }}>
+                Health is assessed only when the engine is warm, loaded and steady. A parked engine keeps its last recorded assessment.
+              </div>}
+              {chi != null && assessment.state !== "live" && <div className="t-mute" style={{ marginTop: 8 }}>
+                {airborne ? "The twin is holding the last assessed condition while this flight continues." : "No new health score is inferred from cold, idle readings."}
+              </div>}
+              {hasCurrentAssessment && <StatRow
                 label="Trend"
                 value={d.chi_direction === "falling" ? "DECLINING"
                   : d.chi_direction === "rising" ? "IMPROVING"
                     : d.chi_direction === "steady" ? "STEADY" : "———"}
                 colour={d.chi_direction === "falling"
                   ? "var(--alert-caut)" : undefined}
-              />
-              {can("read:prognostics") && (
+              />}
+              {hasCurrentAssessment && can("read:prognostics") && (
                 <StatRow
                   label="Life remaining"
                   value={d.rul_hours == null ? "not yet"
@@ -198,32 +179,36 @@ export function OverviewPage({
                       : `${d.rul_hours} h`}
                 />
               )}
-              <StatRow
+              {hasCurrentAssessment && <StatRow
                 label="Extra fuel burn"
                 value={d.bsfc_deterioration_pct == null ? "———"
                   : `${d.bsfc_deterioration_pct > 0 ? "+" : ""}${d.bsfc_deterioration_pct}%`}
-              />
+              />}
               {/* The instruction, last and unmissable: it is the only line
                   here that tells the operator to DO something. */}
               <div style={{
                 marginTop: 12, fontSize: 17, fontWeight: 700, lineHeight: 1.4,
               }}>
-                {d.instruction ?? "No action required."}
+                {hasCurrentAssessment ? (d.instruction ?? "Review the condition and alerts.") : chi == null
+                  ? airborne ? "Health will appear once the twin records a warm, loaded assessment."
+                    : "Run the engine warm and under load to record condition."
+                  : airborne ? "The current flight is using the last recorded engine condition."
+                    : "Use this recorded condition for ground planning."}
               </div>
             </div>
           </div>
         </Card>
 
         {/* ---- real-time parameters ------------------------------------ */}
-        <Card scope="read:telemetry" title="Real-time parameters"
-              onOpen={open("ENGINE")} minHeight={272}
+        <Card scope="read:telemetry" title={`Current engine readings · ${airborne ? "in flight" : "on the ground"}`}
+              onOpen={open("ENGINE")} openLabel="View parameters" minHeight={272}
               bodyStyle={{ overflow: "hidden", padding: 8 }}>
           {/* THE CHANNELS THE TOP BAR DOES NOT CARRY. This card used to lead
               with RPM, CHT, EGT and oil pressure -- the four readouts already
               fixed in Zone B above it -- and ran to seven tiles in three rows
               in a card with room for two, so the last row hid behind MORE
               BELOW. Six channels, three by two, none of them shown twice. */}
-          {commander ? <div className="engine-overview-metrics">
+          <div className="engine-overview-metrics">
             {[
               {title:"Coolant",node:r.coolant_temperature,unit:"°C",icon:"temperature" as const,digits:1},
               {title:"Oil temperature",node:r.oil_temperature,unit:"°C",icon:"temperature" as const,digits:1},
@@ -238,29 +223,7 @@ export function OverviewPage({
                 {metric.node?.state && metric.node.state !== "VALID" && <span className="t-mute">{metric.node.state}</span>}
               </EngineMetricCard>;
             })}
-          </div> : <div style={{
-            display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-            gap: 6,
-          }}>
-            {/* The 915 iS heads are liquid-cooled and coolant temperature is
-                a certified limit (TCDS) -- it was missing here (HMI-02). */}
-            <ParamTile label="COOLANT" value={v(r.coolant_temperature)} unit="°C"
-                       digits={1}
-                       series={snap.history?.coolant_temperature ?? snap.history?.coolant}
-                       limit={lim?.coolant_temperature?.critical_max} compact />
-            <ParamTile label="OIL TEMP" value={v(r.oil_temperature)} unit="°C"
-                       digits={1} series={snap.history?.oil_temperature}
-                       limit={lim?.oil_temperature?.critical_max} compact />
-            <ParamTile label="FUEL FLOW" value={v(r.fuel_flow)} unit="L/h"
-                       digits={1} series={snap.history?.fuel_flow} compact />
-            <ParamTile label="MANIFOLD" value={v(r.manifold_pressure)} unit="bar"
-                       digits={2} series={snap.history?.manifold_pressure} compact />
-            <ParamTile label="VIBRATION" value={r.vibration?.rms_total ?? null}
-                       unit="m/s²" digits={2}
-                       series={snap.history?.vibration_rms_total} compact />
-            <ParamTile label="BUS VOLTS" value={v(r.electrical?.bus_voltage)} unit="V"
-                       digits={1} compact />
-          </div>}
+          </div>
         </Card>
 
         {/* ---- active alerts ------------------------------------------- */}
@@ -329,23 +292,20 @@ export function OverviewPage({
         {/* ---- subsystem indicators ------------------------------------ */}
         <Card scope="read:health" title="Subsystem health"
               onOpen={open("HEALTH")} minHeight={236}>
-          {commander ? <div className="engine-overview-metrics">{[
+          <div className="engine-overview-metrics">{[
             {key:"thermal",label:"Thermal",icon:"temperature" as const},
             {key:"mechanical",label:"Mechanical",icon:"wave" as const},
             {key:"combustion",label:"Combustion",icon:"combustion" as const},
             {key:"electrical",label:"Electrical",icon:"power" as const},
           ].map(system => {
-            const raw = health[system.key];
+            const raw = subsystems[system.key];
             const score = typeof raw === "number" && Number.isFinite(raw) && raw >= 0 && raw <= 1 ? raw : null;
             return <EngineMetricCard key={system.key} title={system.label} icon={system.icon} value={score == null ? "—" : (score * 100).toFixed(1)} unit={score == null ? undefined : "%"}>
               <div className="engine-score-track" role="img" aria-label={`${system.label} health ${score == null ? "not assessed" : `${(score * 100).toFixed(1)} percent`}`}>
                 {score != null && <span style={{width:`${score * 100}%`,background:INK[healthLevel(score) ?? "normal"]}} />}
               </div>
             </EngineMetricCard>;
-          })}</div> : ["thermal", "mechanical", "electrical", "combustion"].map((k) => (
-            <IndicatorBar key={k} label={k}
-                          value={typeof health[k] === "number" ? health[k] : null} />
-          ))}
+          })}</div>
           <div style={{
             fontSize: 16, color: "var(--ink-mute)", marginTop: 6,
           }}>
@@ -367,7 +327,7 @@ export function OverviewPage({
             <>
               <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
                 <span style={{
-                  fontFamily: "var(--font-num)", fontSize: 46, fontWeight: 700,
+                  fontFamily: "var(--font-num)", fontSize: 36, fontWeight: 700,
                   lineHeight: 1,
                 }}>
                   {d.rul_hours}
@@ -423,7 +383,7 @@ export function OverviewPage({
             <>
               <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
                 <span style={{
-                  fontFamily: "var(--font-num)", fontSize: 46, fontWeight: 700,
+                  fontFamily: "var(--font-num)", fontSize: 36, fontWeight: 700,
                   lineHeight: 1,
                   // MIL-STD-411F levels: a one-in-four chance of losing the
                   // engine inside 50 h is a CAUTION -- attention required
@@ -516,9 +476,19 @@ export function OverviewPage({
         </Card>
 
         {/* ---- mission readiness --------------------------------------- */}
-        <Card scope="read:mission" title="Mission readiness"
-              onOpen={open("MISSION")} openLabel="Go / No-Go" minHeight={220}>
-          {withheld(snap.mission) || !mission.profiles?.length ? (
+        <Card scope="read:mission" title={airborne ? "Current flight" : "Mission readiness"}
+              onOpen={open("MISSION")} openLabel={airborne ? "Mission details" : "Go / No-Go"} minHeight={220}>
+          {airborne ? (
+            <>
+              <StatRow label="Aircraft" value={aircraft?.tail ?? snap.twin.metadata.aircraft_id ?? "—"} />
+              <StatRow label="Mission" value={aircraft?.mission?.id ?? aircraft?.mission?.name ?? "Active flight"} />
+              <StatRow label="Status" value={aircraft?.mission?.status ?? aircraft?.status ?? "In flight"} />
+              <StatRow label="Flight phase" value={typeof r.environmental?.flight_phase === "number"
+                ? (["Ground", "Start-up", "Taxi", "Take-off", "Climb", "Cruise", "Descent", "Landing"][r.environmental.flight_phase] ?? "—") : "—"} />
+              <StatRow label="Elapsed" value={typeof snap.sortie?.flight_time_s === "number"
+                ? `${Math.floor(snap.sortie.flight_time_s / 60)} min` : "—"} />
+            </>
+          ) : withheld(snap.mission) || !mission.profiles?.length ? (
             <div style={{ fontSize: 16, color: "var(--ink-dim)" }}>
               No mission assessment available.
             </div>
@@ -578,6 +548,5 @@ export function OverviewPage({
         </Card>
     </div>
     </EngineView>
-    </CommanderStyle.Provider>
   );
 }

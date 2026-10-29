@@ -55,9 +55,8 @@ export function SimulationPage({ snap }: { snap: Snapshot }) {
   const injected = snap.faults_injected;
 
   return (
-    <div style={{ height: "100%", overflow: "auto", paddingRight: 4 }}>
-      <div style={{ display: "grid", gap: 16, maxWidth: "var(--content-max)", alignItems: "start",
-                    gridTemplateColumns: "minmax(0, 1.4fr) minmax(320px, 1fr)" }}>
+    <div className="simulation-page">
+      <div className="simulation-layout">
         <div style={{ display: "flex", flexDirection: "column", gap: 16, minWidth: 0 }}>
           <Result msg={msg} />
           {failures.length > 0 && (
